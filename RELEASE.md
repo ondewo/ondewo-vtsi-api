@@ -2,6 +2,25 @@
 
 *****************
 
+## Release ONDEWO VTSI API 9.7.0
+
+### New Features
+
+* [[OND233-463]](https://ondewo.atlassian.net/browse/OND233-463) A campaign can carry conversation outcome
+  configurations: `Campaign.outcome_configurations = 24`, a list of `CampaignOutcomeConfiguration` (a unique
+  `display_name`, a `CampaignOutcomeAggregation` and exactly one `rule`: `specific_intents`, `regex_user_input`,
+  `regex_bot_answer`, `matched_parameter_value` or `llm_analysis`). The server stores and returns the list and never
+  evaluates it; a client (AIM) calculates each call's values from its NLU conversation.
+* Settable on `CreateCampaign` and `CampaignAssignment.new_campaign`, copied by `CloneCampaign`, updatable with the
+  `update_mask` path `outcome_configurations` (replaces the whole list; a path below it is rejected).
+  `ListCampaigns` returns it only when its `field_mask` names it; `StreamCampaignStatusResponse.campaigns` and the
+  `campaign` of the `Add*ToCampaign` responses leave it empty.
+* New messages `CampaignOutcomeConfiguration`, `CampaignOutcomeIntents`, `CampaignOutcomeIntent`,
+  `CampaignOutcomeRegex`, `CampaignOutcomeParameterValue` and `CampaignOutcomeLlmAnalysis`, and the enum
+  `CampaignOutcomeAggregation`. Additive: no existing field changes, and no new field is `optional`.
+
+*****************
+
 ## Release ONDEWO VTSI API 9.6.1
 
 ### Bug Fixes
