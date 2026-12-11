@@ -17,7 +17,7 @@
 
 # MUST BE THE SAME AS API in Mayor and Minor Version Number
 # example: API 2.9.0 --> Client 2.9.X
-ONDEWO_VTSI_API_VERSION=9.6.0
+ONDEWO_VTSI_API_VERSION=9.7.0
 
 ONDEWO_NLU_API_GIT_BRANCH=tags/7.6.0
 # Development pin (OND235-255): ondewo-s2t-api e1b0b31 of feature/OND236-120-barge-in-cancel, the per-request silero
@@ -49,7 +49,7 @@ CURRENT_RELEASE_NOTES=`cat RELEASE.md \
 GH_REPO="https://github.com/ondewo/ondewo-vtsi-api"
 DEVOPS_ACCOUNT_GIT=ondewo-devops-accounts
 # scripts/with_devops_accounts.sh clones this ONCE per run into `mktemp -d` and removes it on every exit path.
-DEVOPS_ACCOUNT_GIT_URL?=git@bitbucket.org:ondewo/${DEVOPS_ACCOUNT_GIT}.git
+DEVOPS_ACCOUNT_GIT_URL?=git@ssh.bitbucket.org:ondewo/${DEVOPS_ACCOUNT_GIT}.git
 IMAGE_UTILS_NAME=ondewo-vtsi-api-utils:${ONDEWO_VTSI_API_VERSION}
 .DEFAULT_GOAL := help
 
@@ -127,9 +127,24 @@ presence_update: ## Regenerate presence/presence-manifest.json after an intended
 # protoc-gen-doc renders file, service, message and enum descriptions with `{{p .Description}}`, which starts a
 # new paragraph at EVERY newline: a description wrapped across source lines renders broken mid-sentence on the
 # published page. These descriptions keep one paragraph per source line (doc_rendering/README.md).
-# Every tree under ondewo/ is published, the vendored nlu/qa/s2t/t2s/sip copies included, so the check covers
-# them too: a re-vendor of an upstream release that predates the same guard fails here (google/ is not published).
-DOC_RENDERING_PROTOS = ondewo/*/*.proto
+# Only ondewo/vtsi is THIS repository's to reflow. The vendored nlu/qa/s2t/t2s/sip copies must stay byte-identical
+# to the upstream release they were copied from: every client generates its vendored modules from them, and a
+# consumer that installs ondewo-vtsi-client beside the service clients (ondewo-vtsi's
+# test_vendored_protos_lockstep.py) needs those files byte-identical to the service clients' own. Reflowing them
+# (9.6.0, c86ad0d) changed only docstrings and still broke that guard, so 9.6.1 re-vendors them verbatim;
+# vendored_protos_check below pins it. Pinned by doc_rendering/test_reflow_proto_docs.py.
+DOC_RENDERING_PROTOS = ondewo/vtsi/*.proto
+
+VENDORED_PROTO_TREES = ${ONDEWO_NLU_DIR}/ondewo/nlu:ondewo/nlu ${ONDEWO_NLU_DIR}/ondewo/qa:ondewo/qa \
+	${ONDEWO_S2T_DIR}/ondewo/s2t:ondewo/s2t ${ONDEWO_T2S_DIR}/ondewo/t2s:ondewo/t2s ${ONDEWO_SIP_DIR}/ondewo/sip:ondewo/sip
+
+vendored_protos_check: ## Fail unless every vendored ondewo/{nlu,qa,s2t,t2s,sip} tree is byte-identical to its API submodule
+	@status=0; for pair in ${VENDORED_PROTO_TREES}; do \
+		src=$${pair%%:*}; dst=$${pair##*:}; \
+		if [ ! -d "$$src" ]; then echo "vendored_protos_check: $$src is missing (make init_submodules)"; status=1; continue; fi; \
+		diff -rq "$$src" "$$dst" || { echo "vendored_protos_check: $$dst differs from $$src"; status=1; }; \
+	done; \
+	[ "$$status" = 0 ] && echo "vendored_protos_check: every vendored tree is byte-identical to its submodule"; exit $$status
 
 doc_rendering_check: ## Check that every p-rendered proto description keeps one paragraph per source line
 	@python3 doc_rendering/reflow_proto_docs.py --check ${DOC_RENDERING_PROTOS}
@@ -272,6 +287,8 @@ checkout_defined_submodule_versions: ## Update submodule versions
 	cp -r "${ONDEWO_T2S_DIR}/ondewo/t2s" ondewo
 	cp -r "${ONDEWO_S2T_DIR}/ondewo/s2t" ondewo
 	cp -r "${ONDEWO_SIP_DIR}/ondewo/sip" ondewo
+	# Reflows ondewo/vtsi only (DOC_RENDERING_PROTOS); the vendored copies above stay verbatim.
+	$(MAKE) --no-print-directory doc_rendering_fix
 
 ########################################################
 #		Release
@@ -322,7 +339,7 @@ checkout_defined_submodule_versions: ## Update submodule versions
 # repositories check out. RUN `make build` AND COMMIT ITS OUTPUT BEFORE `make ondewo_release`.
 .NOTPARALLEL:
 
-RELEASE_STEPS = presence_check doc_rendering_check create_release_branch create_release_tag build_and_release_to_github_via_docker
+RELEASE_STEPS = presence_check doc_rendering_check vendored_protos_check create_release_branch create_release_tag build_and_release_to_github_via_docker
 
 release: ${RELEASE_STEPS} ## Automate the entire release process
 	@echo "Release Finished"
@@ -363,6 +380,12 @@ unrelease: build_utils_docker_image unrelease_to_github_via_docker_image ## Undo
 # present, host tools there), `ondewo_release`, and `release_verify` (read-only: tag, GitHub release body
 # and the registry serving the version). scripts/release_client.sh drives all eleven alike.
 CLIENTS := python nodejs typescript angular js cpp csharp go java php rust
+
+# How many client releases release_all_clients runs at the same time; 1 releases them one after the other.
+# Every client release builds docker images and compiles its code, so all of them at once overload the host.
+RELEASE_JOBS?=2
+# release_all_clients checks it before anything runs, since `xargs -P 0` would mean no limit at all.
+RELEASE_JOBS_CHECK=case "$(RELEASE_JOBS)" in ''|*[!0-9]*|0*) echo "ERROR: RELEASE_JOBS must be a positive integer (1, 2, ...), not '$(RELEASE_JOBS)' - nothing was released"; exit 1;; esac
 
 # The ondewo-proto-compiler every client is built with, pinned EXACTLY and written into each client's
 # ONDEWO_PROTO_COMPILER_GIT_BRANCH as tags/<version>. It used to be "the first tag the GitHub API
@@ -405,7 +428,8 @@ WITH_DEVOPS_ACCOUNTS=DEVOPS_ACCOUNT_GIT_URL="$(DEVOPS_ACCOUNT_GIT_URL)" scripts/
 run_client_script=$(if $(filter $(2),$(CLIENTS)),,$(error CLIENT='$(2)' is not one of: $(CLIENTS)))$(WITH_DEVOPS_ACCOUNTS) scripts/release_client.sh $(1) $(2) "$(CLIENT_GIT_URL_PREFIX)$(2).git" "$(call CLIENT_RELEASE_MD,$(2))" "$(call CLIENT_DISPLAY_NAME,$(2))" "$(ONDEWO_VTSI_API_VERSION)" "$(ONDEWO_PROTO_COMPILER_VERSION)"
 preflight_client release_client: export RELEASE_NOTES_TEMPLATE=$(GENERIC_RELEASE_NOTES)
 
-release_all_clients: ## Preflight EVERY client, then release them IN PARALLEL; one failing client does not abort the others
+release_all_clients: ## Preflight EVERY client, then release them, at most RELEASE_JOBS (default 2) at a time; one failing client does not abort the others
+	@$(RELEASE_JOBS_CHECK)
 	@$(WITH_DEVOPS_ACCOUNTS) make --no-print-directory release_all_clients_after_preflight
 
 # preflight_all_clients is a PREREQUISITE: a single failing preflight stops the run before any client
@@ -414,15 +438,10 @@ release_all_clients: ## Preflight EVERY client, then release them IN PARALLEL; o
 # release_verify passes" - a half-finished release is FAILED, never SKIP (scripts/release_client.sh).
 release_all_clients_after_preflight: preflight_all_clients
 	@umask 077; \
-	echo "Releasing all clients in parallel for ${ONDEWO_VTSI_API_VERSION} ..."; \
+	$(RELEASE_JOBS_CHECK); \
+	echo "Releasing all clients for ${ONDEWO_VTSI_API_VERSION}, at most ${RELEASE_JOBS} at a time ..."; \
 	rm -f .already_released_marker-* .client_status-*; \
-	for c in $(CLIENTS); do \
-		rm -f release_run_$$c.log; \
-		( if $(MAKE) --no-print-directory release_client CLIENT=$$c > release_run_$$c.log 2>&1; then \
-			if [ -f .already_released_marker-$$c ]; then echo SKIP > .client_status-$$c; else echo RELEASED > .client_status-$$c; fi; \
-		  else echo FAILED > .client_status-$$c; fi ) & \
-	done; \
-	wait; \
+	printf '%s\n' $(CLIENTS) | xargs -P ${RELEASE_JOBS} -I{} $(MAKE) --no-print-directory release_client_job RELEASE_JOB_CLIENT={}; \
 	echo ""; echo "=============== CLIENT RELEASE SUMMARY (${ONDEWO_VTSI_API_VERSION}) ==============="; \
 	failed=0; \
 	for c in $(CLIENTS); do \
@@ -434,6 +453,17 @@ release_all_clients_after_preflight: preflight_all_clients
 	rm -f .already_released_marker-* .client_status-*; \
 	if [ "$$failed" = 1 ]; then echo "RESULT: one or more clients FAILED (the others released independently)."; exit 1; fi; \
 	echo "RESULT: all clients released and verified, or already released and verified."
+
+# One job of release_all_clients_after_preflight: releases RELEASE_JOB_CLIENT into a fresh release_run_<client>.log and records RELEASED, SKIP or FAILED in .client_status-<client>.
+# It always exits 0: an exit code of 255 would make xargs stop starting the remaining clients.
+release_client_job:
+	@echo "START: ${RELEASE_JOB_CLIENT} ($$(date +%T))"; \
+	rm -f release_run_${RELEASE_JOB_CLIENT}.log; \
+	if $(MAKE) --no-print-directory release_client CLIENT=${RELEASE_JOB_CLIENT} > release_run_${RELEASE_JOB_CLIENT}.log 2>&1; then \
+		if [ -f .already_released_marker-${RELEASE_JOB_CLIENT} ]; then s=SKIP; else s=RELEASED; fi; \
+	else s=FAILED; fi; \
+	echo $$s > .client_status-${RELEASE_JOB_CLIENT}; \
+	echo "DONE: ${RELEASE_JOB_CLIENT}: $$s ($$(date +%T))"
 
 preflight_all_clients: ## Run every client's read-only release_preflight, serially; fails if ANY client fails
 	@$(WITH_DEVOPS_ACCOUNTS) make --no-print-directory preflight_all_clients_with_devops

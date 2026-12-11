@@ -84,6 +84,11 @@
     - [TrainAgentRequest](#ondewo.nlu.TrainAgentRequest)
     - [UpdateAgentRequest](#ondewo.nlu.UpdateAgentRequest)
     - [UserInProject](#ondewo.nlu.UserInProject)
+    - [WarmTransferAgentLexicon](#ondewo.nlu.WarmTransferAgentLexicon)
+    - [WarmTransferAgentSettings](#ondewo.nlu.WarmTransferAgentSettings)
+    - [WarmTransferAgentSettings.DefaultTextsEntry](#ondewo.nlu.WarmTransferAgentSettings.DefaultTextsEntry)
+    - [WarmTransferAgentSettings.ExtraLexiconEntry](#ondewo.nlu.WarmTransferAgentSettings.ExtraLexiconEntry)
+    - [WarmTransferAgentTexts](#ondewo.nlu.WarmTransferAgentTexts)
   
     - [AgentSorting.AgentSortingField](#ondewo.nlu.AgentSorting.AgentSortingField)
     - [AgentStatus](#ondewo.nlu.AgentStatus)
@@ -494,6 +499,32 @@
   
     - [LlmEvaluations](#ondewo.nlu.LlmEvaluations)
   
+- [ondewo/nlu/logs.proto](#ondewo/nlu/logs.proto)
+    - [CaiLogEntry](#ondewo.nlu.CaiLogEntry)
+    - [CaiLogFilter](#ondewo.nlu.CaiLogFilter)
+    - [CaiLogStream](#ondewo.nlu.CaiLogStream)
+    - [DeleteLogsRequest](#ondewo.nlu.DeleteLogsRequest)
+    - [DeleteLogsResponse](#ondewo.nlu.DeleteLogsResponse)
+    - [ExportLogsRequest](#ondewo.nlu.ExportLogsRequest)
+    - [ExportLogsResponse](#ondewo.nlu.ExportLogsResponse)
+    - [GetLogStreamRequest](#ondewo.nlu.GetLogStreamRequest)
+    - [ListLogStreamsRequest](#ondewo.nlu.ListLogStreamsRequest)
+    - [ListLogStreamsResponse](#ondewo.nlu.ListLogStreamsResponse)
+    - [ListLogsRequest](#ondewo.nlu.ListLogsRequest)
+    - [ListLogsResponse](#ondewo.nlu.ListLogsResponse)
+    - [ListLogsResponse.CountByLevelEntry](#ondewo.nlu.ListLogsResponse.CountByLevelEntry)
+    - [StreamLogsRequest](#ondewo.nlu.StreamLogsRequest)
+    - [StreamLogsResponse](#ondewo.nlu.StreamLogsResponse)
+  
+    - [CaiLogCaptureState](#ondewo.nlu.CaiLogCaptureState)
+    - [CaiLogExportFormat](#ondewo.nlu.CaiLogExportFormat)
+    - [CaiLogFilterField](#ondewo.nlu.CaiLogFilterField)
+    - [CaiLogSource](#ondewo.nlu.CaiLogSource)
+    - [CaiLogStreamChannel](#ondewo.nlu.CaiLogStreamChannel)
+    - [CaiLogStreamEndReason](#ondewo.nlu.CaiLogStreamEndReason)
+  
+    - [Logs](#ondewo.nlu.Logs)
+  
 - [ondewo/nlu/operation_metadata.proto](#ondewo/nlu/operation_metadata.proto)
     - [OperationMetadata](#ondewo.nlu.OperationMetadata)
   
@@ -650,6 +681,7 @@
     - [AddSessionLabelsRequest](#ondewo.nlu.AddSessionLabelsRequest)
     - [AddSessionStepFeedbackRequest](#ondewo.nlu.AddSessionStepFeedbackRequest)
     - [AudioFileResource](#ondewo.nlu.AudioFileResource)
+    - [CancelTurn](#ondewo.nlu.CancelTurn)
     - [ContextFilter](#ondewo.nlu.ContextFilter)
     - [CreateSessionRequest](#ondewo.nlu.CreateSessionRequest)
     - [CreateSessionReviewRequest](#ondewo.nlu.CreateSessionReviewRequest)
@@ -664,6 +696,7 @@
     - [DetectIntentRequest](#ondewo.nlu.DetectIntentRequest)
     - [DetectIntentResponse](#ondewo.nlu.DetectIntentResponse)
     - [DetectedIntent](#ondewo.nlu.DetectedIntent)
+    - [DiscardDraft](#ondewo.nlu.DiscardDraft)
     - [DocumentFileResource](#ondewo.nlu.DocumentFileResource)
     - [EventInput](#ondewo.nlu.EventInput)
     - [FeedbackBreakdownBucket](#ondewo.nlu.FeedbackBreakdownBucket)
@@ -683,8 +716,13 @@
     - [GetSessionRequest](#ondewo.nlu.GetSessionRequest)
     - [GetSessionReviewRequest](#ondewo.nlu.GetSessionReviewRequest)
     - [GetSessionStepRequest](#ondewo.nlu.GetSessionStepRequest)
+    - [GetWarmTransferIntroOutcomeRequest](#ondewo.nlu.GetWarmTransferIntroOutcomeRequest)
+    - [HeardMessage](#ondewo.nlu.HeardMessage)
+    - [HeardReport](#ondewo.nlu.HeardReport)
     - [ImageFileResource](#ondewo.nlu.ImageFileResource)
     - [InputAudioConfig](#ondewo.nlu.InputAudioConfig)
+    - [InterruptTurnRequest](#ondewo.nlu.InterruptTurnRequest)
+    - [InterruptTurnResponse](#ondewo.nlu.InterruptTurnResponse)
     - [ListAccountIdsOfAllSessionsRequest](#ondewo.nlu.ListAccountIdsOfAllSessionsRequest)
     - [ListAccountIdsResponse](#ondewo.nlu.ListAccountIdsResponse)
     - [ListAudioFilesRequest](#ondewo.nlu.ListAudioFilesRequest)
@@ -756,6 +794,8 @@
     - [LlmToolCallMetadata](#ondewo.nlu.LlmToolCallMetadata)
     - [LlmToolCallStartedEvent](#ondewo.nlu.LlmToolCallStartedEvent)
     - [LlmToolUsage](#ondewo.nlu.LlmToolUsage)
+    - [PrepareWarmTransferIntroRequest](#ondewo.nlu.PrepareWarmTransferIntroRequest)
+    - [PrepareWarmTransferIntroResponse](#ondewo.nlu.PrepareWarmTransferIntroResponse)
     - [QueryInput](#ondewo.nlu.QueryInput)
     - [QueryParameters](#ondewo.nlu.QueryParameters)
     - [QueryResult](#ondewo.nlu.QueryResult)
@@ -773,18 +813,24 @@
     - [StreamingDetectIntentResponse](#ondewo.nlu.StreamingDetectIntentResponse)
     - [StreamingRecognitionResult](#ondewo.nlu.StreamingRecognitionResult)
     - [TextInput](#ondewo.nlu.TextInput)
+    - [TurnControl](#ondewo.nlu.TurnControl)
+    - [TurnControlAck](#ondewo.nlu.TurnControlAck)
     - [UpdateSessionCommentsRequest](#ondewo.nlu.UpdateSessionCommentsRequest)
     - [UpdateSessionFeedbackRequest](#ondewo.nlu.UpdateSessionFeedbackRequest)
     - [UpdateSessionStepRequest](#ondewo.nlu.UpdateSessionStepRequest)
     - [VideoFileResource](#ondewo.nlu.VideoFileResource)
+    - [WarmTransferIntroConfig](#ondewo.nlu.WarmTransferIntroConfig)
+    - [WarmTransferIntroOutcome](#ondewo.nlu.WarmTransferIntroOutcome)
   
     - [AudioEncoding](#ondewo.nlu.AudioEncoding)
     - [AudioFileResourceType](#ondewo.nlu.AudioFileResourceType)
+    - [BackgroundWorkPolicy](#ondewo.nlu.BackgroundWorkPolicy)
     - [ComparisonOperator](#ondewo.nlu.ComparisonOperator)
     - [FeedbackAuthorType](#ondewo.nlu.FeedbackAuthorType)
     - [FeedbackRating](#ondewo.nlu.FeedbackRating)
     - [FeedbackScope](#ondewo.nlu.FeedbackScope)
     - [FeedbackTimeGranularity](#ondewo.nlu.FeedbackTimeGranularity)
+    - [HeardTextPrecision](#ondewo.nlu.HeardTextPrecision)
     - [LlmAgentNodePhase](#ondewo.nlu.LlmAgentNodePhase)
     - [LlmSafetyLocation](#ondewo.nlu.LlmSafetyLocation)
     - [ReasoningEffort](#ondewo.nlu.ReasoningEffort)
@@ -793,6 +839,12 @@
     - [SessionReview.View](#ondewo.nlu.SessionReview.View)
     - [StreamingRecognitionResult.MessageType](#ondewo.nlu.StreamingRecognitionResult.MessageType)
     - [TranscriptionType](#ondewo.nlu.TranscriptionType)
+    - [TurnControlAckStatus](#ondewo.nlu.TurnControlAckStatus)
+    - [TurnInterruptionReason](#ondewo.nlu.TurnInterruptionReason)
+    - [WarmTransferIntroDecidedBy](#ondewo.nlu.WarmTransferIntroDecidedBy)
+    - [WarmTransferIntroDecision](#ondewo.nlu.WarmTransferIntroDecision)
+    - [WarmTransferIntroStage](#ondewo.nlu.WarmTransferIntroStage)
+    - [WarmTransferIntroTextSource](#ondewo.nlu.WarmTransferIntroTextSource)
   
     - [Sessions](#ondewo.nlu.Sessions)
   
@@ -955,7 +1007,16 @@
     - [Transcription](#ondewo.s2t.Transcription)
     - [TranscriptionAlternative](#ondewo.s2t.TranscriptionAlternative)
     - [TranscriptionReturnOptions](#ondewo.s2t.TranscriptionReturnOptions)
+    - [TurnDetectionChatLlmOptions](#ondewo.s2t.TurnDetectionChatLlmOptions)
+    - [TurnDetectionContextTurn](#ondewo.s2t.TurnDetectionContextTurn)
+    - [TurnDetectionConversationContext](#ondewo.s2t.TurnDetectionConversationContext)
+    - [TurnDetectionEndOfUtteranceLlmOptions](#ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions)
+    - [TurnDetectionHoldBand](#ondewo.s2t.TurnDetectionHoldBand)
+    - [TurnDetectionHoldBands](#ondewo.s2t.TurnDetectionHoldBands)
+    - [TurnDetectionOndewoDeFusionOptions](#ondewo.s2t.TurnDetectionOndewoDeFusionOptions)
+    - [TurnDetectionOndewoDeOptions](#ondewo.s2t.TurnDetectionOndewoDeOptions)
     - [TurnDetectionOptions](#ondewo.s2t.TurnDetectionOptions)
+    - [TurnDetectionPipecatSmartTurnOptions](#ondewo.s2t.TurnDetectionPipecatSmartTurnOptions)
     - [UtteranceDetectionOptions](#ondewo.s2t.UtteranceDetectionOptions)
     - [VoiceActivityDetection](#ondewo.s2t.VoiceActivityDetection)
     - [Wav2Vec](#ondewo.s2t.Wav2Vec)
@@ -971,6 +1032,7 @@
     - [ReasoningEffort](#ondewo.s2t.ReasoningEffort)
     - [ServiceTier](#ondewo.s2t.ServiceTier)
     - [TsdMethod](#ondewo.s2t.TsdMethod)
+    - [TurnDetectionContextTurn.Role](#ondewo.s2t.TurnDetectionContextTurn.Role)
     - [VadMethod](#ondewo.s2t.VadMethod)
     - [Verbosity](#ondewo.s2t.Verbosity)
   
@@ -985,10 +1047,13 @@
     - [SipCallAudioResponse](#ondewo.sip.SipCallAudioResponse)
     - [SipCallAudioStarted](#ondewo.sip.SipCallAudioStarted)
     - [SipCallAudioStats](#ondewo.sip.SipCallAudioStats)
+    - [SipDelegatedTransfer](#ondewo.sip.SipDelegatedTransfer)
+    - [SipDelegatedTransfer.HeadersEntry](#ondewo.sip.SipDelegatedTransfer.HeadersEntry)
     - [SipEndCallRequest](#ondewo.sip.SipEndCallRequest)
     - [SipPlayWavFilesRequest](#ondewo.sip.SipPlayWavFilesRequest)
     - [SipRegisterAccountRequest](#ondewo.sip.SipRegisterAccountRequest)
     - [SipReportAnsweringMachineDetectedRequest](#ondewo.sip.SipReportAnsweringMachineDetectedRequest)
+    - [SipSendDtmfRequest](#ondewo.sip.SipSendDtmfRequest)
     - [SipSetCallMediaControlRequest](#ondewo.sip.SipSetCallMediaControlRequest)
     - [SipStartCallRequest](#ondewo.sip.SipStartCallRequest)
     - [SipStartCallRequest.HeadersEntry](#ondewo.sip.SipStartCallRequest.HeadersEntry)
@@ -998,6 +1063,7 @@
     - [SipStatusHistoryResponse](#ondewo.sip.SipStatusHistoryResponse)
     - [SipTransferCallRequest](#ondewo.sip.SipTransferCallRequest)
     - [SipTransferCallRequest.HeadersEntry](#ondewo.sip.SipTransferCallRequest.HeadersEntry)
+    - [SipWarmTransferOutcomeNotice](#ondewo.sip.SipWarmTransferOutcomeNotice)
   
     - [AnsweringMachineDetectionResult.ActionTaken](#ondewo.sip.AnsweringMachineDetectionResult.ActionTaken)
     - [AnsweringMachineDetectionResult.Cause](#ondewo.sip.AnsweringMachineDetectionResult.Cause)
@@ -1008,6 +1074,9 @@
     - [SipCallAudioMode](#ondewo.sip.SipCallAudioMode)
     - [SipEndCallRequest.EndCallReason](#ondewo.sip.SipEndCallRequest.EndCallReason)
     - [SipStatus.StatusType](#ondewo.sip.SipStatus.StatusType)
+    - [SipTransferDelegation](#ondewo.sip.SipTransferDelegation)
+    - [SipWarmTransferOutcome](#ondewo.sip.SipWarmTransferOutcome)
+    - [SipWarmTransferOutcomeNoticeStatus](#ondewo.sip.SipWarmTransferOutcomeNoticeStatus)
   
     - [Sip](#ondewo.sip.Sip)
   
@@ -1084,12 +1153,18 @@
     - [AudioObjectStorageConfig](#ondewo.vtsi.AudioObjectStorageConfig)
     - [AudioObjectStorageServicesActivationConfig](#ondewo.vtsi.AudioObjectStorageServicesActivationConfig)
     - [BaseServiceConfig](#ondewo.vtsi.BaseServiceConfig)
+    - [BotTransferConfig](#ondewo.vtsi.BotTransferConfig)
     - [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig)
     - [Credentials](#ondewo.vtsi.Credentials)
+    - [CsiPreemptiveGenerationConfig](#ondewo.vtsi.CsiPreemptiveGenerationConfig)
     - [CsiVtsiConfig](#ondewo.vtsi.CsiVtsiConfig)
+    - [DictationConfig](#ondewo.vtsi.DictationConfig)
+    - [DictationConfig.HoldMaxSecondsByCategoryEntry](#ondewo.vtsi.DictationConfig.HoldMaxSecondsByCategoryEntry)
+    - [DtmfConfig](#ondewo.vtsi.DtmfConfig)
     - [InterruptionHandlingConfig](#ondewo.vtsi.InterruptionHandlingConfig)
     - [MessageBrokerConfig](#ondewo.vtsi.MessageBrokerConfig)
     - [MessageBrokerServicesActivationConfig](#ondewo.vtsi.MessageBrokerServicesActivationConfig)
+    - [NluPreemptiveGenerationConfig](#ondewo.vtsi.NluPreemptiveGenerationConfig)
     - [NluVtsiCallbacks](#ondewo.vtsi.NluVtsiCallbacks)
     - [NluVtsiConfig](#ondewo.vtsi.NluVtsiConfig)
     - [RabbitMqConfig](#ondewo.vtsi.RabbitMqConfig)
@@ -1099,16 +1174,26 @@
     - [SipBaseConfig](#ondewo.vtsi.SipBaseConfig)
     - [SipCallerConfig](#ondewo.vtsi.SipCallerConfig)
     - [SipCallerConfig.SipHeadersEntry](#ondewo.vtsi.SipCallerConfig.SipHeadersEntry)
+    - [SipVtsiConfig](#ondewo.vtsi.SipVtsiConfig)
     - [SoftTimeoutConfig](#ondewo.vtsi.SoftTimeoutConfig)
+    - [T2sPreemptiveSynthesisConfig](#ondewo.vtsi.T2sPreemptiveSynthesisConfig)
     - [T2sVtsiCallbacks](#ondewo.vtsi.T2sVtsiCallbacks)
     - [T2sVtsiConfig](#ondewo.vtsi.T2sVtsiConfig)
     - [TurnDetectionConfig](#ondewo.vtsi.TurnDetectionConfig)
+    - [TurnDetectionConfig.EndOfTurnHoldBand](#ondewo.vtsi.TurnDetectionConfig.EndOfTurnHoldBand)
+    - [TurnDetectionConfig.EndOfTurnHoldBands](#ondewo.vtsi.TurnDetectionConfig.EndOfTurnHoldBands)
     - [VoiceInteractionConfig](#ondewo.vtsi.VoiceInteractionConfig)
+    - [WarmIntroRecord](#ondewo.vtsi.WarmIntroRecord)
+    - [WarmTransferConfig](#ondewo.vtsi.WarmTransferConfig)
   
     - [AnsweringMachineDetectionConfig.AmdAction](#ondewo.vtsi.AnsweringMachineDetectionConfig.AmdAction)
     - [AnsweringMachineDetectionConfig.AmdSensitivity](#ondewo.vtsi.AnsweringMachineDetectionConfig.AmdSensitivity)
     - [TurnDetectionConfig.TurnDetectionMode](#ondewo.vtsi.TurnDetectionConfig.TurnDetectionMode)
     - [TurnDetectionConfig.TurnEagerness](#ondewo.vtsi.TurnDetectionConfig.TurnEagerness)
+    - [WarmIntroDecidedBy](#ondewo.vtsi.WarmIntroDecidedBy)
+    - [WarmIntroDecision](#ondewo.vtsi.WarmIntroDecision)
+    - [WarmIntroTextSource](#ondewo.vtsi.WarmIntroTextSource)
+    - [WarmIntroUnavailablePolicy](#ondewo.vtsi.WarmIntroUnavailablePolicy)
   
 - [ondewo/vtsi/calls.proto](#ondewo/vtsi/calls.proto)
     - [AddCallersToCampaignRequest](#ondewo.vtsi.AddCallersToCampaignRequest)
@@ -1169,6 +1254,8 @@
     - [RemoveCallParticipantResponse](#ondewo.vtsi.RemoveCallParticipantResponse)
     - [RetryScheduledCallerRequest](#ondewo.vtsi.RetryScheduledCallerRequest)
     - [ScheduledCaller](#ondewo.vtsi.ScheduledCaller)
+    - [SendCallDtmfRequest](#ondewo.vtsi.SendCallDtmfRequest)
+    - [SendCallDtmfResponse](#ondewo.vtsi.SendCallDtmfResponse)
     - [ServiceStatus](#ondewo.vtsi.ServiceStatus)
     - [SetCallMediaControlRequest](#ondewo.vtsi.SetCallMediaControlRequest)
     - [SetCallMediaControlResponse](#ondewo.vtsi.SetCallMediaControlResponse)
@@ -1251,6 +1338,12 @@
     - [CampaignCallRefusal](#ondewo.vtsi.CampaignCallRefusal)
     - [CampaignCallingWindow](#ondewo.vtsi.CampaignCallingWindow)
     - [CampaignFilter](#ondewo.vtsi.CampaignFilter)
+    - [CampaignOutcomeConfiguration](#ondewo.vtsi.CampaignOutcomeConfiguration)
+    - [CampaignOutcomeIntent](#ondewo.vtsi.CampaignOutcomeIntent)
+    - [CampaignOutcomeIntents](#ondewo.vtsi.CampaignOutcomeIntents)
+    - [CampaignOutcomeLlmAnalysis](#ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+    - [CampaignOutcomeParameterValue](#ondewo.vtsi.CampaignOutcomeParameterValue)
+    - [CampaignOutcomeRegex](#ondewo.vtsi.CampaignOutcomeRegex)
     - [CampaignStatistics](#ondewo.vtsi.CampaignStatistics)
     - [CancelCampaignCallsRequest](#ondewo.vtsi.CancelCampaignCallsRequest)
     - [CancelCampaignCallsResponse](#ondewo.vtsi.CancelCampaignCallsResponse)
@@ -1280,6 +1373,7 @@
     - [CampaignCallSource](#ondewo.vtsi.CampaignCallSource)
     - [CampaignCallState](#ondewo.vtsi.CampaignCallState)
     - [CampaignOrderBy](#ondewo.vtsi.CampaignOrderBy)
+    - [CampaignOutcomeAggregation](#ondewo.vtsi.CampaignOutcomeAggregation)
     - [CampaignStartMode](#ondewo.vtsi.CampaignStartMode)
     - [CampaignState](#ondewo.vtsi.CampaignState)
     - [StreamEndReason](#ondewo.vtsi.StreamEndReason)
@@ -1319,6 +1413,47 @@
     - [WebhookHttpMethod](#ondewo.vtsi.WebhookHttpMethod)
   
     - [Events](#ondewo.vtsi.Events)
+  
+- [ondewo/vtsi/ivr_menus.proto](#ondewo/vtsi/ivr_menus.proto)
+    - [CloneIvrMenuRequest](#ondewo.vtsi.CloneIvrMenuRequest)
+    - [CreateIvrMenuRequest](#ondewo.vtsi.CreateIvrMenuRequest)
+    - [DeleteIvrMenuRequest](#ondewo.vtsi.DeleteIvrMenuRequest)
+    - [DeleteIvrMenuResponse](#ondewo.vtsi.DeleteIvrMenuResponse)
+    - [GetIvrMenuDialplanRequest](#ondewo.vtsi.GetIvrMenuDialplanRequest)
+    - [GetIvrMenuDialplanResponse](#ondewo.vtsi.GetIvrMenuDialplanResponse)
+    - [GetIvrMenuRequest](#ondewo.vtsi.GetIvrMenuRequest)
+    - [GetIvrMenuTestRequest](#ondewo.vtsi.GetIvrMenuTestRequest)
+    - [IvrMenu](#ondewo.vtsi.IvrMenu)
+    - [IvrMenu.LayoutEntry](#ondewo.vtsi.IvrMenu.LayoutEntry)
+    - [IvrMenu.NodeStatsEntry](#ondewo.vtsi.IvrMenu.NodeStatsEntry)
+    - [IvrMenuFilter](#ondewo.vtsi.IvrMenuFilter)
+    - [IvrMenuIssue](#ondewo.vtsi.IvrMenuIssue)
+    - [IvrMenuRevision](#ondewo.vtsi.IvrMenuRevision)
+    - [IvrMenuTest](#ondewo.vtsi.IvrMenuTest)
+    - [IvrNode](#ondewo.vtsi.IvrNode)
+    - [IvrNodePosition](#ondewo.vtsi.IvrNodePosition)
+    - [IvrNodeStats](#ondewo.vtsi.IvrNodeStats)
+    - [IvrOption](#ondewo.vtsi.IvrOption)
+    - [IvrPrompt](#ondewo.vtsi.IvrPrompt)
+    - [IvrTestStep](#ondewo.vtsi.IvrTestStep)
+    - [IvrTraversalStep](#ondewo.vtsi.IvrTraversalStep)
+    - [ListIvrMenuRevisionsRequest](#ondewo.vtsi.ListIvrMenuRevisionsRequest)
+    - [ListIvrMenuRevisionsResponse](#ondewo.vtsi.ListIvrMenuRevisionsResponse)
+    - [ListIvrMenusRequest](#ondewo.vtsi.ListIvrMenusRequest)
+    - [ListIvrMenusResponse](#ondewo.vtsi.ListIvrMenusResponse)
+    - [PublishIvrMenuRequest](#ondewo.vtsi.PublishIvrMenuRequest)
+    - [TestIvrMenuRequest](#ondewo.vtsi.TestIvrMenuRequest)
+    - [UpdateIvrMenuRequest](#ondewo.vtsi.UpdateIvrMenuRequest)
+    - [ValidateIvrMenuRequest](#ondewo.vtsi.ValidateIvrMenuRequest)
+    - [ValidateIvrMenuResponse](#ondewo.vtsi.ValidateIvrMenuResponse)
+  
+    - [IvrMenuIssueSeverity](#ondewo.vtsi.IvrMenuIssueSeverity)
+    - [IvrMenuOrderBy](#ondewo.vtsi.IvrMenuOrderBy)
+    - [IvrMenuState](#ondewo.vtsi.IvrMenuState)
+    - [IvrMenuTestState](#ondewo.vtsi.IvrMenuTestState)
+    - [IvrNodeType](#ondewo.vtsi.IvrNodeType)
+  
+    - [IvrMenus](#ondewo.vtsi.IvrMenus)
   
 - [ondewo/vtsi/logs.proto](#ondewo/vtsi/logs.proto)
     - [CallLogEntry](#ondewo.vtsi.CallLogEntry)
@@ -1360,19 +1495,24 @@
     - [GetVtsiProjectRequest](#ondewo.vtsi.GetVtsiProjectRequest)
     - [ListVtsiProjectsRequest](#ondewo.vtsi.ListVtsiProjectsRequest)
     - [ListVtsiProjectsResponse](#ondewo.vtsi.ListVtsiProjectsResponse)
+    - [TransferTargetDirectoryItem](#ondewo.vtsi.TransferTargetDirectoryItem)
     - [UndeployVtsiProjectRequest](#ondewo.vtsi.UndeployVtsiProjectRequest)
     - [UndeployVtsiProjectResponse](#ondewo.vtsi.UndeployVtsiProjectResponse)
     - [UpdateVtsiProjectRequest](#ondewo.vtsi.UpdateVtsiProjectRequest)
     - [UpdateVtsiProjectResponse](#ondewo.vtsi.UpdateVtsiProjectResponse)
     - [VtsiProject](#ondewo.vtsi.VtsiProject)
+    - [VtsiProject.TransferTargetDirectoryEntry](#ondewo.vtsi.VtsiProject.TransferTargetDirectoryEntry)
+    - [VtsiProjectFeatureAvailability](#ondewo.vtsi.VtsiProjectFeatureAvailability)
     - [VtsiProjectSorting](#ondewo.vtsi.VtsiProjectSorting)
   
+    - [IvrAvailability](#ondewo.vtsi.IvrAvailability)
     - [SipTrunkTransport](#ondewo.vtsi.SipTrunkTransport)
     - [TrunkRegistrationState](#ondewo.vtsi.TrunkRegistrationState)
     - [VtsiProjectSorting.VtsiProjectSortingField](#ondewo.vtsi.VtsiProjectSorting.VtsiProjectSortingField)
     - [VtsiProjectSortingMode](#ondewo.vtsi.VtsiProjectSortingMode)
     - [VtsiProjectStatus](#ondewo.vtsi.VtsiProjectStatus)
     - [VtsiProjectView](#ondewo.vtsi.VtsiProjectView)
+    - [WarmIntroAvailability](#ondewo.vtsi.WarmIntroAvailability)
   
     - [Projects](#ondewo.vtsi.Projects)
   
@@ -1467,6 +1607,7 @@ Project/Agent messages
 | modified_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Modification date and time. Read-only field. |
 | created_by | [string](#string) |  | User id in form of a valid UUID. |
 | modified_by | [string](#string) |  | User id in form of a valid UUID. |
+| warm_transfer_settings | [WarmTransferAgentSettings](#ondewo.nlu.WarmTransferAgentSettings) |  | Optional. The agent's settings of warm transfer intros (<code>Sessions.PrepareWarmTransferIntro</code>). Unset = intros are enabled while the server's warm transfer feature is switched on, with the built-in texts. |
 
 
 
@@ -2964,6 +3105,95 @@ Request to get user in project
 
 
 
+
+<a name="ondewo.nlu.WarmTransferAgentLexicon"></a>
+
+### WarmTransferAgentLexicon
+Additional entries of the closed decision lexicon of warm transfer intros in one language, matched before an LLM
+classifies an answer. At most 50 entries in <code>accept_phrases</code> and <code>decline_phrases</code>
+together.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| accept_phrases | [string](#string) | repeated | Words and phrases that accept the call (and confirm the ready question), e.g. "übernehme". |
+| decline_phrases | [string](#string) | repeated | Words and phrases that decline the call, e.g. "bin im Termin". |
+
+
+
+
+
+
+<a name="ondewo.nlu.WarmTransferAgentSettings"></a>
+
+### WarmTransferAgentSettings
+The agent's settings of warm transfer intros. A text a <code>WarmTransferIntroConfig</code> leaves empty falls back
+to the agent's text for the intro's language, then to the built-in default.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| enabled | [bool](#bool) | optional | Whether warm transfer intros are enabled for the agent. Unset = enabled while the server's warm transfer feature is switched on. False = <code>PrepareWarmTransferIntro</code> answers <code>FAILED_PRECONDITION</code> with <code>reason=warm-intro-disabled-for-agent</code>. |
+| llm_ccai_service_name | [string](#string) |  | The <code>ONDEWO_NLU_LLM</code> CCAI service of the LLM intro when the request names none. Empty = the project's first <code>ONDEWO_NLU_LLM</code> service. |
+| default_texts | [WarmTransferAgentSettings.DefaultTextsEntry](#ondewo.nlu.WarmTransferAgentSettings.DefaultTextsEntry) | repeated | The default texts, keyed by language code (e.g. <code>de</code>). |
+| extra_lexicon | [WarmTransferAgentSettings.ExtraLexiconEntry](#ondewo.nlu.WarmTransferAgentSettings.ExtraLexiconEntry) | repeated | Additional words and phrases of the decision lexicon, keyed by language code (e.g. <code>de</code>). |
+
+
+
+
+
+
+<a name="ondewo.nlu.WarmTransferAgentSettings.DefaultTextsEntry"></a>
+
+### WarmTransferAgentSettings.DefaultTextsEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [WarmTransferAgentTexts](#ondewo.nlu.WarmTransferAgentTexts) |  |  |
+
+
+
+
+
+
+<a name="ondewo.nlu.WarmTransferAgentSettings.ExtraLexiconEntry"></a>
+
+### WarmTransferAgentSettings.ExtraLexiconEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [WarmTransferAgentLexicon](#ondewo.nlu.WarmTransferAgentLexicon) |  |  |
+
+
+
+
+
+
+<a name="ondewo.nlu.WarmTransferAgentTexts"></a>
+
+### WarmTransferAgentTexts
+The default texts of warm transfer intros in one language. An empty text = the built-in default. The fields and
+placeholders are those of the same-named fields of <code>WarmTransferIntroConfig</code>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| ready_question | [string](#string) |  | The first question to the target (placeholder <code>{project}</code>). |
+| accept_question | [string](#string) |  | The question after the intro. |
+| decline_reason_question | [string](#string) | optional | The question after a decline. Unset = the built-in default; set to "" = the reason is not asked for. |
+| caller_declined_message | [string](#string) |  | The message the caller hears after a decline (placeholders <code>{callee_name}</code>, <code>{reason}</code>). |
+| caller_unreachable_message | [string](#string) |  | The message the caller hears when the target could not be reached or gave no decision (placeholder <code>{callee_name}</code>). |
+
+
+
+
+
  <!-- end messages -->
 
 
@@ -4390,7 +4620,7 @@ CcaiProjectView defines what the CcaiProject message contains
 | CCAI_SERVICE_PROVIDER_ONDEWO | 1 | ONDEWO provider for CCAI service services <a href="https://www.ondewo.com/">ONDEWO</a> |
 | CCAI_SERVICE_PROVIDER_GOOGLE_GEMINI | 2 | Google as the CCAI service provider, utilizing Google&apos;s conversational AI capabilities <a href="https://deepmind.google/technologies/gemini/">Google Gemini</a> |
 | CCAI_SERVICE_PROVIDER_MICROSOFT_AZURE_OPENAI | 3 | Microsoft Azure as the CCAI service provider, using Microsoft&apos;s Azure cognitive services <a href="https://azure.microsoft.com/en-us/products/cognitive-services/openai-service/">Azure OpenAI</a> |
-| CCAI_SERVICE_PROVIDER_MICROSOFT_AUTOGEN | 4 | Microsoft AutoGen as the CCAI service provider <a href="https://github.com/microsoft/autogen">AutoGen</a> |
+| CCAI_SERVICE_PROVIDER_MICROSOFT_AUTOGEN | 4 | Deprecated: Microsoft AutoGen as the CCAI service provider <a href="https://github.com/microsoft/autogen">AutoGen</a>. The server no longer runs AutoGen and refuses to create services with this provider; stored AutoGen services are migrated to AI Teams v2 (LangChain / LangGraph). The value is kept for wire compatibility and may still appear on data written before the migration. |
 | CCAI_SERVICE_PROVIDER_OLLAMA | 5 | Ollama as the CCAI service provider, typically associated with specific OLLAMA AI tools <a href="https://github.com/ollama/ollama">Ollama</a> |
 | CCAI_SERVICE_PROVIDER_OPENAI | 6 | OpenAI as the CCAI service provider, commonly used for models such as GPT <a href="https://openai.com/">OpenAI</a> |
 | CCAI_SERVICE_PROVIDER_ANTHROPIC | 7 | Anthropic as the CCAI service provider, used with AI models from Anthropic <a href="https://www.anthropic.com/">Anthropic</a> |
@@ -10470,6 +10700,499 @@ golden-transcript recording from sessions, conversation simulation
 
 
 
+<a name="ondewo/nlu/logs.proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## ondewo/nlu/logs.proto
+
+
+
+<a name="ondewo.nlu.CaiLogEntry"></a>
+
+### CaiLogEntry
+A single captured log record. One record may span several physical lines: a Python traceback, a protobuf
+<code>str()</code> dump and a multi-line banner are all one record and are stored and returned as one entry.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| seq | [int64](#int64) |  | Ordering cursor. Assigned by the database, monotonically increasing WITHIN ONE LOG STREAM. It is NOT contiguous: values are drawn from a sequence shared by every stream, are consumed by rolled-back writes, and are removed by retention. Never compute the next cursor as <code>seq + 1</code>; use <code>resume_token</code>, or <code>before_seq</code> / <code>after_seq</code> when the filter resolves to exactly one log stream. |
+| timestamp | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When the record was produced, in UTC: the instant the server process logged it, or the instant the docker daemon observed the first physical line of a container record. |
+| timestamp_is_exact | [bool](#bool) |  | False when <code>timestamp</code> is the instant CAI captured the record rather than the instant it was produced, which happens when a container line carried no parsable docker timestamp. |
+| level | [LogSeverity](#ondewo.nlu.LogSeverity) |  | The severity of the record. <code>LOG_SEVERITY_UNSPECIFIED</code> means the emitter does not log in a recognised format. |
+| message | [string](#string) |  | The log text, with ANSI escape sequences removed, continuation lines re-joined, and secrets redacted server-side. |
+| log_source | [CaiLogSource](#ondewo.nlu.CaiLogSource) |  | What produced the log stream this entry belongs to. |
+| channel | [CaiLogStreamChannel](#ondewo.nlu.CaiLogStreamChannel) |  | Which output channel the record arrived on. |
+| emitter | [string](#string) |  | <code>&lt;module&gt;:&lt;function&gt;:&lt;line&gt;</code> of the emitting log statement. Empty for output that is not in the ONDEWO logging format. |
+| thread_name | [string](#string) |  | Name of the thread that emitted the record. Empty when not available. |
+| process_name | [string](#string) |  | Name of the process that emitted the record, e.g. <code>GrpcServer_3</code> for a CAI worker. Empty when not available. |
+| log_stream | [string](#string) |  | Resource name of the log stream this entry belongs to. The format is <pre><code>logStreams/&lt;log_stream_uuid&gt;</code></pre> for a stream that belongs to no project (a server process) and <pre><code>projects/&lt;project_uuid&gt;/logStreams/&lt;log_stream_uuid&gt;</code></pre> for one that does (an operation&apos;s container). |
+| operation_name | [string](#string) |  | Name of the long-running operation the record belongs to. Empty for a server record emitted outside any operation. The format is <pre><code>projects/&lt;project_uuid&gt;/operations/&lt;operation_uuid&gt;</code></pre> for a project operation. |
+| project_parent | [string](#string) |  | The project the record belongs to. Empty for a server record emitted outside any project RPC or operation. The format is <pre><code>projects/&lt;project_uuid&gt;/agent</code></pre> |
+| container_id | [string](#string) |  | Docker container id of the container the record came from. Empty for a server record. |
+| container_name | [string](#string) |  | Docker container name of the container the record came from. Empty for a server record. |
+| replica_id | [string](#string) |  | Identity of the CAI server process that captured the record (<code>&lt;hostname&gt;:&lt;pid&gt;</code> or the configured <code>ONDEWO_NLU_CAI_REPLICA_ID</code>). |
+| trace_id | [string](#string) |  | OpenTelemetry trace id (32 lowercase hex characters) active when a server record was emitted. Empty when no trace was active and for container records. |
+| physical_line_count | [int32](#int32) |  | How many physical lines were folded into <code>message</code>. <code>1</code> for an ordinary single-line record. |
+| operation_type | [OperationMetadata.OperationType](#ondewo.nlu.OperationMetadata.OperationType) |  | Type of the operation named by <code>operation_name</code>; <code>UNSPECIFIED</code> when none. |
+| phase | [string](#string) |  | Lifecycle phase of the container the record came from, e.g. <code>hw_check</code>, <code>gpu_prealloc</code>, <code>build_cache</code>, <code>train</code>, <code>rag_crawl</code>. Empty for a server record. |
+
+
+
+
+
+
+<a name="ondewo.nlu.CaiLogFilter"></a>
+
+### CaiLogFilter
+Narrows a log query. Every field is optional; an empty repeated field means &quot;do not filter on
+this&quot;. Fields are combined with AND; the values within one repeated field are combined with OR.
+
+<p>Filters fall into two groups. IDENTITY filters (fields 1 to 19) select which log streams, operations and
+projects are of interest. CONTENT filters (fields 20 to 30) select which entries of those to return. The time
+window (fields 31, 32) is neither.</p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| log_stream_names | [string](#string) | repeated | Log stream resource names, in either form of <a href="index.html#ondewo.nlu.CaiLogEntry">CaiLogEntry.log_stream</a>. |
+| operation_names | [string](#string) | repeated | Operation names, e.g. <pre><code>projects/&lt;project_uuid&gt;/operations/&lt;operation_uuid&gt;</code></pre> |
+| include_sub_operations | [bool](#bool) |  | Also match the sub-operations of every operation in <code>operation_names</code> (a training operation runs one sub-operation per algorithm). Defaults to <code>false</code>. |
+| project_parents | [string](#string) | repeated | Project parents of the form <pre><code>projects/&lt;project_uuid&gt;/agent</code></pre> |
+| container_ids | [string](#string) | repeated | Docker container ids. |
+| container_names | [string](#string) | repeated | Docker container names. |
+| replica_ids | [string](#string) | repeated | Identities of the CAI server processes that captured the entries (see <a href="index.html#ondewo.nlu.CaiLogEntry">CaiLogEntry.replica_id</a>). |
+| operation_types | [OperationMetadata.OperationType](#ondewo.nlu.OperationMetadata.OperationType) | repeated | Operation types. |
+| phases | [string](#string) | repeated | Container lifecycle phases, e.g. <code>train</code> or <code>hw_check</code>. |
+| log_sources | [CaiLogSource](#ondewo.nlu.CaiLogSource) | repeated | Restrict to entries of log streams produced by these sources. |
+| channels | [CaiLogStreamChannel](#ondewo.nlu.CaiLogStreamChannel) | repeated | Restrict to entries that arrived on these channels. |
+| min_log_level | [LogSeverity](#ondewo.nlu.LogSeverity) |  | Only return entries at or above this severity. <code>LOG_SEVERITY_UNSPECIFIED</code> (the default) applies no lower bound. Ignored when <code>log_levels</code> is non-empty. |
+| log_levels | [LogSeverity](#ondewo.nlu.LogSeverity) | repeated | Exact severities to include. When non-empty this OVERRIDES <code>min_log_level</code>. |
+| include_unleveled_lines | [bool](#bool) | optional | Keep entries whose severity could not be determined even when a severity bound is set. Defaults to <code>false</code>. |
+| text | [string](#string) | optional | Case-insensitive substring match against the message, as the caller receives it (after the server&apos;s secret redaction). <code>ListLogsResponse.total_matching_count</code>, <code>count_by_level</code>, <code>has_more_older</code> and <code>has_more_newer</code> are computed WITHOUT it and <code>CAI_LOG_FILTER_FIELD_TEXT</code> is reported in <code>scope_limited_filters</code>: they would otherwise reveal whether a redacted secret contains the searched text. |
+| regex | [string](#string) | optional | Regular expression (Python <code>re</code> syntax) matched against the message. At most 512 characters; an invalid, oversized or catastrophically backtracking pattern is rejected with <code>INVALID_ARGUMENT</code>. |
+| emitter_prefixes | [string](#string) | repeated | Prefix match against <code>&lt;module&gt;:&lt;function&gt;:&lt;line&gt;</code>, for example <code>ondewo_cai.ondewo_cdls.services.server.servicers.agents_servicer</code>. |
+| thread_names | [string](#string) | repeated | Restrict to entries emitted by these threads. |
+| process_names | [string](#string) | repeated | Restrict to entries emitted by these processes, e.g. <code>GrpcServer_0</code>. |
+| trace_ids | [string](#string) | repeated | Restrict to entries carrying one of these OpenTelemetry trace ids (32 lowercase hex characters). |
+| start_time | [google.protobuf.Timestamp](#google.protobuf.Timestamp) | optional | Only return entries at or after this instant. A zero timestamp counts as unset. |
+| end_time | [google.protobuf.Timestamp](#google.protobuf.Timestamp) | optional | Only return entries at or before this instant. A zero timestamp counts as unset. A <code>start_time</code> after <code>end_time</code> is rejected with <code>INVALID_ARGUMENT</code>. |
+
+
+
+
+
+
+<a name="ondewo.nlu.CaiLogStream"></a>
+
+### CaiLogStream
+One capture of one server process or of one container. A server process that restarts, and a container
+recreated under a new id, yield a NEW log stream.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | Resource name of the log stream, in the form of <a href="index.html#ondewo.nlu.CaiLogEntry">CaiLogEntry.log_stream</a>. |
+| log_source | [CaiLogSource](#ondewo.nlu.CaiLogSource) |  | What produced the log stream. |
+| channel | [CaiLogStreamChannel](#ondewo.nlu.CaiLogStreamChannel) |  | The channel this stream captures. |
+| project_parent | [string](#string) |  | The project the stream belongs to (<code>projects/&lt;project_uuid&gt;/agent</code>). Empty for a server process. |
+| operation_name | [string](#string) |  | The operation the container serves. Empty for a server process. |
+| container_id | [string](#string) |  | Docker container id. Empty for a server process. |
+| container_name | [string](#string) |  | Docker container name. Empty for a server process. |
+| host | [string](#string) |  | The host the container runs on, or the host name of the server process. |
+| replica_id | [string](#string) |  | Identity of the CAI server process that captures (or captured) this stream. |
+| process_name | [string](#string) |  | Name of the captured server process, e.g. <code>GrpcServer_3</code>. Empty for a container. |
+| phase | [string](#string) |  | Lifecycle phase of the container. Empty for a server process. |
+| capture_state | [CaiLogCaptureState](#ondewo.nlu.CaiLogCaptureState) |  | State of CAI&apos;s capture of this stream. |
+| capture_error | [string](#string) |  | Why capture failed, when <code>capture_state</code> is <code>CAI_LOG_CAPTURE_STATE_FAILED</code>. |
+| capture_started_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When CAI started capturing this stream. |
+| capture_finished_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When CAI stopped capturing this stream. Unset while capturing. |
+| partial_capture | [bool](#bool) |  | True when entries the source emitted were not captured and are not recoverable, e.g. a container whose owning CAI process died and whose output was recovered from a bounded snapshot. |
+| min_available_seq | [int64](#int64) |  | The smallest <code>seq</code> currently stored for this stream (<code>0</code> when it holds none). |
+| max_available_seq | [int64](#int64) |  | The largest <code>seq</code> assigned to this stream (<code>0</code> when it holds no entry). Entries up to it may since have been removed by retention or <code>DeleteLogs</code>; it never decreases while the stream holds an entry. |
+| line_count | [int64](#int64) |  | How many entries are currently stored for this stream. |
+| dropped_line_count | [int64](#int64) |  | How many records were deliberately not stored, summed over every reason: the ingest severity floor, the capture queue being full, storage back-pressure, a failed write and retention. |
+| operation_type | [OperationMetadata.OperationType](#ondewo.nlu.OperationMetadata.OperationType) |  | Type of the operation the container serves; <code>UNSPECIFIED</code> for a server process. |
+
+
+
+
+
+
+<a name="ondewo.nlu.DeleteLogsRequest"></a>
+
+### DeleteLogsRequest
+The request message for <a href="index.html#ondewo.nlu.Logs.DeleteLogs">Logs.DeleteLogs</a>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| filter | [CaiLogFilter](#ondewo.nlu.CaiLogFilter) |  | The entries to delete. Only the identity fields and the time window apply; content filters are rejected. At least one field must be set: an empty filter is rejected rather than treated as &quot;delete everything&quot;. |
+| validate_only | [bool](#bool) |  | Optional. Validate only: run every check of a real deletion and report how many entries and log streams WOULD be deleted now, but delete nothing. Default <code>false</code>. |
+
+
+
+
+
+
+<a name="ondewo.nlu.DeleteLogsResponse"></a>
+
+### DeleteLogsResponse
+The response message for <a href="index.html#ondewo.nlu.Logs.DeleteLogs">Logs.DeleteLogs</a>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| deleted_log_entry_count | [int64](#int64) |  | How many log entries were deleted (with <code>validate_only</code>: would be deleted). |
+| deleted_log_stream_count | [int64](#int64) |  | How many log streams were deleted because no entries remained (with <code>validate_only</code>: would be deleted). |
+
+
+
+
+
+
+<a name="ondewo.nlu.ExportLogsRequest"></a>
+
+### ExportLogsRequest
+The request message for <a href="index.html#ondewo.nlu.Logs.ExportLogs">Logs.ExportLogs</a>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| filter | [CaiLogFilter](#ondewo.nlu.CaiLogFilter) |  | The entries to export. Every field of <a href="index.html#ondewo.nlu.CaiLogFilter">CaiLogFilter</a> applies, with the semantics of <code>ListLogs</code>. REQUIRED, with both <code>start_time</code> and <code>end_time</code> set and <code>start_time</code> before <code>end_time</code>; otherwise <code>INVALID_ARGUMENT</code>. |
+| format | [CaiLogExportFormat](#ondewo.nlu.CaiLogExportFormat) |  | The file format. Unset means <code>CAI_LOG_EXPORT_FORMAT_TEXT</code>. |
+| include_metadata | [bool](#bool) |  | Include every field of each entry rather than only the timestamp, the severity and the message (see <a href="index.html#ondewo.nlu.CaiLogExportFormat">CaiLogExportFormat</a>). Default <code>false</code>. |
+
+
+
+
+
+
+<a name="ondewo.nlu.ExportLogsResponse"></a>
+
+### ExportLogsResponse
+One message of an <a href="index.html#ondewo.nlu.Logs.ExportLogs">ExportLogs</a> stream.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| chunk | [bytes](#bytes) |  | The next bytes of the exported file, at most 1 MiB. Chunk boundaries carry no meaning: an entry, a line or a multi-byte UTF-8 character may span two chunks. The last message may carry an empty chunk. |
+| entry_count | [int64](#int64) |  | The number of entries exported so far, including those of this chunk. |
+| last | [bool](#bool) |  | True on the last message of a complete export. A stream that ends without a message carrying <code>last = true</code> was cut off and its file is incomplete. |
+| truncated | [bool](#bool) |  | True on the last message when the export stopped early because it reached <code>ONDEWO_NLU_CAI_LOG_EXPORT_MAX_ENTRIES</code>, <code>ONDEWO_NLU_CAI_LOG_EXPORT_MAX_BYTES</code> or the maximum stream duration. |
+
+
+
+
+
+
+<a name="ondewo.nlu.GetLogStreamRequest"></a>
+
+### GetLogStreamRequest
+The request message for <a href="index.html#ondewo.nlu.Logs.GetLogStream">Logs.GetLogStream</a>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | The name of the log stream, in either form of <a href="index.html#ondewo.nlu.CaiLogEntry">CaiLogEntry.log_stream</a>. |
+| field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the <code>CaiLogStream</code> field paths to populate. <code>name</code> is always populated, unset or empty returns every field, an unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it. |
+
+
+
+
+
+
+<a name="ondewo.nlu.ListLogStreamsRequest"></a>
+
+### ListLogStreamsRequest
+The request message for <a href="index.html#ondewo.nlu.Logs.ListLogStreams">Logs.ListLogStreams</a>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| filter | [CaiLogFilter](#ondewo.nlu.CaiLogFilter) | optional | Optional. A filter to narrow the response down to the log streams of interest. Only the identity fields and <code>log_sources</code> / <code>channels</code> / <code>process_names</code> apply; the other content fields and the time window are ignored. |
+| page_token | [string](#string) |  | Optional: The page token to support pagination. Pagination allows you to retrieve a large result set in smaller, more manageable portions. The page token is a string representing the current index and page size.
+
+Valid page token strings: <ul> <li>&quot;&quot; (empty string) - Retrieves the first page.</li> <li>&quot;current_index-0--page_size-20&quot; - Retrieves the first page with a page size of 20.</li> <li>&quot;current_index-1--page_size-20&quot; - Retrieves the second page with a page size of 20.</li> </ul>
+
+Index starts at 0. A page size above 1000 is clamped to 1000.
+
+Examples of valid page token strings: <ul> <li>&quot;&quot;</li> <li>&quot;current_index-0--page_size-20&quot;</li> <li>&quot;current_index-1--page_size-20&quot;</li> <li>&quot;current_index-10--page_size-20&quot;</li> </ul>
+
+Examples of invalid page token strings: <ul> <li>&quot;1&quot;</li> <li>&quot;current_index--1--page_size-20&quot;</li> <li>&quot;current_index1--page_size-20&quot;</li> <li>&quot;current_index-1--page_size--20&quot;</li> </ul> |
+| field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in every returned <code>CaiLogStream</code>, relative to <code>CaiLogStream</code> (no <code>log_streams.</code> prefix). <code>name</code> is always populated. Unset or empty returns every field. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it. |
+| capture_states | [CaiLogCaptureState](#ondewo.nlu.CaiLogCaptureState) | repeated | Optional. Only log streams in one of these capture states. Empty matches every state. <code>CAI_LOG_CAPTURE_STATE_UNSPECIFIED</code> is rejected with <code>INVALID_ARGUMENT</code>. |
+
+
+
+
+
+
+<a name="ondewo.nlu.ListLogStreamsResponse"></a>
+
+### ListLogStreamsResponse
+The response message for <a href="index.html#ondewo.nlu.Logs.ListLogStreams">Logs.ListLogStreams</a>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| log_streams | [CaiLogStream](#ondewo.nlu.CaiLogStream) | repeated | The log streams of this page, newest <code>capture_started_at</code> first. |
+| next_page_token | [string](#string) |  | The next_page_token is used to retrieve the next page of a returned result, e.g. <code>current_index-2--page_size-20</code>. Empty when there are no more results. |
+
+
+
+
+
+
+<a name="ondewo.nlu.ListLogsRequest"></a>
+
+### ListLogsRequest
+The request message for <a href="index.html#ondewo.nlu.Logs.ListLogs">Logs.ListLogs</a>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| filter | [CaiLogFilter](#ondewo.nlu.CaiLogFilter) | optional | Optional. A filter to narrow the response down to the entries of interest. |
+| max_lines | [int32](#int32) | optional | Return at most this many entries. <code>0</code> (the default) and negative values apply the server default (<code>ONDEWO_NLU_CAI_LOG_DEFAULT_MAX_LINES</code>, default 5000); values above the server hard cap (<code>ONDEWO_NLU_CAI_LOG_HARD_MAX_LINES</code>, default 50000) are clamped to it. |
+| before_seq | [int64](#int64) | optional | Optional cursor for infinite-scroll UP: return the newest entries with <code>seq</code> less than this value. Valid only when the filter resolves to exactly one log stream. |
+| after_seq | [int64](#int64) | optional | Optional cursor for infinite-scroll DOWN: return entries with <code>seq</code> greater than this value. Valid only when the filter resolves to exactly one log stream. |
+| resume_token | [string](#string) | optional | Optional. An opaque, server-encoded per-log-stream cursor from a previous response. Use this instead of <code>after_seq</code> whenever the filter can match more than one log stream. Combined with <code>oldest_first</code> it walks forward (newer entries); without it, backward (older entries). |
+| oldest_first | [bool](#bool) | optional | Walk forward from the cursor oldest-first instead of returning the most recent window. A client paging through a whole backlog must set this: the default window silently skips everything between the cursor and the newest entries. |
+| field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in every returned <code>CaiLogEntry</code>, relative to <code>CaiLogEntry</code> (no <code>log_entries.</code> prefix), e.g. <code>timestamp</code>, <code>level</code>, <code>message</code>. <code>log_stream</code> and <code>seq</code> are always populated. Unset or empty returns every field. An unknown path, or a path below a repeated field, is rejected with <code>INVALID_ARGUMENT</code> naming it. Applied after the server&apos;s secret redaction. It shapes only the entries: the window and cursor fields of the response are computed exactly as without a mask. |
+| include_counts | [bool](#bool) |  | Optional. Also count the matching entries: fills <code>ListLogsResponse.total_matching_count</code> and <code>count_by_level</code> over the WHOLE filtered history (ignoring the cursors). Off by default; set it on the first page only. |
+
+
+
+
+
+
+<a name="ondewo.nlu.ListLogsResponse"></a>
+
+### ListLogsResponse
+The response message for <a href="index.html#ondewo.nlu.Logs.ListLogs">Logs.ListLogs</a>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| log_entries | [CaiLogEntry](#ondewo.nlu.CaiLogEntry) | repeated | The matching entries, oldest first. |
+| truncated | [bool](#bool) |  | True when matching entries were dropped because <code>max_lines</code> was reached. |
+| min_available_seq | [int64](#int64) |  | The smallest <code>seq</code> available under the request&apos;s IDENTITY filters and the caller&apos;s access. Deliberately not narrowed by the content filters. |
+| max_available_seq | [int64](#int64) |  | The largest <code>seq</code> assigned under the request&apos;s identity filters and the caller&apos;s access, over the log streams that still hold an entry (<code>0</code> when none does). Entries up to it may since have been removed by retention or <code>DeleteLogs</code>. |
+| has_more_older | [bool](#bool) |  | True when entries older than this window exist. |
+| has_more_newer | [bool](#bool) |  | True when entries newer than this window exist. |
+| next_resume_token | [string](#string) |  | Cursor to fetch the next window (pass it back with <code>oldest_first</code> to page forward, without it to page backward), or to start a <code>StreamLogs</code> that continues exactly here. |
+| scope_limited_filters | [CaiLogFilterField](#ondewo.nlu.CaiLogFilterField) | repeated | Filters that could only be applied WITHIN the returned window rather than across the whole history. A client displaying a match count must qualify it when this is non-empty. |
+| total_matching_count | [int64](#int64) | optional | The number of entries matching the filter over the whole stored history, regardless of the window and the cursors. Set only when <code>include_counts</code> was requested and the count finished within <code>ONDEWO_NLU_CAI_LOG_COUNT_TIMEOUT_S</code>. An UPPER BOUND when <code>scope_limited_filters</code> is non-empty. |
+| count_by_level | [ListLogsResponse.CountByLevelEntry](#ondewo.nlu.ListLogsResponse.CountByLevelEntry) | repeated | The matching entries counted per severity, keyed by the <code>ondewo.nlu.LogSeverity</code> value NAME (e.g. <code>LOG_SEVERITY_ERROR</code>; entries without a recognised severity under <code>LOG_SEVERITY_UNSPECIFIED</code>). Severities with no entry are omitted; the values sum to <code>total_matching_count</code>. Filled under the same conditions as <code>total_matching_count</code>. |
+
+
+
+
+
+
+<a name="ondewo.nlu.ListLogsResponse.CountByLevelEntry"></a>
+
+### ListLogsResponse.CountByLevelEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [int64](#int64) |  |  |
+
+
+
+
+
+
+<a name="ondewo.nlu.StreamLogsRequest"></a>
+
+### StreamLogsRequest
+The request message for <a href="index.html#ondewo.nlu.Logs.StreamLogs">Logs.StreamLogs</a>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| filter | [CaiLogFilter](#ondewo.nlu.CaiLogFilter) | optional | Optional. A filter to narrow the stream down to the entries of interest. The time window of the filter is meaningless for a live stream and is rejected with <code>INVALID_ARGUMENT</code> rather than ignored. |
+| tail_lines | [int32](#int32) | optional | Replay at most this many of the most recent stored entries before switching to live follow. <code>0</code> (the default) starts the follow with no historical replay; a negative value is treated as <code>0</code>; values above the server hard cap (<code>ONDEWO_NLU_CAI_LOG_HARD_MAX_LINES</code>, default 50000) are clamped to it. Applied to the FILTERED result. Ignored when <code>resume_token</code> or <code>after_seq</code> is set. |
+| resume_token | [string](#string) | optional | Optional. Resume exactly where a previous stream or page stopped. An opaque, server-encoded per-log-stream cursor that must be echoed back verbatim. Prefer it over <code>after_seq</code>. |
+| after_seq | [int64](#int64) | optional | Optional. Resume after this <code>seq</code>. Valid ONLY when the filter resolves to exactly one log stream; otherwise the request is rejected with <code>INVALID_ARGUMENT</code>. Ignored when <code>resume_token</code> is set. |
+| field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in every streamed <code>CaiLogEntry</code>, relative to <code>CaiLogEntry</code> (no <code>log_entries.</code> prefix). <code>log_stream</code> and <code>seq</code> are always populated. Unset or empty streams every field. An unknown path, or a path below a repeated field, is rejected with <code>INVALID_ARGUMENT</code> naming it. Applied after the server&apos;s secret redaction; never affects the envelope fields. |
+
+
+
+
+
+
+<a name="ondewo.nlu.StreamLogsResponse"></a>
+
+### StreamLogsResponse
+The response message for <a href="index.html#ondewo.nlu.Logs.StreamLogs">Logs.StreamLogs</a>. The stream
+carries an envelope rather than a bare entry so that a viewer can tell a healthy quiet source from a capture
+that has died.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| log_entries | [CaiLogEntry](#ondewo.nlu.CaiLogEntry) | repeated | The entries in this batch, oldest first. May be empty, e.g. on the final message. |
+| capture_state | [CaiLogCaptureState](#ondewo.nlu.CaiLogCaptureState) |  | The capture state of the log streams being followed, aggregated: <code>FAILED</code> if any has failed, else <code>DETACHED</code> if any is detached, else <code>CAPTURING</code> if any is capturing, else <code>STOPPED</code>. |
+| capture_error | [string](#string) |  | Why capture failed, when <code>capture_state</code> is <code>CAI_LOG_CAPTURE_STATE_FAILED</code>. |
+| dropped_line_count | [int64](#int64) |  | Total records deliberately not stored across the followed streams. See <a href="index.html#ondewo.nlu.CaiLogStream">CaiLogStream.dropped_line_count</a>. |
+| resume_token | [string](#string) |  | Cursor to resume this stream. Echo it into <code>StreamLogsRequest.resume_token</code> after a disconnect. |
+| end_reason | [string](#string) |  | Set on the final message when the stream was ended by the server. Human-readable text, not a contract: match on <code>end_reason_code</code>. |
+| end_reason_code | [CaiLogStreamEndReason](#ondewo.nlu.CaiLogStreamEndReason) |  | Set on the final message when the stream was ended by the server, together with <code>end_reason</code>; <code>CAI_LOG_STREAM_END_REASON_UNSPECIFIED</code> on every other message. |
+
+
+
+
+
+ <!-- end messages -->
+
+
+<a name="ondewo.nlu.CaiLogCaptureState"></a>
+
+### CaiLogCaptureState
+The state of CAI&apos;s capture of one log stream. This describes the CAPTURE, not the process or the
+container.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| CAI_LOG_CAPTURE_STATE_UNSPECIFIED | 0 | Unspecified. |
+| CAI_LOG_CAPTURE_STATE_CAPTURING | 1 | Capture is running. |
+| CAI_LOG_CAPTURE_STATE_STOPPED | 2 | Capture ended cleanly; the stream is complete up to the end of the process or the removal of the container. |
+| CAI_LOG_CAPTURE_STATE_FAILED | 3 | Capture failed or its owner stopped renewing it. The stored history may be incomplete and <code>capture_error</code> says why. |
+| CAI_LOG_CAPTURE_STATE_DETACHED | 4 | Another CAI server process holds the capture of this stream. |
+
+
+
+<a name="ondewo.nlu.CaiLogExportFormat"></a>
+
+### CaiLogExportFormat
+File format of an <a href="index.html#ondewo.nlu.Logs.ExportLogs">ExportLogs</a> export. Every format is UTF-8
+with <code>\n</code> line endings and one entry per record; a multi-line entry stays one record.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| CAI_LOG_EXPORT_FORMAT_UNSPECIFIED | 0 | Unspecified: identical to <code>CAI_LOG_EXPORT_FORMAT_TEXT</code>. |
+| CAI_LOG_EXPORT_FORMAT_TEXT | 1 | Plain text in the manner of <code>docker logs --timestamps</code>: one line per entry, <code>&lt;RFC 3339 UTC timestamp&gt; &lt;message&gt;</code>; continuation lines of a multi-line entry are indented by one tab. With <code>include_metadata</code> the timestamp is followed by the severity, the process or container name and the operation name (<code>-</code> when none), separated by single spaces. |
+| CAI_LOG_EXPORT_FORMAT_NDJSON | 2 | Newline-delimited JSON: one JSON object per line, the proto3 JSON form of a <a href="index.html#ondewo.nlu.CaiLogEntry">CaiLogEntry</a> (lowerCamelCase keys). Without <code>include_metadata</code> only <code>seq</code>, <code>logStream</code>, <code>timestamp</code>, <code>level</code> and <code>message</code> are written; with it every field. |
+| CAI_LOG_EXPORT_FORMAT_CSV | 3 | Comma-separated values (RFC 4180, every field quoted, embedded quotes doubled, embedded line breaks kept inside the quotes), with a header row. Columns without <code>include_metadata</code>: <code>timestamp,level,message</code>; with it: <code>seq,timestamp,timestamp_is_exact,level,log_source, channel,emitter,thread_name,process_name,log_stream,operation_name,operation_type,project_parent, container_id,container_name,replica_id,trace_id,physical_line_count,message</code>. |
+
+
+
+<a name="ondewo.nlu.CaiLogFilterField"></a>
+
+### CaiLogFilterField
+Identifies a field of <a href="index.html#ondewo.nlu.CaiLogFilter">CaiLogFilter</a>. Used by
+<a href="index.html#ondewo.nlu.ListLogsResponse">ListLogsResponse.scope_limited_filters</a> to declare which
+filters could only be applied inside the returned window.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| CAI_LOG_FILTER_FIELD_UNSPECIFIED | 0 | Unspecified. |
+| CAI_LOG_FILTER_FIELD_TEXT | 1 | <code>CaiLogFilter.text</code>. |
+| CAI_LOG_FILTER_FIELD_REGEX | 2 | <code>CaiLogFilter.regex</code>. |
+| CAI_LOG_FILTER_FIELD_LOG_SOURCES | 3 | <code>CaiLogFilter.log_sources</code>. |
+| CAI_LOG_FILTER_FIELD_EMITTER_PREFIXES | 4 | <code>CaiLogFilter.emitter_prefixes</code>. |
+| CAI_LOG_FILTER_FIELD_THREAD_NAMES | 5 | <code>CaiLogFilter.thread_names</code>. |
+| CAI_LOG_FILTER_FIELD_PROCESS_NAMES | 6 | <code>CaiLogFilter.process_names</code>. |
+
+
+
+<a name="ondewo.nlu.CaiLogSource"></a>
+
+### CaiLogSource
+What produced a log stream.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| CAI_LOG_SOURCE_UNSPECIFIED | 0 | Unspecified or unrecognised source. |
+| CAI_LOG_SOURCE_SERVER | 1 | A CAI gRPC server process (one worker of one replica) logging through its own logger. |
+| CAI_LOG_SOURCE_REMOTE_OPERATION_CONTAINER | 2 | The docker container a remote operation runs (build cache, training, RAG crawl, LLM evaluation or simulation, RAGFlow upload / removal / re-parse). |
+| CAI_LOG_SOURCE_HELPER_CONTAINER | 3 | A short-lived helper container a remote operation starts before its main container: the hardware check (phase <code>hw_check</code>) and the GPU pre-allocation (phase <code>gpu_prealloc</code>). |
+
+
+
+<a name="ondewo.nlu.CaiLogStreamChannel"></a>
+
+### CaiLogStreamChannel
+The output channel a log stream captures.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| CAI_LOG_STREAM_CHANNEL_UNSPECIFIED | 0 | The channel is not known. This is the honest value for a container started with a TTY (every remote operation container is), where the pseudo-terminal merges both channels into one stream. |
+| CAI_LOG_STREAM_CHANNEL_STDOUT | 1 | Standard output. |
+| CAI_LOG_STREAM_CHANNEL_STDERR | 2 | Standard error. The CAI server process logs here. |
+
+
+
+<a name="ondewo.nlu.CaiLogStreamEndReason"></a>
+
+### CaiLogStreamEndReason
+Why the SERVER ended a <code>StreamLogs</code> stream. Carried by the final
+<a href="index.html#ondewo.nlu.StreamLogsResponse">StreamLogsResponse</a> beside the human-readable
+<code>end_reason</code>. A stream ended by the client has no final message.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| CAI_LOG_STREAM_END_REASON_UNSPECIFIED | 0 | Not ended by the server: every message except the final one. |
+| CAI_LOG_STREAM_END_REASON_ALL_CAPTURES_TERMINATED | 1 | The capture of every followed log stream has terminated (<code>STOPPED</code> or <code>FAILED</code>) and every stored entry was sent. Nothing more will arrive for this filter. |
+| CAI_LOG_STREAM_END_REASON_MAX_DURATION | 2 | The server-side maximum stream duration (<code>ONDEWO_NLU_CAI_LOG_STREAM_MAX_DURATION_S</code>) was reached. Reconnect with the <code>resume_token</code> of the final message to continue seamlessly. |
+| CAI_LOG_STREAM_END_REASON_SERVER_SHUTDOWN | 3 | The CAI server process is shutting down. Reconnect, to another replica if there is one, with the <code>resume_token</code>. |
+| CAI_LOG_STREAM_END_REASON_PERMISSION_REVOKED | 4 | The caller lost the access the stream requires. The stream then ends with <code>PERMISSION_DENIED</code>. |
+| CAI_LOG_STREAM_END_REASON_CREDENTIALS_EXPIRED | 5 | The caller&apos;s credential expired. The stream then ends with <code>UNAUTHENTICATED</code>; reconnect with a fresh credential and the <code>resume_token</code>. |
+
+
+ <!-- end enums -->
+
+ <!-- end HasExtensions -->
+
+
+<a name="ondewo.nlu.Logs"></a>
+
+### Logs
+<p>Reads, follows, exports and erases the logs ONDEWO CAI captures: the log records of the CAI gRPC server
+processes themselves (every worker of every replica), the output of the docker containers that remote
+operations run (build cache, training, RAG crawl, LLM evaluation and simulation, RAGFlow upload / removal /
+re-parse) and of the short-lived helper containers that prepare them (hardware check, GPU pre-allocation).
+Long-running operations that run inside a CAI worker (agent export, import, restore, re-index, ranking
+optimization) are covered too: the server records they emit carry the operation&apos;s name.</p>
+<p>Entries are served from the CAI database, not from the docker daemon, so the logs of a container that was
+already removed, and of a server process that already exited, stay readable until retention or
+<code>DeleteLogs</code> removes them.</p>
+<p><b>Secrets are redacted server-side</b> when an entry is captured and again when it is read, so a
+redaction rule added later also applies to entries captured before it.</p>
+<p>Errors are reported as gRPC status codes: <code>INVALID_ARGUMENT</code> for a malformed name, filter,
+cursor, <code>resume_token</code>, <code>page_token</code> or <code>field_mask</code> (each naming the field);
+<code>NOT_FOUND</code> for an unknown log stream or operation, and for one the caller may not read;
+<code>RESOURCE_EXHAUSTED</code> when the server process already serves its maximum of concurrent streams or
+exports; <code>UNAVAILABLE</code> when the logs API is disabled (<code>ONDEWO_NLU_CAI_LOG_API_ENABLED</code>)
+or the database cannot be reached; <code>UNAUTHENTICATED</code> without a valid credential;
+<code>PERMISSION_DENIED</code> when the caller may read no logs at all.</p>
+<p>Authorization: entries that belong to no project (the server&apos;s own records outside any project RPC
+or operation) require the server permission <code>ServerPermission.Logs.ReadServerLogs</code>, granted to
+<code>SERVER_ADMIN</code> by default; a caller holding it reads every entry. Without it a caller reads only
+the entries tagged with a project in which it holds <code>ProjectPermission.Logs.ReadProjectLogs</code>,
+granted to <code>PROJECT_DEVELOPER</code> and above by default; entries of other projects are filtered out
+and are never reported as existing. <code>DeleteLogs</code> requires
+<code>ServerPermission.Logs.DeleteLogs</code>, granted to <code>SERVER_ADMIN</code> only. A long-running
+<code>StreamLogs</code> or <code>ExportLogs</code> re-checks the caller periodically and ends when the access
+was revoked or the credential expired.</p>
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| StreamLogs | [StreamLogsRequest](#ondewo.nlu.StreamLogsRequest) | [StreamLogsResponse](#ondewo.nlu.StreamLogsResponse) stream | <p>Streams captured log entries as they are written, in the manner of <code>docker logs --follow</code>. The stream replays <code>tail_lines</code> historical entries and then follows. It stays open until the capture of every matching log stream has terminated (only possible when the filter selects container streams alone: the server&apos;s own log streams never terminate while the server runs), until the client disconnects, or until the server-side maximum stream duration is reached.</p> <p>Limits: at most <code>ONDEWO_NLU_CAI_LOG_STREAM_MAX_DURATION_S</code> (default 3600) seconds per stream, after which the server sends a final message with <code>end_reason_code = CAI_LOG_STREAM_END_REASON_MAX_DURATION</code> and a <code>resume_token</code> to reconnect with; at most <code>ONDEWO_NLU_CAI_LOG_MAX_CONCURRENT_STREAMS</code> (default 8) concurrent streams per server process, beyond which a new stream is <code>RESOURCE_EXHAUSTED</code>. The server sends NO keep-alive message: a quiet filter sends nothing, so a client must not treat silence as a dead stream (use HTTP/2 keep-alive pings to detect a dead connection).</p> <p>Errors: <code>INVALID_ARGUMENT</code> for a filter carrying <code>start_time</code> or <code>end_time</code>, an <code>after_seq</code> with a filter that does not resolve to exactly one log stream, a malformed <code>resume_token</code>, an invalid <code>regex</code> or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for a named log stream or operation the caller may not read; <code>RESOURCE_EXHAUSTED</code> as above, and when one read of the stored entries exceeds <code>ONDEWO_NLU_CAI_LOG_QUERY_TIMEOUT_S</code> (narrow the filter); <code>UNAVAILABLE</code> when the database cannot be reached (reconnect with the last <code>resume_token</code>). When the caller&apos;s access is revoked or its credential expires during the stream, the server sends a final message (<code>CAI_LOG_STREAM_END_REASON_PERMISSION_REVOKED</code> / <code>CAI_LOG_STREAM_END_REASON_CREDENTIALS_EXPIRED</code>, with a <code>resume_token</code>) and ends the stream with <code>PERMISSION_DENIED</code> / <code>UNAUTHENTICATED</code>.</p> |
+| ListLogs | [ListLogsRequest](#ondewo.nlu.ListLogsRequest) | [ListLogsResponse](#ondewo.nlu.ListLogsResponse) | <p>Returns a bounded, filtered page of captured log entries. Supports a time window, severity filtering, a regular expression, a plain-text search and cursor paging in both directions for infinite scrolling.</p> <p>No time window is required: without <code>start_time</code> / <code>end_time</code> the window is the newest <code>max_lines</code> matching entries (or, with <code>oldest_first</code>, the oldest after the cursor). With <code>include_counts</code> the response also carries the number of matching entries per severity. The <code>next_resume_token</code> of a response can be handed to <code>StreamLogs</code> to continue live exactly where the page ended, without a gap or a duplicate.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for an invalid or over-long <code>regex</code>, a <code>start_time</code> after <code>end_time</code>, <code>before_seq</code> / <code>after_seq</code> combined with <code>resume_token</code> or with a filter that does not resolve to exactly one log stream, a negative <code>before_seq</code> / <code>after_seq</code>, a malformed <code>resume_token</code> or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for a named log stream or operation the caller may not read; <code>RESOURCE_EXHAUSTED</code> when the query exceeds <code>ONDEWO_NLU_CAI_LOG_QUERY_TIMEOUT_S</code> (narrow the filter: log streams, time window or severity); <code>UNAVAILABLE</code> when the database cannot be reached.</p> <p>A page is bounded by size as well as by <code>max_lines</code>: when its messages would exceed the server&apos;s size budget it is cut (a forward page keeps its oldest entries, a backward page its newest) and reported with <code>truncated = true</code>; the cursors continue exactly where it was cut.</p> |
+| GetLogStream | [GetLogStreamRequest](#ondewo.nlu.GetLogStreamRequest) | [CaiLogStream](#ondewo.nlu.CaiLogStream) | <p>Returns one log stream, i.e. the capture of one server process or of one container.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for a malformed <code>name</code> or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown log stream or one the caller may not read.</p> |
+| ListLogStreams | [ListLogStreamsRequest](#ondewo.nlu.ListLogStreamsRequest) | [ListLogStreamsResponse](#ondewo.nlu.ListLogStreamsResponse) | <p>Lists the log streams CAI has captured. A server process yields a new log stream every time it starts, and a container every time it is (re)started under a new container id. Ordered by <code>capture_started_at</code>, newest first.</p> <p>A caller without <code>ServerPermission.Logs.ReadServerLogs</code> sees only the log streams of the projects in which it holds <code>ProjectPermission.Logs.ReadProjectLogs</code>; the server&apos;s own log streams are not listed to it, although <code>ListLogs</code> and <code>StreamLogs</code> return their entries that are tagged with such a project.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for a malformed <code>page_token</code>, <code>CAI_LOG_CAPTURE_STATE_UNSPECIFIED</code> in <code>capture_states</code> or an unknown <code>field_mask</code> path.</p> |
+| ExportLogs | [ExportLogsRequest](#ondewo.nlu.ExportLogsRequest) | [ExportLogsResponse](#ondewo.nlu.ExportLogsResponse) stream | <p>Exports the captured log entries matching a filter as a file: plain text, NDJSON or CSV, streamed in chunks. Entries are exported oldest first with the same filter semantics and the same server-side secret redaction as <code>ListLogs</code>; unlike <code>ListLogs</code> the content filters are applied to EVERY entry of the window. Concatenating the <code>chunk</code>s of all messages in order yields the file.</p> <p>A bounded time window is REQUIRED: <code>filter.start_time</code> AND <code>filter.end_time</code> must both be set, with <code>start_time</code> before <code>end_time</code>.</p> <p>Limits: each <code>chunk</code> is at most 1 MiB; an export holds at most <code>ONDEWO_NLU_CAI_LOG_EXPORT_MAX_ENTRIES</code> (default 1000000) entries and at most <code>ONDEWO_NLU_CAI_LOG_EXPORT_MAX_BYTES</code> (default 1 GiB) of output. When a limit is reached the export ends early with <code>truncated = true</code> on the last message; so does an export one of whose reads exceeds <code>ONDEWO_NLU_CAI_LOG_QUERY_TIMEOUT_S</code>. At most <code>ONDEWO_NLU_CAI_LOG_MAX_CONCURRENT_EXPORTS</code> (default 1) exports run per server process, beyond which a new one is <code>RESOURCE_EXHAUSTED</code>.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for a missing, empty or inverted time window, an invalid <code>regex</code> or an unknown <code>format</code> value; <code>NOT_FOUND</code> for a named log stream or operation the caller may not read; <code>RESOURCE_EXHAUSTED</code> as above. A revoked access or an expired credential ends the export with <code>PERMISSION_DENIED</code> / <code>UNAUTHENTICATED</code> and no last message.</p> |
+| DeleteLogs | [DeleteLogsRequest](#ondewo.nlu.DeleteLogsRequest) | [DeleteLogsResponse](#ondewo.nlu.DeleteLogsResponse) | <p>Permanently deletes captured log entries matching a filter. Only the identity filters and the time window apply; content filters are rejected. A time window alone is a valid filter. A log stream whose last entry was deleted is removed too, unless it is still <code>CAI_LOG_CAPTURE_STATE_CAPTURING</code>. A capture that is still running keeps writing, so entries emitted after the deletion are stored again.</p> <p>Idempotent: repeating a deletion succeeds and reports <code>0</code> deleted entries. With <code>validate_only</code> nothing is deleted and the counts are what would be deleted.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for an empty filter, a content filter (<code>text</code>, <code>regex</code>, <code>log_levels</code>, <code>min_log_level</code>, <code>include_unleveled_lines</code>, <code>emitter_prefixes</code>, <code>thread_names</code>, <code>trace_ids</code>; presence alone counts) or a <code>start_time</code> after <code>end_time</code>; <code>PERMISSION_DENIED</code> without <code>ServerPermission.Logs.DeleteLogs</code>; <code>RESOURCE_EXHAUSTED</code> when one deletion step exceeds <code>ONDEWO_NLU_CAI_LOG_QUERY_TIMEOUT_S</code> (what was deleted until then stays deleted; repeat the request); <code>UNAVAILABLE</code> when the database cannot be reached.</p> |
+
+ <!-- end services -->
+
+
+
 <a name="ondewo/nlu/operation_metadata.proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
@@ -10636,6 +11359,8 @@ The request message for <a href="index.html#ondewo.nlu.Operations.GetRemoteOpera
 | container_id | [string](#string) |  | Optional. Scope the query to a single container of the operation, identified by its docker container id. Empty (the default) queries the operation&apos;s currently-registered container, preserving the legacy single-container behavior. When the container has finished and been removed, its persisted logs are served from the server-side log archive. |
 | before_seq | [int64](#int64) |  | Optional cursor for infinite-scroll-UP paging: return the newest lines with <a href="index.html#ondewo.nlu.RemoteOperationContainerLogLine">seq</a> &lt; <code>before_seq</code> (older window). <code>0</code> (the default) disables backward paging. |
 | after_seq | [int64](#int64) |  | Optional cursor for infinite-scroll-DOWN paging: return lines with <code>seq</code> &gt; <code>after_seq</code> (newer window). <code>0</code> (the default) disables forward paging. |
+| field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in every returned <code>RemoteOperationContainerLogLine</code>, relative to that message (no <code>log_lines.</code> prefix). <code>seq</code> and <code>log_stream</code> are always populated. Unset or empty returns every field. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it. |
+| resume_token | [string](#string) |  | Optional. An opaque cursor from a previous response&apos;s <code>next_resume_token</code>. Use it instead of <code>after_seq</code> / <code>before_seq</code> when the operation ran several containers. Cannot be combined with <code>before_seq</code> or <code>after_seq</code>. |
 
 
 
@@ -10655,6 +11380,8 @@ The response message for <a href="index.html#ondewo.nlu.Operations.GetRemoteOper
 | min_available_seq | [int64](#int64) |  | The smallest <code>seq</code> currently available for this container (its oldest captured line). A client paging up has reached the beginning when the returned lines start at this value. |
 | max_available_seq | [int64](#int64) |  | The largest <code>seq</code> currently available for this container (its newest captured line). |
 | has_more_older | [bool](#bool) |  | True when older lines than the returned window still exist (i.e. the window&apos;s first <code>seq</code> &gt; <code>min_available_seq</code>) — the client may keep scrolling up. |
+| next_resume_token | [string](#string) |  | Cursor to fetch the next window, or to start a <code>StreamRemoteOperationContainerLogs</code> (or a <code>Logs.StreamLogs</code>) that continues exactly where this window ended. |
+| has_more_newer | [bool](#bool) |  | True when entries newer than this window exist. |
 
 
 
@@ -10858,7 +11585,8 @@ A single parsed container log line, emitted by both the streaming and the query 
 | message | [string](#string) |  | The log message text, with ANSI colour codes stripped and secrets redacted. |
 | container_id | [string](#string) |  | The docker container id this line was produced by. Lets a client attribute or group lines when an operation ran several containers. Empty when the id was not captured. |
 | container_name | [string](#string) |  | The docker container name this line was produced by. Empty when unavailable. |
-| seq | [int64](#int64) |  | The monotonically-increasing sequence number of this line within its container&apos;s captured log (assigned by the server-side capture). Used as the cursor for infinite-scroll paging. <code>0</code> when the line was produced by a legacy path that did not assign a sequence. |
+| seq | [int64](#int64) |  | Ordering cursor of this line, assigned by the database. Monotonically increasing WITHIN ONE CONTAINER but NOT contiguous: values come from a sequence shared by every log stream and are removed by retention. Never compute the next cursor as <code>seq + 1</code>; pass it back as <code>after_seq</code> / <code>before_seq</code> (strictly greater / smaller) or use <code>resume_token</code>. <code>0</code> when the line was produced by a legacy path that did not assign a sequence. |
+| log_stream | [string](#string) |  | Resource name of the log stream this line belongs to (see <a href="index.html#ondewo.nlu.CaiLogEntry">CaiLogEntry.log_stream</a>). |
 
 
 
@@ -10926,6 +11654,8 @@ The request message for <a href="index.html#ondewo.nlu.Operations.StreamRemoteOp
 | min_log_level | [LogSeverity](#ondewo.nlu.LogSeverity) |  | Only stream lines at or above this loguru severity. <code>LOG_SEVERITY_UNSPECIFIED</code> (the default) streams every line regardless of level. |
 | tail_lines | [int32](#int32) |  | Replay at most this many of the most recent existing log lines before switching to live follow. <code>0</code> (the default) starts the follow with no historical replay. |
 | container_id | [string](#string) |  | Optional. Scope the stream to a single container of the operation, identified by its docker container id (as returned by <a href="index.html#ondewo.nlu.RemoteOperationContainer">RemoteOperationContainer</a>). Empty (the default) streams the operation&apos;s currently-registered container, preserving the legacy single-container behavior. |
+| regex | [string](#string) |  | Optional. Only stream lines whose message matches this regular expression (Python <code>re</code> syntax, at most 512 characters). Empty (the default) disables regex filtering. An invalid, oversized or catastrophically backtracking pattern is rejected with <code>INVALID_ARGUMENT</code>. |
+| resume_token | [string](#string) |  | Optional. Resume exactly where a previous stream or <code>GetRemoteOperationContainerLogs</code> page stopped: the <code>next_resume_token</code> of that response, echoed back verbatim. When set, no historical replay is applied and <code>tail_lines</code> is ignored. The token is interchangeable with <code>Logs.StreamLogs</code> / <code>Logs.ListLogs</code> tokens. |
 
 
 
@@ -13272,6 +14002,26 @@ Represents an audio file resource attached to a session (input recording or gene
 
 
 
+<a name="ondewo.nlu.CancelTurn"></a>
+
+### CancelTurn
+Cancels a turn. At least one of <code>response_id</code> and <code>client_turn_id</code> must be set; when both
+are, <code>client_turn_id</code> is authoritative.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| response_id | [string](#string) |  | The server's <code>response_id</code> of the turn, when the client has already received it; empty otherwise. |
+| client_turn_id | [string](#string) |  | <code>StreamingDetectIntentRequest.client_turn_id</code> of the turn. |
+| turn_interruption_reason | [TurnInterruptionReason](#ondewo.nlu.TurnInterruptionReason) |  | Why the turn is cancelled. |
+| decided_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Wall-clock time at which the client decided to cancel. Telemetry only. |
+| background_work_policy | [BackgroundWorkPolicy](#ondewo.nlu.BackgroundWorkPolicy) |  | What happens to background work the turn started. |
+
+
+
+
+
+
 <a name="ondewo.nlu.ContextFilter"></a>
 
 ### ContextFilter
@@ -13504,6 +14254,25 @@ This message contains a detected intent
 | algorithm | [string](#string) |  | intent detection algorithm |
 | fulfillment_messages | [Intent.Message](#ondewo.nlu.Intent.Message) | repeated | collection of rich messages to present to the user This field is set only for the first detected intent. For the rest of the intents the messages are not resolved and the raw messages for the current language code are available in self.intent.messages |
 | required_param_missing | [bool](#bool) |  | This field is set to: <ul> <li><code>true</code> if the matched intent has required parameters and not all of the required parameter values have been collected.</li> <li><code>false</code> if all required parameter values have been collected, or if the matched intent doesn&apos;t contain any required parameters.</li> </ul> |
+
+
+
+
+
+
+<a name="ondewo.nlu.DiscardDraft"></a>
+
+### DiscardDraft
+Discards the session step of a preemptive draft: a turn the client started speculatively on a partial
+transcript and then did not use. The server deletes the session step only when it belongs to this session and its
+request carried <code>QueryParameters.preemptive_draft</code> = true; it answers
+<code>TURN_CONTROL_ACK_STATUS_DRAFT_DISCARDED</code>. Any other step is kept and the server answers
+<code>TURN_CONTROL_ACK_STATUS_UNKNOWN_TURN</code>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| response_id | [string](#string) |  | The server's <code>response_id</code> of the draft turn. |
 
 
 
@@ -13882,6 +14651,69 @@ This message is a request to get a session step
 
 
 
+<a name="ondewo.nlu.GetWarmTransferIntroOutcomeRequest"></a>
+
+### GetWarmTransferIntroOutcomeRequest
+The request for the outcome of a warm transfer intro.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| intro_session | [string](#string) |  | Required. The intro session. Format: <code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;</code>. A session that was not prepared by <code>PrepareWarmTransferIntro</code> is answered with <code>NOT_FOUND</code>. |
+
+
+
+
+
+
+<a name="ondewo.nlu.HeardMessage"></a>
+
+### HeardMessage
+What the user heard of one spoken message of a turn.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| fulfillment_message_index | [int32](#int32) |  | Index into the turn's <code>QueryResult.fulfillment_messages</code>; <code>-1</code> for a filler, which is not one of them. |
+| platform | [Intent.Message.Platform](#ondewo.nlu.Intent.Message.Platform) |  | Platform of that fulfillment message. |
+| full_text | [string](#string) |  | The text that was synthesized for the message, SIP and SSML markup stripped. |
+| heard_text | [string](#string) |  | The prefix of <code>full_text</code> the user heard, cut back to a word boundary. |
+| heard_char_count | [int32](#int32) |  | Length of <code>heard_text</code> in Unicode code points. |
+| heard_audio_duration_in_s | [float](#float) |  | Duration of the message's audio that was played to the user, in seconds. |
+| total_audio_duration_in_s | [float](#float) |  | Duration of the message's whole audio, in seconds; 0 when it was never synthesized. |
+| completed | [bool](#bool) |  | The message was played to its end. |
+| never_started | [bool](#bool) |  | Nothing of the message was played (e.g. it was still queued when the turn was interrupted). |
+| skipped_sip_trigger | [bool](#bool) |  | The message carried a SIP trigger (e.g. a transfer or a hangup) that was NOT executed because the turn was interrupted first. |
+| filler_id | [string](#string) |  | For a filler, the filler id the server sent in <code>diagnostic_info.ondewo_filler.filler_id</code>; empty otherwise. |
+
+
+
+
+
+
+<a name="ondewo.nlu.HeardReport"></a>
+
+### HeardReport
+Reports what the user heard of a turn's answer. At least one of <code>response_id</code> and
+<code>client_turn_id</code> must be set. The server keeps the report with the highest <code>revision</code> per
+turn and ignores a lower or equal one.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| response_id | [string](#string) |  | The server's <code>response_id</code> of the turn, when the client has already received it; empty otherwise. |
+| client_turn_id | [string](#string) |  | <code>StreamingDetectIntentRequest.client_turn_id</code> of the turn. |
+| revision | [int32](#int32) |  | Revision of this report, starting at 1. A later, more precise measurement of the same turn carries a higher revision. |
+| turn_interruption_reason | [TurnInterruptionReason](#ondewo.nlu.TurnInterruptionReason) |  | Why the turn was interrupted. |
+| heard_messages | [HeardMessage](#ondewo.nlu.HeardMessage) | repeated | One entry per message of the turn that was spoken, queued or skipped, in playback order. |
+| heard_text_precision | [HeardTextPrecision](#ondewo.nlu.HeardTextPrecision) |  | How the heard text was determined. |
+| caller_overlap_duration_in_s | [float](#float) |  | Duration of heard audio that was played after the user had started speaking (the overlap of bot and user), in seconds. |
+
+
+
+
+
+
 <a name="ondewo.nlu.ImageFileResource"></a>
 
 ### ImageFileResource
@@ -13915,6 +14747,37 @@ Instructs the speech recognizer how to process the audio content.
 | sample_rate_hertz | [int32](#int32) |  | Required. Sample rate (in Hertz) of the audio content sent in the query. Refer to <a href="/speech/docs/basics">Cloud Speech API documentation</a> for more details. |
 | language_code | [string](#string) |  | Required. The language of the supplied audio. Dialogflow does not do translations. See <a href="https://dialogflow.com/docs/languages">Language Support</a> for a list of the currently supported language codes. Note that queries in the same session do not necessarily need to specify the same language. |
 | phrase_hints | [string](#string) | repeated | Optional. The collection of phrase hints which are used to boost accuracy of speech recognition. Refer to <a href="/speech/docs/basics#phrase-hints">Cloud Speech API documentation</a> for more details. |
+
+
+
+
+
+
+<a name="ondewo.nlu.InterruptTurnRequest"></a>
+
+### InterruptTurnRequest
+The request to interrupt a turn of a session outside a <code>StreamingDetectIntent</code> stream.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| session | [string](#string) |  | Required. The session of the turn. Format: <code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;</code>. |
+| turn_control | [TurnControl](#ondewo.nlu.TurnControl) |  | Required. The control to apply. |
+
+
+
+
+
+
+<a name="ondewo.nlu.InterruptTurnResponse"></a>
+
+### InterruptTurnResponse
+The response to an <code>InterruptTurnRequest</code>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| turn_control_ack | [TurnControlAck](#ondewo.nlu.TurnControlAck) |  | Outcome of the control. |
 
 
 
@@ -14744,7 +15607,7 @@ Emitted on a streaming DetectIntent when an LLM invocation starts.
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | llm_call_id | [string](#string) |  | Collector-assigned id grouping all events emitted for this LLM call. |
-| provider | [string](#string) |  | Provider tag: "autogen" | "langchain" | "openai" | "anthropic" | ... |
+| provider | [string](#string) |  | Provider tag: "langchain" | "openai" | "anthropic" | ... ("autogen" only on telemetry recorded before AutoGen was removed). |
 | model_name | [string](#string) |  | Concrete model identifier (e.g. "claude-3-5-sonnet-20241022"). |
 | agent_name | [string](#string) |  | intent_agent executor / agent name owning the call. |
 | start_time | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Wall-clock start of the LLM call. |
@@ -15042,7 +15905,7 @@ Telemetry for a single LLM invocation inside one DetectIntent turn.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| provider | [string](#string) |  | Provider tag: "autogen" | "langchain" | "openai" | "anthropic" | ... |
+| provider | [string](#string) |  | Provider tag: "langchain" | "openai" | "anthropic" | ... ("autogen" only on telemetry recorded before AutoGen was removed). |
 | model_name | [string](#string) |  | Concrete model identifier (e.g. "Qwen/Qwen3.6-27b-fp8"). |
 | agent_name | [string](#string) |  | intent_agent executor / agent name. |
 | llm_token_usage | [LlmTokenUsage](#ondewo.nlu.LlmTokenUsage) |  | Totals for this call. |
@@ -15077,14 +15940,14 @@ Telemetry for a single LLM invocation inside one DetectIntent turn.
 | cached_input_tokens | [int32](#int32) |  | Number of input tokens served from the provider-side prompt cache (Anthropic <code>cache_read_input_tokens</code>). |
 | cache_creation_input_tokens | [int32](#int32) |  | Number of input tokens written to the provider-side prompt cache (Anthropic <code>cache_creation_input_tokens</code>). |
 | langsmith_run_url | [string](#string) |  | LangSmith run URL for direct click-through when LangSmith tracing is active. |
-| team_name | [string](#string) |  | Autogen team display name owning the call. |
-| team_id | [string](#string) |  | Autogen team identifier (UUID). |
-| agent_role | [string](#string) |  | Autogen agent role tag (user_proxy | assistant | tool_executor | reflection). |
-| sender_agent | [string](#string) |  | Name of the autogen agent that produced the message. |
-| recipient_agent | [string](#string) |  | Name of the autogen agent that received the message. |
-| turn_index | [int32](#int32) |  | Zero-based position of this LLM call inside the autogen <code>run_stream()</code> sequence. |
-| reflection_iterations | [int32](#int32) |  | Number of reflection loops executed in <code>robust_assistant_agent</code> for this call. |
-| termination_reason | [string](#string) |  | Autogen <code>TaskResult.stop_reason</code> string when surfaced. |
+| team_name | [string](#string) |  | Display name of the agent team owning the call; empty for a single agent. |
+| team_id | [string](#string) |  | Identifier (UUID) of the agent team owning the call. |
+| agent_role | [string](#string) |  | Role tag of the agent that made the call inside its team. |
+| sender_agent | [string](#string) |  | Name of the agent that produced the message. |
+| recipient_agent | [string](#string) |  | Name of the agent that received the message. |
+| turn_index | [int32](#int32) |  | Zero-based position of this LLM call inside the agent run&apos;s sequence of LLM calls. |
+| reflection_iterations | [int32](#int32) |  | Deprecated: number of reflection loops of the removed AutoGen <code>robust_assistant_agent</code> for this call. No current agent runs reflection loops, so it is 0. |
+| termination_reason | [string](#string) |  | Stop reason of the agent team run when surfaced (formerly AutoGen <code>TaskResult.stop_reason</code>). |
 | evaluator_runs_join_key | [string](#string) |  | Join key linking this LLM call to an evaluator run (see llm_evaluation.proto). |
 | llm_evaluation_feedbacks | [LlmEvaluationFeedback](#ondewo.nlu.LlmEvaluationFeedback) | repeated | Immediate inline feedback recorded inside the turn (e.g. self-grading by a reflection agent). Each entry is a single LlmEvaluationFeedback record. |
 | ccai_service_name | [string](#string) |  | Resource name of the CCAI service that issued this LLM call. |
@@ -15104,7 +15967,7 @@ Telemetry for a single LLM invocation inside one DetectIntent turn.
 | ccai_service_provider | [CcaiServiceProvider](#ondewo.nlu.CcaiServiceProvider) |  | Provider of the ccai service |
 | llm_safety_assessment | [LlmSafetyAssessment](#ondewo.nlu.LlmSafetyAssessment) |  | Native (regex / substring, no-LLM) safety assessment computed at telemetry build time over the call's input / output text. Distinct from the offline LLM-judge safety evaluators in <code>llm_evaluation.proto</code>: this is the live MONITORING signal on real DetectIntent traffic. Unset when safety scoring is disabled. |
 | llm_retrieval_metadata | [LlmRetrievalMetadata](#ondewo.nlu.LlmRetrievalMetadata) |  | Typed view of the retrieved RAG chunks for this LLM call. Populated alongside the unstructured <code>outputs.retrieved_chunks</code> Struct (field 18, kept for back-compat); both carry the same chunk list. Unset for non-retrieval calls. |
-| llm_call_id | [string](#string) |  | Id of THIS LLM call. Same identifier the streaming telemetry events carry as <code>llm_call_id</code> (<code>LlmLlmCallStartedEvent</code>, <code>LlmToolCallStartedEvent</code>, ...), so an aggregate or a persisted row can be correlated back to the live event stream. Distinct from <code>run_id</code> (field 11), which is the UPSTREAM framework's id (autogen / langchain). |
+| llm_call_id | [string](#string) |  | Id of THIS LLM call. Same identifier the streaming telemetry events carry as <code>llm_call_id</code> (<code>LlmLlmCallStartedEvent</code>, <code>LlmToolCallStartedEvent</code>, ...), so an aggregate or a persisted row can be correlated back to the live event stream. Distinct from <code>run_id</code> (field 11), which is the UPSTREAM framework's id (e.g. langchain). |
 
 
 
@@ -15248,7 +16111,7 @@ Metadata for one tool call executed by the LLM.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| tool_call_id | [string](#string) |  | Stable id assigned by the upstream framework (autogen / langchain). |
+| tool_call_id | [string](#string) |  | Stable id assigned by the upstream framework (e.g. langchain). |
 | tool_name | [string](#string) |  | Name of the tool / function invoked. |
 | start_time | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Wall-clock start time of the tool call. |
 | end_time | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Wall-clock end time of the tool call. |
@@ -15271,7 +16134,7 @@ Emitted on a streaming DetectIntent when a tool call starts.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| tool_call_id | [string](#string) |  | Stable id assigned by the upstream framework (autogen / langchain). |
+| tool_call_id | [string](#string) |  | Stable id assigned by the upstream framework (e.g. langchain). |
 | tool_name | [string](#string) |  | Name of the tool / function invoked. |
 | arguments | [google.protobuf.Struct](#google.protobuf.Struct) |  | Tool arguments as a structured payload (Struct kept as-is; not a custom Message). |
 | start_time | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Wall-clock start time of the tool call. |
@@ -15299,7 +16162,44 @@ One tool's invocation aggregate across the scope.
 | llm_token_usage | [LlmTokenUsage](#ondewo.nlu.LlmTokenUsage) |  | Summed tool-call token usage (input / output / total). |
 | arguments | [google.protobuf.Struct](#google.protobuf.Struct) |  | Arguments the representative invocation was called with, as a structured payload (Struct kept as-is; not a custom Message). Unset when the source metadata carried none. |
 | llm_call_id | [string](#string) |  | Groups the representative invocation under its <code>LlmTelemetry</code> entry. |
-| tool_call_id | [string](#string) |  | Stable id of the representative invocation, assigned by the upstream framework (autogen / langchain). |
+| tool_call_id | [string](#string) |  | Stable id of the representative invocation, assigned by the upstream framework (e.g. langchain). |
+
+
+
+
+
+
+<a name="ondewo.nlu.PrepareWarmTransferIntroRequest"></a>
+
+### PrepareWarmTransferIntroRequest
+The request to prepare the intro session of a warm transfer.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| intro_session | [string](#string) |  | Required. The intro session, which must not exist yet. Format: <code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;</code>. An existing session that was not prepared with the same <code>transfer_request_id</code> is refused with <code>ALREADY_EXISTS</code>. |
+| source_session | [string](#string) |  | Required. The caller's session the intro summarises. Format: <code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;</code>. A session of another project than <code>intro_session</code> is refused with <code>INVALID_ARGUMENT</code>. |
+| config | [WarmTransferIntroConfig](#ondewo.nlu.WarmTransferIntroConfig) |  | The configuration of the intro. |
+| language_code | [string](#string) |  | The language of the intro session. |
+| transfer_request_id | [string](#string) |  | Required. The idempotency key of the transfer. |
+
+
+
+
+
+
+<a name="ondewo.nlu.PrepareWarmTransferIntroResponse"></a>
+
+### PrepareWarmTransferIntroResponse
+The response to a <code>PrepareWarmTransferIntroRequest</code>. Never carries the intro text.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| text_source_used | [WarmTransferIntroTextSource](#ondewo.nlu.WarmTransferIntroTextSource) |  | The source the intro text was rendered from. |
+| text_fell_back | [bool](#bool) |  | True when the LLM failed or exceeded its budget and the TEMPLATE was used instead. |
+| intro_text_chars | [int32](#int32) |  | The length of the intro text in characters. |
+| prompt_digest | [string](#string) |  | The SHA-256 (hex) of the resolved prompt, for audit. |
 
 
 
@@ -15359,6 +16259,7 @@ For a phone bot, this is the phone number +123456789 the user called (Note: This
 https://aim-develop.ondewo.com/ |
 | identified_user_id | [string](#string) |  | Id of the &quot;identified user&quot; e.g. for a chatbot the email address or for a phone bot the phone number of the user This field can also be used for a customized tracking id or tag id |
 | transcriptions | [S2tTranscription](#ondewo.nlu.S2tTranscription) | repeated | transcriptions of the user input sorted by score |
+| preemptive_draft | [bool](#bool) |  | Optional. Marks the request as a preemptive draft: a turn the client (e.g. ondewo-csi) starts speculatively, e.g. on a partial transcript, and may later discard with <code>TurnControl.discard_draft</code>. The server records the mark on the session step of this request. A <code>DiscardDraft</code> deletes only a session step of the same session whose request carried this mark. A server that does not know this field ignores it and keeps the step. |
 
 
 
@@ -15416,6 +16317,7 @@ Chunk information for a document chunk referenced in a RAG based <code>Streaming
 | similarity | [float](#float) |  | Similarity score of this chunk for response it is retruned with. |
 | document_url | [string](#string) |  | For crawled documents the URL of the source document. For any other document it is left empty. |
 | deep_link_url | [string](#string) |  | For crawled documents link to the source document that directly jumps to the chunk's location on the page using a text fragment anchor (a bit fragile and might not always work). For any other document it is left empty. |
+| document_title | [string](#string) |  | Title of the document (optional). |
 
 
 
@@ -15735,6 +16637,8 @@ Multiple request messages should be sent in order:
 | query_input | [QueryInput](#ondewo.nlu.QueryInput) |  | Required. The input specification. It can be set to: <ol> <li>an audio config which instructs the speech recognizer how to process the speech audio,</li> <li>a conversational query in the form of text, or</li> <li>an event that specifies which intent to trigger.</li> </ol> |
 | single_utterance | [bool](#bool) |  | Optional. If <code>false</code> (default), recognition does not cease until the client closes the stream. If <code>true</code>, the recognizer will detect a single spoken utterance in input audio. Recognition ceases when it detects the audio&apos;s voice has stopped or paused. In this case, once a detected intent is received, the client should close the stream and start a new request with a new stream as needed. This setting is ignored when <code>query_input</code> is a piece of text or an event. |
 | input_audio | [bytes](#bytes) |  | Optional. The input audio content to be recognized. Must be sent if <code>query_input</code> was set to a streaming input audio config. The complete audio over all streaming messages must not exceed 1 minute. |
+| turn_control | [TurnControl](#ondewo.nlu.TurnControl) |  | Optional. Controls a turn of this stream: cancels it, reports what the user heard of its answer, or discards the session step of a preemptive draft. Sent ALONE (no <code>query_input</code>) on a call-length stream; the server applies it in stream order and starts no turn for it. Send it only to a server that advertised the initial metadata <code>x-ondewo-cai-turn-control: 1</code> on this stream: an older server treats a request without <code>query_input</code> as a malformed turn and ends the stream. |
+| client_turn_id | [string](#string) |  | Optional. Client-minted id (e.g. a uuid4 hex) of the turn this request STARTS; set together with <code>query_input</code>. The server echoes it on every response of that turn (<code>StreamingDetectIntentResponse.client_turn_id</code>), and a <code>CancelTurn</code> or <code>HeardReport</code> can name the turn by it before the server's <code>response_id</code> is known. |
 
 
 
@@ -15763,6 +16667,8 @@ Multiple response messages can be returned in order:
 | llm_thinking_delta | [LlmThinkingDeltaEvent](#ondewo.nlu.LlmThinkingDeltaEvent) |  | Emitted for an incremental LLM thinking (reasoning) update. |
 | llm_token_usage_update | [LlmTokenUsageUpdateEvent](#ondewo.nlu.LlmTokenUsageUpdateEvent) |  | Emitted when the running LLM token-usage totals are updated. |
 | llm_agent_node_event | [LlmAgentNodeEvent](#ondewo.nlu.LlmAgentNodeEvent) |  | Emitted when a node of an AI Team graph starts, completes or fails. |
+| turn_control_ack | [TurnControlAck](#ondewo.nlu.TurnControlAck) |  | Set on the response that acknowledges a <code>CancelTurn</code> or a <code>DiscardDraft</code> sent as <code>StreamingDetectIntentRequest.turn_control</code>; a <code>HeardReport</code> is not acknowledged on the stream. A response that carries it carries no query result and is never an answer. The acknowledgement of a <code>CancelTurn</code> is sent after every other response of the cancelled turn, so no response of that turn follows it. The acknowledgement of a <code>DiscardDraft</code> is sent once the discard is decided, between turns, with the draft's <code>response_id</code> and no <code>client_turn_id</code>: <code>TURN_CONTROL_ACK_STATUS_DRAFT_DISCARDED</code> when the draft's session step was deleted, <code>TURN_CONTROL_ACK_STATUS_UNKNOWN_TURN</code> when no step was deleted. Not part of <code>telemetry_event</code>. |
+| client_turn_id | [string](#string) |  | Echo of <code>StreamingDetectIntentRequest.client_turn_id</code> of the turn this response belongs to; empty when the client sent none. |
 
 
 
@@ -15828,6 +16734,42 @@ Represents the natural language text to be processed.
 | ----- | ---- | ----- | ----------- |
 | text | [string](#string) |  | Required. The UTF-8 encoded natural language text to be processed. Text length must not exceed 256 bytes. |
 | language_code | [string](#string) |  | Required. The language of this conversational query. See <a href="https://dialogflow.com/docs/languages">Language Support</a> for a list of the currently supported language codes. Note that queries in the same session do not necessarily need to specify the same language. |
+
+
+
+
+
+
+<a name="ondewo.nlu.TurnControl"></a>
+
+### TurnControl
+Controls one turn of a session. Sent as <code>StreamingDetectIntentRequest.turn_control</code> on a call-length
+stream, or in an <code>InterruptTurnRequest</code>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| cancel_turn | [CancelTurn](#ondewo.nlu.CancelTurn) |  | Cancel the turn: stop generating its answer. Acknowledged with a <code>TurnControlAck</code>. |
+| heard_report | [HeardReport](#ondewo.nlu.HeardReport) |  | Report what the user heard of the turn's answer, so the server rewrites the session step and the LLM memory to it. |
+| discard_draft | [DiscardDraft](#ondewo.nlu.DiscardDraft) |  | Discard the session step of a preemptive draft the client did not use. Acknowledged with a <code>TurnControlAck</code>. |
+
+
+
+
+
+
+<a name="ondewo.nlu.TurnControlAck"></a>
+
+### TurnControlAck
+Acknowledges a turn control.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| response_id | [string](#string) |  | The server's <code>response_id</code> of the turn; empty when it is not known (e.g. a turn cancelled before it started). |
+| client_turn_id | [string](#string) |  | <code>client_turn_id</code> of the turn, as sent by the client. |
+| turn_control_ack_status | [TurnControlAckStatus](#ondewo.nlu.TurnControlAckStatus) |  | Outcome of the turn control. |
+| server_cancel_duration_in_s | [float](#float) |  | Time the server took from receiving a <code>CancelTurn</code> until the turn's generation had stopped, in seconds; 0 for any other control. |
 
 
 
@@ -15906,6 +16848,59 @@ Represents a video file resource (e.g., MP4, AVI).
 
 
 
+
+<a name="ondewo.nlu.WarmTransferIntroConfig"></a>
+
+### WarmTransferIntroConfig
+The configuration of one warm transfer intro, as resolved by the caller of
+<code>PrepareWarmTransferIntro</code>. A text left empty (or unset, for an <code>optional</code> field) falls back
+to the agent's default text for the language (<code>Agent.warm_transfer_settings</code>), then to the built-in
+default. Texts are spoken to the target, never to the caller, except <code>caller_declined_message</code> and
+<code>caller_unreachable_message</code>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| intro_prompt | [string](#string) |  | The LLM instruction (<code>WARM_TRANSFER_INTRO_TEXT_SOURCE_LLM_SUMMARY</code>) or the template text (<code>WARM_TRANSFER_INTRO_TEXT_SOURCE_TEMPLATE</code>, placeholders <code>{caller_name}</code>, <code>{callee_name}</code>, <code>{topic}</code>, <code>{summary}</code>) of the intro. At most 4000 characters. |
+| text_source | [WarmTransferIntroTextSource](#ondewo.nlu.WarmTransferIntroTextSource) |  | Where the intro text comes from. |
+| ready_question | [string](#string) |  | The first question to the target, which must not reveal anything about the caller, e.g. "Hier ist der digitale Assistent von {project}. Ich habe einen Anruf für Sie. Sind Sie am Apparat? Sagen Sie ja oder drücken Sie 1." Placeholder <code>{project}</code>: <code>project_display_name</code>. |
+| confirm_human_before_intro | [bool](#bool) | optional | Whether the intro is spoken only after the target answered <code>ready_question</code> (a guard against a mailbox). Unset = true. |
+| accept_question | [string](#string) |  | The question after the intro, e.g. "Möchten Sie das Gespräch übernehmen? Ja oder 1, nein oder 2." |
+| decline_reason_question | [string](#string) | optional | The question after a decline, e.g. "Was darf ich dem Anrufer ausrichten?". Unset = the agent's or the built-in default; set to "" = the reason is not asked for. |
+| caller_declined_message | [string](#string) |  | The template of the message the caller hears after a decline. Placeholders <code>{callee_name}</code> and <code>{reason}</code>; without a reason, the variant without the reason clause is used. |
+| caller_unreachable_message | [string](#string) |  | The template of the message the caller hears when the target was busy, did not answer, gave no decision or the intro could not run. Placeholder <code>{callee_name}</code>. |
+| accept_dtmf | [string](#string) |  | The DTMF key that accepts: one of <code>0-9</code>, <code>*</code>, <code>#</code>. Empty = "1". |
+| decline_dtmf | [string](#string) |  | The DTMF key that declines: one of <code>0-9</code>, <code>*</code>, <code>#</code>, different from <code>accept_dtmf</code>. Empty = "2". |
+| callee_display_name | [string](#string) |  | Who the target is, e.g. "Frau Berger, Buchhaltung": <code>{callee_name}</code>. At most 128 characters. |
+| callee_description | [string](#string) |  | The role and context of the target, given to the LLM intro. At most 512 characters. |
+| llm_ccai_service_name | [string](#string) |  | The <code>ONDEWO_NLU_LLM</code> CCAI service of the LLM intro. Empty = the agent's <code>warm_transfer_settings.llm_ccai_service_name</code>, then the project's first <code>ONDEWO_NLU_LLM</code> service. |
+| max_history_steps | [int32](#int32) |  | How many of the latest steps of the source session the intro reads. 0 = 30. |
+| decision_timeout_s | [int32](#int32) |  | Seconds from a question to the decision, declared to the client as the expected input's timeout. |
+| project_display_name | [string](#string) |  | The project's display name: <code>{project}</code> in <code>ready_question</code>. |
+
+
+
+
+
+
+<a name="ondewo.nlu.WarmTransferIntroOutcome"></a>
+
+### WarmTransferIntroOutcome
+The outcome of a warm transfer intro. Holds no intro text and no reason text.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| decision | [WarmTransferIntroDecision](#ondewo.nlu.WarmTransferIntroDecision) |  | The decision of the target. |
+| decided_by | [WarmTransferIntroDecidedBy](#ondewo.nlu.WarmTransferIntroDecidedBy) |  | How the decision was given. |
+| decline_reason_present | [bool](#bool) |  | True when the target gave a reason after declining. |
+| stage | [WarmTransferIntroStage](#ondewo.nlu.WarmTransferIntroStage) |  | The stage of the intro session. |
+| cause | [string](#string) |  | A bounded token naming why there is no decision, e.g. <code>voicemail-suspected</code> (no ready answer) or <code>unclear-twice</code>; empty otherwise. |
+
+
+
+
+
  <!-- end messages -->
 
 
@@ -15939,6 +16934,18 @@ File type of an audio resource
 | AUDIO_FILE_RESOURCE_TYPE_T2S | 1 | Audio file from text to speech |
 | AUDIO_FILE_RESOURCE_TYPE_S2T | 2 | Audio file from speech to text |
 | AUDIO_FILE_RESOURCE_TYPE_S2T_AND_T2S | 3 | Audio file from speech to text and text to speech |
+
+
+
+<a name="ondewo.nlu.BackgroundWorkPolicy"></a>
+
+### BackgroundWorkPolicy
+What happens to background work (e.g. an asynchronous tool) the cancelled turn started.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| BACKGROUND_WORK_POLICY_KEEP | 0 | Keep it running; its result is delivered later as usual. |
+| BACKGROUND_WORK_POLICY_CANCEL_PENDING | 1 | Cancel work that is still pending, unless the user already heard it acknowledged. |
 
 
 
@@ -16013,6 +17020,21 @@ fixed-width bucket_width_seconds on the request.
 | FEEDBACK_TIME_GRANULARITY_WEEK | 3 | Weekly calendar buckets (ISO weeks, Monday start). |
 | FEEDBACK_TIME_GRANULARITY_MONTH | 4 | Monthly calendar buckets. |
 | FEEDBACK_TIME_GRANULARITY_YEAR | 5 | Yearly calendar buckets. |
+
+
+
+<a name="ondewo.nlu.HeardTextPrecision"></a>
+
+### HeardTextPrecision
+How the heard text of a <code>HeardReport</code> was determined.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| HEARD_TEXT_PRECISION_UNSPECIFIED | 0 | Not set. |
+| HEARD_TEXT_PRECISION_NONE_HEARD | 1 | Nothing of the answer was heard. |
+| HEARD_TEXT_PRECISION_FULL | 2 | The whole answer was heard. |
+| HEARD_TEXT_PRECISION_ESTIMATED_SERVER | 3 | The played share of the audio was estimated by the client from when it handed the audio to the player, not measured by the player, and mapped proportionally onto the text. |
+| HEARD_TEXT_PRECISION_PROPORTIONAL | 4 | The played share of the audio was measured by the audio player and mapped proportionally onto the text. |
 
 
 
@@ -16127,6 +17149,100 @@ speech-to-text system or by a human annotator.
 | TRANSCRIPTION_TYPE_HUMAN | 2 | Manual transcription produced by a human annotator. |
 
 
+
+<a name="ondewo.nlu.TurnControlAckStatus"></a>
+
+### TurnControlAckStatus
+Outcome of a turn control.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| TURN_CONTROL_ACK_STATUS_UNSPECIFIED | 0 | Not set. |
+| TURN_CONTROL_ACK_STATUS_CANCELLED | 1 | The turn was being generated and is now cancelled. |
+| TURN_CONTROL_ACK_STATUS_CANCELLED_QUEUED | 2 | The turn had not started yet; it is cancelled and will not run. |
+| TURN_CONTROL_ACK_STATUS_ALREADY_FINISHED | 3 | The turn had already finished generating; nothing was cancelled. |
+| TURN_CONTROL_ACK_STATUS_UNKNOWN_TURN | 4 | No turn of this session matches the given ids. For a <code>DiscardDraft</code>: no session step of this session with the given <code>response_id</code> carries <code>QueryParameters.preemptive_draft</code>; the discard is refused and the step, if one exists, is kept. |
+| TURN_CONTROL_ACK_STATUS_HEARD_APPLIED | 5 | The heard report was applied to the turn's session step. |
+| TURN_CONTROL_ACK_STATUS_HEARD_STALE | 6 | The heard report was ignored because a report with the same or a higher revision was already applied. |
+| TURN_CONTROL_ACK_STATUS_DRAFT_DISCARDED | 7 | The draft's session step, whose request carried <code>QueryParameters.preemptive_draft</code>, was deleted. |
+
+
+
+<a name="ondewo.nlu.TurnInterruptionReason"></a>
+
+### TurnInterruptionReason
+Why a turn was interrupted.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| TURN_INTERRUPTION_REASON_UNSPECIFIED | 0 | Not set. |
+| TURN_INTERRUPTION_REASON_BARGE_IN | 1 | The user spoke over the answer and the interruption was confirmed as real. |
+| TURN_INTERRUPTION_REASON_CALLER_SPOKE_WHILE_THINKING | 2 | The user spoke again while the turn was still being generated, before any of its answer was played. |
+| TURN_INTERRUPTION_REASON_CALL_ENDED | 3 | The call ended while the turn was being generated or played. |
+| TURN_INTERRUPTION_REASON_FILLER_CUT | 4 | A filler of the turn was cut. |
+| TURN_INTERRUPTION_REASON_NO_FINAL_TIMEOUT | 5 | The user started speaking but no final transcript arrived in time, and the held answer was discarded. |
+| TURN_INTERRUPTION_REASON_OPERATOR_TAKEOVER | 6 | A human operator took the call over. |
+| TURN_INTERRUPTION_REASON_BOT_MUTED | 7 | A human operator muted the bot. |
+
+
+
+<a name="ondewo.nlu.WarmTransferIntroDecidedBy"></a>
+
+### WarmTransferIntroDecidedBy
+How the target of a warm transfer intro gave the decision.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| WARM_TRANSFER_INTRO_DECIDED_BY_UNSPECIFIED | 0 | Not set, or not decided yet. |
+| WARM_TRANSFER_INTRO_DECIDED_BY_DTMF | 1 | By a DTMF key. |
+| WARM_TRANSFER_INTRO_DECIDED_BY_SPEECH | 2 | By speech. |
+| WARM_TRANSFER_INTRO_DECIDED_BY_TIMEOUT | 3 | By the decision timeout. |
+
+
+
+<a name="ondewo.nlu.WarmTransferIntroDecision"></a>
+
+### WarmTransferIntroDecision
+The decision of the target of a warm transfer intro.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| WARM_TRANSFER_INTRO_DECISION_UNSPECIFIED | 0 | Not set. |
+| WARM_TRANSFER_INTRO_DECISION_PENDING | 1 | The intro is still running. |
+| WARM_TRANSFER_INTRO_DECISION_ACCEPTED | 2 | The target accepted the call. |
+| WARM_TRANSFER_INTRO_DECISION_DECLINED | 3 | The target declined the call. |
+| WARM_TRANSFER_INTRO_DECISION_NO_DECISION | 4 | The target gave no decision: no ready answer, an unclear answer twice, or a timeout. |
+
+
+
+<a name="ondewo.nlu.WarmTransferIntroStage"></a>
+
+### WarmTransferIntroStage
+The stage of a warm transfer intro session.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| WARM_TRANSFER_INTRO_STAGE_UNSPECIFIED | 0 | Not set. |
+| WARM_TRANSFER_INTRO_STAGE_PREPARED | 1 | Prepared; nothing spoken yet. |
+| WARM_TRANSFER_INTRO_STAGE_READY_ASKED | 2 | <code>ready_question</code> spoken, waiting for a person to answer. |
+| WARM_TRANSFER_INTRO_STAGE_INTRO_SPOKEN | 3 | The intro and <code>accept_question</code> spoken, waiting for the decision. |
+| WARM_TRANSFER_INTRO_STAGE_REASON_ASKED | 4 | <code>decline_reason_question</code> spoken, waiting for the reason. |
+| WARM_TRANSFER_INTRO_STAGE_CLOSED | 5 | The final answer, which ends the target's call, was generated. |
+
+
+
+<a name="ondewo.nlu.WarmTransferIntroTextSource"></a>
+
+### WarmTransferIntroTextSource
+Where the intro text of a warm transfer comes from.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| WARM_TRANSFER_INTRO_TEXT_SOURCE_UNSPECIFIED | 0 | Not set: <code>WARM_TRANSFER_INTRO_TEXT_SOURCE_LLM_SUMMARY</code> when the project has an LLM service, else <code>WARM_TRANSFER_INTRO_TEXT_SOURCE_TEMPLATE</code>. |
+| WARM_TRANSFER_INTRO_TEXT_SOURCE_TEMPLATE | 1 | <code>WarmTransferIntroConfig.intro_prompt</code> is a text with the placeholders <code>{caller_name}</code>, <code>{callee_name}</code>, <code>{topic}</code> and <code>{summary}</code>. |
+| WARM_TRANSFER_INTRO_TEXT_SOURCE_LLM_SUMMARY | 2 | An LLM summarises the source session for the target; <code>WarmTransferIntroConfig.intro_prompt</code> is its instruction. |
+
+
  <!-- end enums -->
 
  <!-- end HasExtensions -->
@@ -16141,6 +17257,9 @@ A session represents an interaction with a user. You retrieve user input and pas
 | ----------- | ------------ | ------------- | ------------|
 | DetectIntent | [DetectIntentRequest](#ondewo.nlu.DetectIntentRequest) | [DetectIntentResponse](#ondewo.nlu.DetectIntentResponse) | Processes a natural language query and returns structured, actionable data as a result. This method is not idempotent, because it may cause contexts and session entity types to be updated, which in turn might affect results of future queries. |
 | StreamingDetectIntent | [StreamingDetectIntentRequest](#ondewo.nlu.StreamingDetectIntentRequest) stream | [StreamingDetectIntentResponse](#ondewo.nlu.StreamingDetectIntentResponse) stream | Processes a natural language query in audio format in a streaming fashion and returns structured, actionable data as a result. This method is only available via the gRPC API (not REST). |
+| InterruptTurn | [InterruptTurnRequest](#ondewo.nlu.InterruptTurnRequest) | [InterruptTurnResponse](#ondewo.nlu.InterruptTurnResponse) | Interrupts a turn of the session outside a <code>StreamingDetectIntent</code> stream: cancels it, reports what the user actually heard of its answer, or discards the session step of a preemptive draft. Meant for clients without a call-length stream (e.g. a stop button) and for a heard report that arrives after the stream closed. A voice client with an open stream sends the same <code>TurnControl</code> on that stream instead (<code>StreamingDetectIntentRequest.turn_control</code>). Requires the permission to interrupt a turn of the session's project. |
+| PrepareWarmTransferIntro | [PrepareWarmTransferIntroRequest](#ondewo.nlu.PrepareWarmTransferIntroRequest) | [PrepareWarmTransferIntroResponse](#ondewo.nlu.PrepareWarmTransferIntroResponse) | Prepares the intro session of a warm transfer: reads the history, the contexts and the slots of the source (caller) session, renders the intro text (with an LLM within a time budget, or from the TEMPLATE when the LLM fails or is not configured), strips every <code>&lt;SIP:…&gt;</code> markup from it, and stores the text, the configuration and the stage in the intro session, which must not exist yet. Writes no step into the source session. Idempotent per (<code>intro_session</code>, <code>transfer_request_id</code>): a repeated request answers the response of the first one. Answers <code>UNIMPLEMENTED</code> when the server's warm transfer feature is switched off, and <code>FAILED_PRECONDITION</code> with <code>reason=warm-intro-disabled-for-agent</code> when <code>Agent.warm_transfer_settings.enabled</code> is false. Requires the permission to run a warm transfer intro of the session's project. See <code>docs/warm_transfer.md</code>. |
+| GetWarmTransferIntroOutcome | [GetWarmTransferIntroOutcomeRequest](#ondewo.nlu.GetWarmTransferIntroOutcomeRequest) | [WarmTransferIntroOutcome](#ondewo.nlu.WarmTransferIntroOutcome) | Returns the decision the target gave in the intro session of a warm transfer. Never returns the reason text or the intro text. Answers <code>UNIMPLEMENTED</code> when the server's warm transfer feature is switched off. Requires the permission to run a warm transfer intro of the session's project. |
 | ListSessions | [ListSessionsRequest](#ondewo.nlu.ListSessionsRequest) | [ListSessionsResponse](#ondewo.nlu.ListSessionsResponse) | ListSessions: returns list of sessions from ondewo-kb; by default returns only session IDs |
 | GetSession | [GetSessionRequest](#ondewo.nlu.GetSessionRequest) | [Session](#ondewo.nlu.Session) | GetSession: returns a session(=conversation) from ondewo-kb |
 | CreateSession | [CreateSessionRequest](#ondewo.nlu.CreateSessionRequest) | [Session](#ondewo.nlu.Session) | CreateSession: creates and returns a session(=conversation) from ondewo-kb |
@@ -18625,12 +19744,13 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| transcribe_not_final | [bool](#bool) |  | Indicates whether to transcribe non-final results. |
+| transcribe_not_final | [bool](#bool) | optional | Indicates whether to transcribe non-final results for every stream of this pipeline. Unset: the server default, which is now <code>true</code>; an explicit <code>false</code> opts the pipeline out of non-final results. A request's <code>UtteranceDetectionOptions.transcribe_not_final</code> overrides it. Declared <code>optional</code> (same field number, wire-compatible) so an explicit <code>false</code> can be told apart from unset. |
 | decoding_method | [string](#string) |  | Decoding method for speech recognition. |
 | sampling_rate | [int64](#int64) |  | Sampling rate for audio input. |
 | min_audio_chunk_size | [int64](#int64) |  | Minimum audio chunk size for processing. |
 | next_chunk_timeout | [float](#float) |  | Timeout between audio chunks; if exceeded, the stream will be stopped. |
 | turn_detection | [TurnDetectionOptions](#ondewo.s2t.TurnDetectionOptions) |  | Configuration of the options to turn-detection in utterances |
+| transcribe_not_final_period_seconds | [float](#float) | optional | Optional. The minimum new audio, in seconds, between two non-final transcriptions of an utterance (the partial-transcription cadence) for every stream of this pipeline. Overrides the server setting <code>ONDEWO_S2T_INFERENCE_SLIDING_PERIOD_OF_TRANSCRIPT</code>; a request's <code>UtteranceDetectionOptions.transcribe_not_final_period_seconds</code> overrides it. Allowed: (0, 5]; the effective cadence is rounded up to whole <code>min_audio_chunk_size</code> chunks. Unset: the server setting. |
 
 
 
@@ -18761,6 +19881,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 | audio | [bytes](#bytes) |  | audio bytes of the transcribed utterance |
 | utterance_start | [bool](#bool) |  | is it a start of the utterance |
 | audio_uuid | [string](#string) |  | id of the transcribed audio file |
+| end_of_speech_candidate | [bool](#bool) |  | Whether this response is an end-of-speech candidate. Sent only when the request set <code>TranscriptionReturnOptions.return_end_of_speech_candidate</code>, only under server-side turn detection, and only on the chunk where the server found the end of the caller's speech and its turn detector held the utterance open (not finished, an uncertain hold band, or the minimum endpointing delay), so the final may follow seconds later. Not sent without turn detection, when the detector judges the turn finished (the final is then sent on that same chunk), or while the utterance has no text yet. Never set on a final. At most once per pause: if the caller resumes speaking and pauses again, the next pause may send another one. With non-final results on, it is a FLAG on the non-final response the server sends for that chunk anyway, so it is an ordinary partial plus the hint, not an extra response; with non-final results off, the server sends one non-final response carrying the current text in <code>transcriptions</code>. It is a hint, not a commit: the utterance's final still follows, or the utterance continues if the caller resumes, and the final text may differ. Always false otherwise. |
 | config | [TranscribeRequestConfig](#ondewo.s2t.TranscribeRequestConfig) |  | The configuration for the transcription |
 
 
@@ -18819,6 +19940,148 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 | return_alternative_words | [bool](#bool) |  | Whether or not to return alternative results from beam-search |
 | return_alternative_words_nr | [int32](#int32) |  | Optional. Number of alternative words to results |
 | return_word_timing | [bool](#bool) |  | Optional. Whether or not to return timestamps of start and end of the words. Only used in TranscribeFile. |
+| return_end_of_speech_candidate | [bool](#bool) |  | Optional. Whether the server should send an end-of-speech candidate on a stream (see <code>TranscribeStreamResponse.end_of_speech_candidate</code> for what is sent and when). Only used in TranscribeStream, and only acted on under server-side turn detection. Fixed per stream, like <code>return_start_of_speech</code>: the server completes each request config from the one in effect, so a later request without <code>return_options</code> keeps it, but a later <code>return_options</code> block replaces every return option at once and must repeat this field, or the candidate stops for the rest of the stream. Defaults to false: no candidate is sent, exactly as before this field existed. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionChatLlmOptions"></a>
+
+### TurnDetectionChatLlmOptions
+<p>TurnDetectionChatLlmOptions configures a chat LLM as the turn detector: the LLM is asked, with the prompts
+below and the transcription of the turn, whether the caller has finished.</p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| openai_llm_options | [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions) | optional | Optional. The OpenAI-compatible endpoint and model of the chat LLM. Unset fields take the server's configured values. A <code>model</code> starting with <code>pipecat-</code> or <code>ondewo-s2t-model-</code> is refused with INVALID_ARGUMENT: those detectors have their own options. |
+| system_prompt | [string](#string) | optional | Optional. System prompt that guides the LLM. Unset = the server's configured prompt. |
+| user_prompt | [string](#string) | optional | Optional. User prompt that carries the turn under evaluation. Unset = the server's configured prompt. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionContextTurn"></a>
+
+### TurnDetectionContextTurn
+<p>One turn of the conversation context of the turn detection, read only by
+<code>TurnDetectionEndOfUtteranceLlmOptions</code>.</p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| role | [TurnDetectionContextTurn.Role](#ondewo.s2t.TurnDetectionContextTurn.Role) |  | Who spoke the turn. |
+| text | [string](#string) |  | The text of the turn. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionConversationContext"></a>
+
+### TurnDetectionConversationContext
+<p>TurnDetectionConversationContext carries the latest turns of the conversation for
+<code>TurnDetectionEndOfUtteranceLlmOptions</code> (see
+<code>TurnDetectionOptions.turn_detection_conversation_context</code>). No other detector reads it.</p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| turn_detection_context_turns | [TurnDetectionContextTurn](#ondewo.s2t.TurnDetectionContextTurn) | repeated | The turns of the conversation, oldest first. They EXCLUDE the caller's utterance under evaluation, which the server appends itself. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions"></a>
+
+### TurnDetectionEndOfUtteranceLlmOptions
+<p>TurnDetectionEndOfUtteranceLlmOptions configures an end-of-utterance LLM (LiveKit-shaped, e.g.
+<code>livekit/turn-detector</code>) as the turn detector: the model scores the probability of the
+end-of-utterance token after the turn's transcription and, when
+<code>TurnDetectionOptions.turn_detection_conversation_context</code> is set, the turns before it.</p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| openai_llm_options | [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions) | optional | Optional. The OpenAI-compatible endpoint and served model name. Unset fields take the server's configured values. |
+| end_of_turn_probability_threshold | [float](#float) | optional | Optional. The end-of-utterance probability at or above which the caller is taken to have finished the turn, valid range: 0 - 1. Unset = the server's configured value (default: the threshold configured for the language of the stream). |
+| turn_detection_hold_bands | [TurnDetectionHoldBands](#ondewo.s2t.TurnDetectionHoldBands) | optional | Optional. How long a turn judged finished, but only with a probability below a band's upper bound, waits for further silence before it is committed. Unset = the server's configured value (default: the bands configured for the language of the stream). A wrapper only so that "set with no bands" (a turn at or above the threshold is committed at once) means something different from "unset". |
+| uncertain_min_words | [uint32](#uint32) | optional | Optional. The minimum number of words an utterance needs before a hold band may hold it; a shorter utterance judged finished is committed at once. Unset = the server's configured value (default: 3). |
+| exact_probability | [bool](#bool) | optional | Optional. Whether the exact probability of the end-of-utterance token is computed instead of being read from the returned top log probabilities. Unset = the server's configured value (default: false). Requires a deployment that returns prompt log probabilities (vLLM <code>prompt_logprobs</code>); on any other deployment the probability reads 0, so every turn is judged not finished and waits for <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionHoldBand"></a>
+
+### TurnDetectionHoldBand
+<p>One hold band of <code>TurnDetectionEndOfUtteranceLlmOptions</code>.</p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| upper_probability | [float](#float) |  | The exclusive upper bound of the end-of-utterance probabilities this band covers, valid range: 0 - 1. |
+| max_silence_seconds | [float](#float) |  | Seconds of silence a turn in this band waits before it is committed, valid range: 0 - 4. The server never holds longer than <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionHoldBands"></a>
+
+### TurnDetectionHoldBands
+<p>TurnDetectionHoldBands carries the hold bands of <code>TurnDetectionEndOfUtteranceLlmOptions</code>. No other
+detector reads them.</p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| turn_detection_hold_bands | [TurnDetectionHoldBand](#ondewo.s2t.TurnDetectionHoldBand) | repeated | The bands, each holding a turn judged finished with a probability below its upper bound: the first band, sorted by <code>upper_probability</code>, whose upper probability exceeds the end-of-utterance probability decides the hold. A probability above every band is finished at once. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionOndewoDeFusionOptions"></a>
+
+### TurnDetectionOndewoDeFusionOptions
+<p>TurnDetectionOndewoDeFusionOptions configures the ONDEWO German fusion turn detector. It combines the ONDEWO
+German text model on vLLM, acoustic heads on Triton and signals computed from the stream into one end-of-turn
+probability. The Triton heads, the text model's served name and the weights file are server settings.</p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| openai_llm_options | [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions) | optional | Optional. Addresses the vLLM deployment of the text model (<code>base_url</code>, <code>api_key</code>, <code>timeout</code>); <code>model</code> names the fusion variant, e.g. <code>ondewo-s2t-model-de-fusion-turn-detection</code>. Unset fields take the server's configured values. |
+| end_of_turn_probability_threshold | [float](#float) | optional | Optional. The end-of-turn probability at or above which the caller is taken to have finished the turn, valid range: 0 - 1. Unset = the server's configured value, else the weights file's threshold. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionOndewoDeOptions"></a>
+
+### TurnDetectionOndewoDeOptions
+<p>TurnDetectionOndewoDeOptions configures the ONDEWO German turn-detection model as the turn detector. It judges
+the turn from its text and word timing and is served by vLLM.</p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| openai_llm_options | [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions) | optional | Optional. The vLLM deployment: <code>base_url</code>, <code>api_key</code> and <code>timeout</code> address it, <code>model</code> is the served model name, e.g. <code>ondewo-s2t-model-de-vad-tsd-ondewo-qwen3-0.6b</code>. Unset fields take the server's configured values. |
+| end_of_turn_probability_threshold | [float](#float) | optional | Optional. The end-of-turn probability the model must reach for the caller to be taken to have finished the turn, valid range: 0 - 1. A turn below it is judged not finished and waits for <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. Unset = the server's configured value (default: 0.5). Precedence: the request config's value, then the pipeline config's value, then the server's configured value. |
 
 
 
@@ -18828,16 +20091,52 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TurnDetectionOptions"></a>
 
 ### TurnDetectionOptions
-<p>Configuration of the options to turn-detection in utterances</p>
+<p>TurnDetectionOptions configures turn detection: deciding, at a pause of the caller, whether the caller has
+finished the turn. Exactly one turn detector is chosen by <code>oneof_turn_detector</code>; the fields outside it
+apply to every detector.</p>
+<p>Precedence for every field: the request config's value
+(<code>TranscribeRequestConfig.utterance_detection.turn_detection</code>), then the pipeline config's value
+(<code>StreamingSpeechRecognition.turn_detection</code>), then the server's configured value. When the request
+config chooses a different detector than the pipeline config, the request config's detector is used with only
+its own fields: none of the pipeline config's detector fields carry over.</p>
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | active | [bool](#bool) | optional | Optional. Indicates if the turn-detection feature is active. |
-| full_utterance_deployment | [bool](#bool) | optional | Optional. Whether to transcribe the whole utterance when turn moment is detected. It is helpful to increase accuracy of transcriptions in cost of drop in speed. If deactivated, it just transcribe from last short silence period and concatenates the transcriptions of small audio chunks between tiny silences. |
-| turn_detection_system_prompt | [string](#string) | optional | Optional. System prompt used to guide the turn-detection model. |
-| turn_detection_user_prompt | [string](#string) | optional | Optional. User prompt used as input to the turn-detection model. |
-| turn_detection_llm_openai_options | [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions) | optional | Optional. Configuration options for the OpenAI client used for turn detection. |
+| full_utterance_deployment | [bool](#bool) | optional | Optional. Whether to transcribe the whole utterance when the end of a turn is detected. It increases the accuracy of the transcription at the cost of speed. If deactivated, only the audio after the last short silence is transcribed and the transcriptions of the short audio chunks between silences are concatenated. |
+| turn_detection_system_prompt | [string](#string) | optional | **Deprecated.** Optional. Deprecated in favour of <code>turn_detection_chat_llm_options.system_prompt</code>, but still honoured so that configurations written for ondewo-s2t-api 7.5.0 and earlier keep working unchanged. Read only when <code>oneof_turn_detector</code> is not set. |
+| turn_detection_user_prompt | [string](#string) | optional | **Deprecated.** Optional. Deprecated in favour of <code>turn_detection_chat_llm_options.user_prompt</code>, but still honoured. Read only when <code>oneof_turn_detector</code> is not set. |
+| turn_detection_llm_openai_options | [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions) | optional | **Deprecated.** Optional. Deprecated in favour of <code>oneof_turn_detector</code>, but still honoured. Read only when <code>oneof_turn_detector</code> is not set; its <code>model</code> then selects the detector by its name, as before <code>oneof_turn_detector</code> existed: a name starting with <code>pipecat-smart-turn</code> selects pipecat Smart Turn, one starting with <code>ondewo-s2t-model-de-vad-tsd-ondewo-qwen3</code> the ONDEWO German turn-detection model, one starting with <code>ondewo-s2t-model-de-fusion-turn-detection</code> the ONDEWO German fusion turn detector, and any other name a chat LLM or an end-of-utterance LLM. A name starting with <code>pipecat-</code> or <code>ondewo-s2t-model-</code> that matches none of these is refused with INVALID_ARGUMENT. On this path every detector-specific value is the server's configured value. |
+| incomplete_max_silence_seconds | [float](#float) | optional | Optional. Seconds of silence after an utterance judged NOT finished before it is finished anyway, valid range: 0 - 4. The server raises a value below the voice activity detection's <code>min_duration_off</code> to it. Unset = the server's configured value (default: the <code>min_duration_off</code> in use). Applies to every "not finished" verdict, whichever detector gave it, including a verdict that did not arrive in time. |
+| turn_detection_conversation_context | [TurnDetectionConversationContext](#ondewo.s2t.TurnDetectionConversationContext) | optional | Optional. The latest turns of the conversation before the caller's utterance under evaluation, handed to the end-of-utterance LLM as preceding chat turns so that it can judge the utterance against what was said before, e.g. a bare number answering a question for a number. Kept outside <code>oneof_turn_detector</code> because it is conversation data, not detector configuration: the server keeps it per stream, a request whose turn detection carries this field replaces it, an empty wrapper (no turns) clears it, and a request without it keeps it. That is why it is a wrapper: the server merges request configs per whole top-level field, so a field it did not store itself could not survive a later request that carries turn detection without it. The server caps the number of turns and the length of each turn. Unset or empty: the utterance is judged alone. Read only by <code>turn_detection_end_of_utterance_llm_options</code>; ignored by every other detector. Honoured only in a request config; ignored in a pipeline config, where a per-stream context has no meaning. |
+| turn_detection_chat_llm_options | [TurnDetectionChatLlmOptions](#ondewo.s2t.TurnDetectionChatLlmOptions) |  | A chat LLM asked, with a prompt, whether the caller has finished the turn. |
+| turn_detection_end_of_utterance_llm_options | [TurnDetectionEndOfUtteranceLlmOptions](#ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions) |  | An end-of-utterance LLM (LiveKit-shaped) that scores the probability of the end-of-utterance token. |
+| turn_detection_ondewo_de_options | [TurnDetectionOndewoDeOptions](#ondewo.s2t.TurnDetectionOndewoDeOptions) |  | The ONDEWO German turn-detection model: the turn's text and timing, served by vLLM. |
+| turn_detection_ondewo_de_fusion_options | [TurnDetectionOndewoDeFusionOptions](#ondewo.s2t.TurnDetectionOndewoDeFusionOptions) |  | The ONDEWO German fusion turn detector: the ONDEWO German text model on vLLM plus acoustic heads on Triton, combined into one end-of-turn probability. |
+| turn_detection_pipecat_smart_turn_options | [TurnDetectionPipecatSmartTurnOptions](#ondewo.s2t.TurnDetectionPipecatSmartTurnOptions) |  | pipecat Smart Turn v3.2: audio only, served by Triton. |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDetectionPipecatSmartTurnOptions"></a>
+
+### TurnDetectionPipecatSmartTurnOptions
+<p>TurnDetectionPipecatSmartTurnOptions configures pipecat Smart Turn v3.2 as the turn detector. It judges the
+turn from the caller's audio alone and is served by Triton.</p>
+<p>Model: <a href="https://github.com/pipecat-ai/smart-turn">pipecat Smart Turn</a></p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| model_name | [string](#string) | optional | Optional. Full name of the Triton model. Unset = the server's configured value (default: <code>ondewo-s2t-model-multi-turn-detection-pipecat-smart-turn-3.2-onnx-triton</code>). |
+| triton_server_host | [string](#string) | optional | Optional. Host name of the Triton inference server that serves the model, as <code>Pyannote.triton_server_host</code>. Unset = the server's configured value. The connection uses the server's Triton client TLS settings. |
+| triton_server_port | [int64](#int64) | optional | Optional. Port of the Triton inference server that serves the model, as <code>Pyannote.triton_server_port</code>. Unset = the server's configured value. |
+| max_audio_seconds | [float](#float) | optional | Optional. Seconds of the caller's audio, ending at the decision moment, that the model hears; valid range: 1 - 8. Shorter audio is left-padded with silence to 8 s, as the model was trained. Unset = the server's configured value (default: 8). |
+| timeout_seconds | [float](#float) | optional | Optional. Seconds to wait for Triton's answer, valid range: greater than 0, at most 5. A turn whose verdict does not arrive in time is judged not finished and waits for <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. Unset = the server's configured value (default: 0.2). |
+| end_of_turn_probability_threshold | [float](#float) | optional | Optional. The end-of-turn probability Smart Turn must report for the caller to be taken to have finished the turn, valid range: 0 - 1. A turn below it is judged not finished and waits for <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. Unset = the server's configured value (default: 0.5). Precedence: the request config's value, then the pipeline config's value, then the server's configured value. |
 
 
 
@@ -18852,9 +20151,11 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| transcribe_not_final | [bool](#bool) |  | Return also immediate transcription results |
+| transcribe_not_final | [bool](#bool) |  | Return also immediate transcription results (non-final transcriptions of an utterance while it is still being spoken). Unset: the pipeline's <code>StreamingSpeechRecognition.transcribe_not_final</code>, then the server default, which is now <code>true</code>; an explicit <code>false</code> opts this request out of non-final results. |
 | next_chunk_timeout | [float](#float) |  | if time between audio chunks exceeds next_chunk_timeout, stream will be stopped |
 | turn_detection | [TurnDetectionOptions](#ondewo.s2t.TurnDetectionOptions) |  | The turn detection options |
+| min_audio_chunk_size | [int64](#int64) | optional | Optional. The processing chunk of THIS stream, in samples at the pipeline's sampling rate: the server buffers the incoming audio until it holds this many samples and only then runs the voice-activity search, the sliding transcription and the turn detector, so it is the cadence at which an utterance can end (8000 samples at 16 kHz = 0.5 s; 1600 = 0.1 s). Overrides <code>StreamingSpeechRecognition.min_audio_chunk_size</code> of the pipeline config for this stream only. Allowed: 320 - 32000 (20 ms - 2 s at 16 kHz); a smaller chunk costs proportionally more voice-activity and transcription requests. Read from the first request of a stream that carries it; a later request cannot change a running stream's chunk. Unset: the pipeline's value. |
+| transcribe_not_final_period_seconds | [float](#float) | optional | Optional. The minimum new audio, in seconds, between two non-final transcriptions of an utterance (the partial-transcription cadence; applies only while <code>transcribe_not_final</code> is in force). Overrides <code>StreamingSpeechRecognition.transcribe_not_final_period_seconds</code> of the pipeline config and the server setting <code>ONDEWO_S2T_INFERENCE_SLIDING_PERIOD_OF_TRANSCRIPT</code> for this request only. Allowed: (0, 5]; a shorter period costs proportionally more transcription requests. The server checks the period once per processing chunk, so the effective cadence is rounded up to whole <code>min_audio_chunk_size</code> chunks. Unset: the pipeline's value, then the server setting. |
 
 
 
@@ -19098,6 +20399,19 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 
 
 
+<a name="ondewo.s2t.TurnDetectionContextTurn.Role"></a>
+
+### TurnDetectionContextTurn.Role
+<p>Who spoke the turn.</p>
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| ROLE_UNSPECIFIED | 0 | Unspecified role. The server ignores a turn without a role. |
+| ROLE_USER | 1 | The caller, i.e. the speaker whose turns are detected. |
+| ROLE_ASSISTANT | 2 | The voice assistant. Its text is what the caller HEARD, i.e. the spoken prefix of an interrupted utterance. |
+
+
+
 <a name="ondewo.s2t.VadMethod"></a>
 
 ### VadMethod
@@ -19311,6 +20625,46 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 
 
 
+<a name="ondewo.sip.SipDelegatedTransfer"></a>
+
+### SipDelegatedTransfer
+<p>A transfer that the in-container speech-to-speech pipeline asked for and the container handed to a client instead
+of sending it (see <code>SipTransferDelegation</code>). Call-scoped: empty when no transfer is parked, when no call
+is ongoing, and after the call ended.</p>
+<p><code>SipGetSipStatus</code>, <code>SipGetSipStatusHistory</code> and every other response report only
+<code>request_id</code>, <code>requested_at</code> and <code>target_is_phone_number</code>. The target and the headers
+are filled ONLY in the response of a <code>SIP_TRANSFER_DELEGATION_CLAIM</code>.</p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| request_id | [string](#string) |  | Identifier of the parked transfer, a UUID minted by ONDEWO SIP. Sent back as <code>SipTransferCallRequest.delegated_request_id</code>. Empty when no transfer is parked |
+| requested_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When the pipeline asked for the transfer |
+| target_is_phone_number | [bool](#bool) |  | <code>true</code> when the target is a phone number by the transfer target policy of ONDEWO SIP (a leading <code>+</code> followed by digits, or a trunk-routed number), <code>false</code> for an account name such as a softphone |
+| transfer_id | [string](#string) |  | The target the pipeline asked for, already checked by the transfer target policy. Only in the response of a <code>SIP_TRANSFER_DELEGATION_CLAIM</code>, empty everywhere else |
+| headers | [SipDelegatedTransfer.HeadersEntry](#ondewo.sip.SipDelegatedTransfer.HeadersEntry) | repeated | The headers the pipeline sent with the transfer. Only in the response of a <code>SIP_TRANSFER_DELEGATION_CLAIM</code>, empty everywhere else |
+
+
+
+
+
+
+<a name="ondewo.sip.SipDelegatedTransfer.HeadersEntry"></a>
+
+### SipDelegatedTransfer.HeadersEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [string](#string) |  |  |
+
+
+
+
+
+
 <a name="ondewo.sip.SipEndCallRequest"></a>
 
 ### SipEndCallRequest
@@ -19376,6 +20730,21 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 
 
 
+<a name="ondewo.sip.SipSendDtmfRequest"></a>
+
+### SipSendDtmfRequest
+<p>Request of <code>SipSendDtmf</code></p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| digits | [string](#string) |  | The keys to send, in order: <code>0</code>-<code>9</code>, <code>*</code>, <code>#</code>, <code>A</code>-<code>D</code>; at most 64. Any other character refuses the request (<code>InvalidDtmf</code>) and sends nothing |
+
+
+
+
+
+
 <a name="ondewo.sip.SipSetCallMediaControlRequest"></a>
 
 ### SipSetCallMediaControlRequest
@@ -19388,6 +20757,7 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 | bot_listening | [MediaControlSetting](#ondewo.sip.MediaControlSetting) |  | <code>MEDIA_CONTROL_SETTING_ON</code>: caller audio reaches speech-to-text. <code>MEDIA_CONTROL_SETTING_OFF</code>: listening is paused |
 | owner | [MediaControlOwner](#ondewo.sip.MediaControlOwner) |  | Owner whose hold is set |
 | participants_present | [bool](#bool) |  | <p>Only for <code>MEDIA_CONTROL_OWNER_PARTICIPANT</code>, ignored for every other owner: whether at least one invited participant is ringing or joined. Every participant request carries the full value, so the request that reports the last participant gone sends <code>false</code>.</p> <p>While participants are present (this flag, or a mute or pause held by the participant owner) <code>SipTransferCall</code> is refused with <code>exception_name=ParticipantsPresent</code>, because a REFER into a conference bridge transfers every party in it. A request that would mark participants present while a transfer of the call is in flight is refused with <code>exception_name=TransferInProgress</code> and changes nothing. Cleared when the call ends</p> |
+| warm_transfer_outcome | [SipWarmTransferOutcomeNotice](#ondewo.sip.SipWarmTransferOutcomeNotice) |  | <p>Optional, only with <code>MEDIA_CONTROL_OWNER_PARTICIPANT</code> (any other owner, an outcome other than <code>SIP_WARM_TRANSFER_OUTCOME_DECLINED</code> / <code>SIP_WARM_TRANSFER_OUTCOME_UNREACHABLE</code>, or an empty <code>request_id</code> is refused with <code>exception_name=InvalidWarmTransferOutcomeNotice</code> and changes nothing). The outcome of a warm transfer that the bot must tell the caller, sent with the request that releases the participant hold, so the bot speaks only once it can.</p> <p>Handed to the speech-to-speech pipeline after the level, also when the level did not change; the answer is returned in <code>SipStatus.warm_transfer_outcome_notice_status</code>. A notice the pipeline did not answer is kept and handed over again until it answers, and dropped when the call ends. Unset (default): no notice, exactly as before this field existed.</p> |
 
 
 
@@ -19466,6 +20836,9 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 | listening_paused | [bool](#bool) |  | <code>true</code> while the bot does not listen to the caller (see <code>bot_muted</code> for who sets it). Cleared when the call ends |
 | call_audio_streams | [int32](#int32) |  | Number of connected <code>SipStreamCallAudio</code> streams of the ongoing call |
 | sip_response_code | [int32](#int32) |  | SIP response code of the last transfer attempt of the ongoing call (<code>202</code> when accepted, the refusal code otherwise, <code>0</code> when unknown). Call-scoped |
+| delegated_transfer | [SipDelegatedTransfer](#ondewo.sip.SipDelegatedTransfer) |  | The transfer parked for a client to claim (see <code>SipTransferDelegation</code>). Unset (empty) when no transfer is parked, which is always the case in a container started without <code>SIP_TRANSFER_DELEGATION_ACTIVE=True</code>. Call-scoped |
+| capabilities | [string](#string) | repeated | <p>Optional features this container supports, as stable tokens. Fixed for the life of the container, so it is the same on every status. Empty (default): none of them, as for a container built before this field existed. Clients ignore tokens they do not know.</p> <ul> <li><code>warm-transfer-outcome-notice</code>: <code>SipSetCallMediaControlRequest.warm_transfer_outcome</code> is handed to the speech-to-speech pipeline, and the pipeline tells the caller.</li> </ul> |
+| warm_transfer_outcome_notice_status | [SipWarmTransferOutcomeNoticeStatus](#ondewo.sip.SipWarmTransferOutcomeNoticeStatus) |  | Answer of the speech-to-speech pipeline to the <code>warm_transfer_outcome</code> notice of a <code>SipSetCallMediaControl</code> request. Only in the response of that request; <code>SIP_WARM_TRANSFER_OUTCOME_NOTICE_STATUS_UNSPECIFIED</code> everywhere else and when the request carried no notice |
 
 
 
@@ -19514,6 +20887,8 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 | transfer_id | [string](#string) |  | The account name or phone number to transfer the call to |
 | headers | [SipTransferCallRequest.HeadersEntry](#ondewo.sip.SipTransferCallRequest.HeadersEntry) | repeated | The headers to include when transferring the call. They are sent on the REFER. Note that Asterisk (res_pjsip, measured on 18.6 and 22) does NOT forward headers of a REFER to the transfer target: the target receives the headers of the transferred caller's original INVITE. Hand headers to the target through the dialplan instead |
 | outcome_timeout_ms | [uint32](#uint32) |  | <p>Optional. How long to wait, in milliseconds, for the SIP server's answer to the REFER before reporting the outcome. Clamped to 10000.</p> <p><code>0</code> (default): legacy behaviour, unchanged: REFER, then an immediate hangup.</p> <p><code>&gt; 0</code>: the call is kept until the outcome is known:</p> <ul> <li>REFER accepted (<code>202</code>): the hangup is held for a short grace in which a terminal NOTIFY with a <code>404</code> sipfrag (unknown target) still counts as a refusal; any other sipfrag, or none, means accepted. The bot then hangs up and <code>TRANSFER_CALL_INITIATED</code> is returned with <code>sip_response_code = 202</code>. The call ends as <code>*_CALL_FINISHED</code> with the description <code>Call transferred</code>.</li> <li>REFER refused (a final response <code>&gt;= 400</code>, or the <code>404</code> sipfrag above): the call is KEPT with the bot, nothing is assigned to the shared status, and <code>TRANSFER_CALL_FAILED</code> is returned with <code>description = reason=refer-rejected</code> and <code>sip_response_code</code> (<code>0</code> when the SIP stack did not report the code, e.g. a declined REFER).</li> <li>No answer within the timeout: the call is KEPT and <code>TRANSFER_CALL_FAILED</code> is returned with <code>description = reason=refer-timeout</code>. A late acceptance still ends the bot's leg.</li> <li>The call ended while waiting: <code>NO_ONGOING_CALL</code> is returned.</li> </ul> <p>A <code>202</code> does not mean the target answered: when the dialplan's dial to the target then fails (busy, no answer, unreachable) the caller is lost. Validate targets up front, or use a WARM transfer.</p> |
+| delegation | [SipTransferDelegation](#ondewo.sip.SipTransferDelegation) |  | <p>Optional. Claims the transfer parked in <code>SipStatus.delegated_transfer</code> (see <code>SipTransferDelegation</code>). <code>SIP_TRANSFER_DELEGATION_UNSPECIFIED</code> (default): an ordinary transfer, exactly as before this field existed.</p> |
+| delegated_request_id | [string](#string) |  | <p>Required with every <code>delegation</code> other than <code>SIP_TRANSFER_DELEGATION_UNSPECIFIED</code>, ignored otherwise: must equal <code>SipStatus.delegated_transfer.request_id</code> of the parked transfer, otherwise the request is refused with <code>exception_name=DelegatedRequestMismatch</code> and nothing is sent. Empty (default): no delegated transfer is claimed.</p> |
 
 
 
@@ -19530,6 +20905,27 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 | ----- | ---- | ----- | ----------- |
 | key | [string](#string) |  |  |
 | value | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="ondewo.sip.SipWarmTransferOutcomeNotice"></a>
+
+### SipWarmTransferOutcomeNotice
+<p>One-shot notice of a warm-transfer outcome for the bot. The pipeline tells the caller at most once per
+<code>request_id</code> and call. Carries no reason text the target gave</p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| request_id | [string](#string) |  | Identifier of the transfer request of the client (ONDEWO VTSI). Required; the notice is delivered at most once per call for one identifier |
+| outcome | [SipWarmTransferOutcome](#ondewo.sip.SipWarmTransferOutcome) |  | The outcome |
+| intro_session | [string](#string) |  | Optional: NLU session name of the session in which the transfer target was introduced, so the pipeline can relay what the target said. Empty when there was no intro |
+| callee_display_name | [string](#string) |  | Optional: display name of the transfer target, at most 128 characters |
+| cause | [string](#string) |  | Optional: a stable token naming why the transfer did not complete, e.g. <code>target-hung-up</code>, <code>target-refused</code>, <code>voicemail-suspected</code>. Never free text |
+| fallback_text | [string](#string) |  | Optional: the sentence the pipeline speaks itself when it cannot have the NLU phrase the outcome, rendered by the client. Never contains a reason the target gave. Empty: the pipeline has no sentence of its own to fall back on |
 
 
 
@@ -19694,6 +21090,60 @@ Types of status
 | OUTGOING_CALL_ANSWERING_MACHINE_DETECTED | 22 | Answering machine detection decided the callee of the ongoing outgoing call is not a person to talk to. NOT terminal: the call is still up when this status is set. <code>amd_result.verdict</code> tells an answering machine, a fax, a network announcement, ... apart. The call then ends as <code>OUTGOING_CALL_FINISHED</code> carrying <code>amd_result</code> and exactly one of the descriptions <code>Answering machine detected with hang up</code>, <code>Answering machine detected with left voice message and hang up</code>, <code>Answering machine detected, call ended by the answering machine</code> or <code>Answering machine detected, call ended by the answering machine after leaving a voice message</code> |
 
 
+
+<a name="ondewo.sip.SipTransferDelegation"></a>
+
+### SipTransferDelegation
+<p>How a <code>SipTransferCall</code> handles a transfer that the container parked in
+<code>SipStatus.delegated_transfer</code> instead of sending it.</p>
+<p>Every value other than <code>SIP_TRANSFER_DELEGATION_UNSPECIFIED</code> requires the
+<code>x-ondewo-sip-call-control-token</code> metadatum (otherwise <code>CallControlUnauthenticated</code>) and the
+<code>x-ondewo-expected-call-id</code> metadatum naming the ongoing call (missing or different:
+<code>CallScopeMismatch</code>), plus <code>delegated_request_id</code> (otherwise
+<code>DelegatedRequestMismatch</code>). Refusals are RETURNED in <code>exception_name</code> /
+<code>description</code> and never assigned to the shared status.</p>
+<p>A parked transfer that is neither claimed nor ended within <code>SIP_TRANSFER_DELEGATION_CLAIM_TIMEOUT_S</code> is
+dropped WITHOUT a REFER, and the pipeline is told with <code>SIP_WARM_TRANSFER_OUTCOME_DELEGATION_EXPIRED</code>. A
+claimed transfer never expires.</p>
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| SIP_TRANSFER_DELEGATION_UNSPECIFIED | 0 | No delegated transfer is claimed: the request is an ordinary transfer, exactly as before this field existed |
+| SIP_TRANSFER_DELEGATION_CLAIM | 1 | Claim the parked transfer and send nothing. The response carries the full target and headers in <code>SipStatus.delegated_transfer.transfer_id</code> / <code>headers</code>, and the parked transfer no longer expires. It stays parked until <code>SIP_TRANSFER_DELEGATION_EXECUTE</code>, <code>SIP_TRANSFER_DELEGATION_DISCARD</code> or the end of the call. A repeated claim answers the same |
+| SIP_TRANSFER_DELEGATION_EXECUTE | 2 | End the delegation and send the transfer of THIS request (<code>transfer_id</code>, <code>headers</code>, <code>outcome_timeout_ms</code>) as an ordinary <code>SipTransferCall</code>, with the same outcomes and refusals |
+| SIP_TRANSFER_DELEGATION_DISCARD | 3 | End the delegation and send nothing; the call stays with the bot, e.g. because the client handles the transfer itself (a warm transfer with an intro) |
+
+
+
+<a name="ondewo.sip.SipWarmTransferOutcome"></a>
+
+### SipWarmTransferOutcome
+<p>Outcome of a warm transfer that the bot tells the caller</p>
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| SIP_WARM_TRANSFER_OUTCOME_UNSPECIFIED | 0 | No outcome |
+| SIP_WARM_TRANSFER_OUTCOME_DECLINED | 1 | The transfer target declined the call; the caller stays with the bot |
+| SIP_WARM_TRANSFER_OUTCOME_UNREACHABLE | 2 | The transfer target could not be reached: busy, no answer, no decision, or no intro possible; the caller stays with the bot |
+| SIP_WARM_TRANSFER_OUTCOME_DELEGATION_EXPIRED | 3 | A transfer parked in <code>SipStatus.delegated_transfer</code> was not claimed in time and was dropped without a REFER. Set by ONDEWO SIP itself towards the pipeline, never accepted from a client |
+
+
+
+<a name="ondewo.sip.SipWarmTransferOutcomeNoticeStatus"></a>
+
+### SipWarmTransferOutcomeNoticeStatus
+<p>Answer of the speech-to-speech pipeline to a <code>SipWarmTransferOutcomeNotice</code></p>
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| SIP_WARM_TRANSFER_OUTCOME_NOTICE_STATUS_UNSPECIFIED | 0 | No notice was carried |
+| SIP_WARM_TRANSFER_OUTCOME_NOTICE_STATUS_QUEUED | 1 | The pipeline accepted the notice and will tell the caller, unless the call ends first |
+| SIP_WARM_TRANSFER_OUTCOME_NOTICE_STATUS_DUPLICATE | 2 | The pipeline already has a notice with this <code>request_id</code> on this call; nothing new is told |
+| SIP_WARM_TRANSFER_OUTCOME_NOTICE_STATUS_DISABLED | 3 | The pipeline does not tell the caller about warm-transfer outcomes (switched off); the notice is dropped |
+| SIP_WARM_TRANSFER_OUTCOME_NOTICE_STATUS_INVALID | 4 | The pipeline refused the notice as malformed; the notice is dropped |
+| SIP_WARM_TRANSFER_OUTCOME_NOTICE_STATUS_PENDING | 5 | The pipeline did not answer (unreachable, or an older pipeline without the notice). The notice is kept and handed over again until it answers or the call ends |
+
+
  <!-- end enums -->
 
  <!-- end HasExtensions -->
@@ -19720,7 +21170,7 @@ Not idempotent (no idempotency_level): a repeat dials a second call. |
 | SipEndCall | [SipEndCallRequest](#ondewo.sip.SipEndCallRequest) | [SipStatus](#ondewo.sip.SipStatus) | <p>Ends a call in an active SIP session for an account registered at a SIP server</p>
 
 Not idempotent (no idempotency_level): a repeat without a call appends its refusal to the history and ends a one-shot caller container; unscoped it can end the next call. |
-| SipTransferCall | [SipTransferCallRequest](#ondewo.sip.SipTransferCallRequest) | [SipStatus](#ondewo.sip.SipStatus) | <p>Transfers a call in an active SIP session for an account registered at a SIP server to another SIP account or phone number specified by <code>transfer_id</code></p> <p>Call scoping: when the gRPC metadatum <code>x-ondewo-expected-call-id</code> is present it must equal <code>SipStatus.call_id</code> of the ongoing call, otherwise the request is refused with <code>exception_name=CallScopeMismatch</code> and nothing is assigned to the status. When it is absent the request is accepted for backward compatibility (unless the server requires call scoping).</p> <p>With <code>outcome_timeout_ms = 0</code> the call is transferred as before (REFER, then an immediate hangup). With <code>outcome_timeout_ms &gt; 0</code> see <code>SipTransferCallRequest.outcome_timeout_ms</code>.</p> <p>Refused while invited participants are present (see <code>SipSetCallMediaControlRequest.participants_present</code>): a REFER into a conference bridge transfers every party in it, the invited participant included. The refusal is RETURNED as <code>TRANSFER_CALL_FAILED</code> with <code>exception_name=ParticipantsPresent</code> and <code>description = reason=participants-present</code>; nothing is sent and the call is kept.</p>
+| SipTransferCall | [SipTransferCallRequest](#ondewo.sip.SipTransferCallRequest) | [SipStatus](#ondewo.sip.SipStatus) | <p>Transfers a call in an active SIP session for an account registered at a SIP server to another SIP account or phone number specified by <code>transfer_id</code></p> <p>Call scoping: when the gRPC metadatum <code>x-ondewo-expected-call-id</code> is present it must equal <code>SipStatus.call_id</code> of the ongoing call, otherwise the request is refused with <code>exception_name=CallScopeMismatch</code> and nothing is assigned to the status. When it is absent the request is accepted for backward compatibility (unless the server requires call scoping).</p> <p>With <code>outcome_timeout_ms = 0</code> the call is transferred as before (REFER, then an immediate hangup). With <code>outcome_timeout_ms &gt; 0</code> see <code>SipTransferCallRequest.outcome_timeout_ms</code>.</p> <p>Refused while invited participants are present (see <code>SipSetCallMediaControlRequest.participants_present</code>): a REFER into a conference bridge transfers every party in it, the invited participant included. The refusal is RETURNED as <code>TRANSFER_CALL_FAILED</code> with <code>exception_name=ParticipantsPresent</code> and <code>description = reason=participants-present</code>; nothing is sent and the call is kept.</p> <p>Transfer delegation (see <code>SipTransferDelegation</code>): in a container started with <code>SIP_TRANSFER_DELEGATION_ACTIVE=True</code> a transfer that the in-container speech-to-speech pipeline asks for on a connected call is not sent. It is parked in <code>SipStatus.delegated_transfer</code> and RETURNED as <code>TRANSFER_CALL_FAILED</code> with <code>exception_name=TransferDelegated</code> and <code>description = reason=delegated-to-vtsi</code>; the call is kept. A client (ONDEWO VTSI) then claims it with <code>delegation</code> and <code>delegated_request_id</code>. A second transfer of the pipeline while one is parked is refused with <code>exception_name=TransferInProgress</code>. Without that environment variable, and for every request with <code>delegation = SIP_TRANSFER_DELEGATION_UNSPECIFIED</code> from any other peer, the transfer is sent as before.</p>
 
 Not idempotent (no idempotency_level): a repeat sends another REFER. |
 | SipRegisterAccount | [SipRegisterAccountRequest](#ondewo.sip.SipRegisterAccountRequest) | [SipStatus](#ondewo.sip.SipStatus) | <p>Registers s SIP account at a SIP server</p>
@@ -19740,12 +21190,15 @@ Not idempotent (no idempotency_level): without a call it assigns NO_ONGOING_CALL
 | SipReportAnsweringMachineDetected | [SipReportAnsweringMachineDetectedRequest](#ondewo.sip.SipReportAnsweringMachineDetectedRequest) | [SipStatus](#ondewo.sip.SipStatus) | <p>Reports that answering machine detection reached a verdict on the ongoing outgoing call. Sets the status <code>OUTGOING_CALL_ANSWERING_MACHINE_DETECTED</code> carrying <code>amd_result</code>; the call stays up.</p> <p>Called by the speech-to-speech pipeline (ONDEWO-CSI) inside the same container, i.e. over loopback only. Refused, and the current status left untouched, when no outgoing call is connected: the returned <code>SipStatus</code> then carries the refusal in <code>exception_name</code> and <code>description</code></p>
 
 Not idempotent (no idempotency_level): assigns a status and records answering machine detection telemetry. |
-| SipSetCallMediaControl | [SipSetCallMediaControlRequest](#ondewo.sip.SipSetCallMediaControlRequest) | [SipStatus](#ondewo.sip.SipStatus) | <p>Call-scoped operator media control of the ongoing call: mute the bot and/or pause its listening.</p> <p>Metadata REQUIRED: <code>x-ondewo-expected-call-id</code> (must equal <code>SipStatus.call_id</code> of the ongoing call) and <code>x-ondewo-sip-call-control-token</code> (the per-container call-control token).</p> <p>Every request sets a desired level per owner and never toggles; a repeat leaves the level unchanged. The bot is muted while ANY owner holds a mute, and its listening is paused while ANY owner holds a pause.</p> <p>Returns the live status with <code>call_id</code>, <code>bot_muted</code>, <code>listening_paused</code> and <code>call_audio_streams</code> filled. Refusals are RETURNED in <code>exception_name</code> / <code>description</code> (<code>CallScopeMismatch</code>, <code>CallControlUnauthenticated</code>, <code>NoOngoingCall</code>, <code>AmdInProgress</code>, <code>CsiMediaControlFailed</code>) and never assigned to the shared status. When the pipeline refuses or fails, a requested pause is rolled back and a requested mute is kept (the safe direction); the returned fields carry the actual level.</p>
+| SipSetCallMediaControl | [SipSetCallMediaControlRequest](#ondewo.sip.SipSetCallMediaControlRequest) | [SipStatus](#ondewo.sip.SipStatus) | <p>Call-scoped operator media control of the ongoing call: mute the bot and/or pause its listening.</p> <p>Metadata REQUIRED: <code>x-ondewo-expected-call-id</code> (must equal <code>SipStatus.call_id</code> of the ongoing call) and <code>x-ondewo-sip-call-control-token</code> (the per-container call-control token).</p> <p>Every request sets a desired level per owner and never toggles; a repeat leaves the level unchanged. The bot is muted while ANY owner holds a mute, and its listening is paused while ANY owner holds a pause.</p> <p>Returns the live status with <code>call_id</code>, <code>bot_muted</code>, <code>listening_paused</code> and <code>call_audio_streams</code> filled. Refusals are RETURNED in <code>exception_name</code> / <code>description</code> (<code>CallScopeMismatch</code>, <code>CallControlUnauthenticated</code>, <code>NoOngoingCall</code>, <code>AmdInProgress</code>, <code>CsiMediaControlFailed</code>) and never assigned to the shared status. When the pipeline refuses or fails, a requested pause is rolled back and a requested mute is kept (the safe direction); the returned fields carry the actual level.</p> <p>A request may carry a <code>warm_transfer_outcome</code> notice (participant owner only, refused otherwise with <code>exception_name=InvalidWarmTransferOutcomeNotice</code>). The notice is handed to the speech-to-speech pipeline whether or not the level changed, and the answer of the pipeline is returned in <code>SipStatus.warm_transfer_outcome_notice_status</code>.</p>
 
 Deliberately unmarked although a repeat leaves the level unchanged: a retried attempt can land after a newer request of the same owner and restore a stale mute or pause. |
 | SipStreamCallAudio | [SipCallAudioRequest](#ondewo.sip.SipCallAudioRequest) stream | [SipCallAudioResponse](#ondewo.sip.SipCallAudioResponse) stream | <p>Bidirectional live audio of the ongoing call.</p> <p>The first request MUST be <code>config</code> and must arrive within 2 seconds. Metadata as for <code>SipSetCallMediaControl</code>.</p> <p>LISTEN receives the caller (plus any conference participants) mixed with the bot. TALK sends the agent's audio to the caller; it REQUIRES <code>take_over</code>, i.e. the bot is muted and does not listen while the stream is connected, and in TALK the agent hears the caller only. Audio is LINEAR16 little-endian mono in 20 ms frames.</p> <p>gRPC status codes: <code>UNAUTHENTICATED</code> (token), <code>FAILED_PRECONDITION</code> (call id mismatch, no connected call, answering machine detection in progress, bot still speaking at TALK start), <code>INVALID_ARGUMENT</code> (missing or invalid <code>config</code>, wrong frame size), <code>RESOURCE_EXHAUSTED</code> (stream cap reached, a second TALK). A normal end sends one <code>ended</code> message and then OK.</p>
 
 Not idempotent (no idempotency_level): a stream takes a slot and, in TALK, takes over the call. |
+| SipSendDtmf | [SipSendDtmfRequest](#ondewo.sip.SipSendDtmfRequest) | [SipStatus](#ondewo.sip.SipStatus) | <p>Send DTMF keys into the ongoing connected call, as RFC 4733 telephone-events (e.g. to navigate an IVR the bot called, or for an operator).</p> <p>Metadata as for <code>SipSetCallMediaControl</code>: <code>x-ondewo-expected-call-id</code> must equal <code>SipStatus.call_id</code> of the ongoing call; a peer outside the container presents <code>x-ondewo-sip-call-control-token</code> when the container has one.</p> <p>Returns the live status. Refusals are RETURNED in <code>exception_name</code> / <code>description</code> (<code>CallScopeMismatch</code>, <code>CallControlUnauthenticated</code>, <code>NoOngoingCall</code>, <code>AmdInProgress</code>, <code>InvalidDtmf</code>) and never assigned to the shared status. The keys are never logged in clear.</p>
+
+Not idempotent (no idempotency_level): a retried attempt sends the keys again. |
 
  <!-- end services -->
 
@@ -20407,13 +21860,19 @@ all other properties of this generated audio.</p>
 
 <p><b>2. SSML <code>&lt;say-as&gt;</code> tags (local vits / qwen3-tts and cloud providers)</b></p> <p>Rewrites the enclosed text into its spoken form (spelled out letters, digits, symbols, ...). Supported by the local normalization pipeline and forwarded to the cloud providers.</p> <ul> <li>Phone: <pre><code>&lt;say-as interpret-as=&quot;phone&quot;&gt;+12354321&lt;/say-as&gt;</code></pre></li> <li>Email: <pre><code>&lt;say-as interpret-as=&quot;email&quot;&gt;voices@ondewo.com&lt;/say-as&gt;</code></pre></li> <li>URL: <pre><code>&lt;say-as interpret-as=&quot;url&quot;&gt;ondewo.com/en/&lt;/say-as&gt;</code></pre></li> <li>Spell (spell out each character): <pre><code>&lt;say-as interpret-as=&quot;spell&quot;&gt;AP732&lt;/say-as&gt;</code></pre></li> <li>Spell with names (e.g. &quot;A like Anton&quot;): <pre><code>&lt;say-as interpret-as=&quot;spell-with-names&quot;&gt;AHO32&lt;/say-as&gt;</code></pre></li> <li>Callsigns short: <pre><code>&lt;say-as interpret-as=&quot;callsign-short&quot;&gt;AUA439&lt;/say-as&gt;</code></pre></li> <li>Callsigns long: <pre><code>&lt;say-as interpret-as=&quot;callsign-long&quot;&gt;AAL439&lt;/say-as&gt;</code></pre></li> </ul>
 
-<p><b>3. Pauses / breaks</b></p> <ul> <li>Break tag (seconds): <pre><code>I am going to take a 2 seconds break &lt;break time=&quot;2.0&quot;/&gt; done</code></pre></li> <li>Break tag (milliseconds, cloud providers): <pre><code>please wait &lt;break time=&quot;500ms&quot;/&gt; done</code></pre></li> </ul>
+<p><b>3. Pauses / breaks</b></p> <p>Inserts a pause of the given duration into the spoken text. Supported by the local pipelines and forwarded to the cloud providers. The duration is written either with a unit - <code>ms</code> for milliseconds, <code>s</code> for seconds - or as a bare number, which is read as <b>seconds</b>: <code>&lt;break time=&quot;0.5&quot;/&gt;</code> is half a second. A bare number is therefore never milliseconds; <code>&lt;break time=&quot;2000&quot;/&gt;</code> asks for 2000 seconds and is rejected with an error - write <code>&lt;break time=&quot;2000ms&quot;/&gt;</code> instead. A single break may not be longer than 60 seconds.</p> <ul> <li>Milliseconds: <pre><code>Welcome to our service. &lt;break time=&quot;500ms&quot;/&gt; How can I help you today?</code></pre></li> <li>Seconds: <pre><code>Please hold the line. &lt;break time=&quot;2s&quot;/&gt; Thank you for waiting.</code></pre></li> <li>Seconds without a unit: <pre><code>Let me check that for you. &lt;break time=&quot;1.5&quot;/&gt; I found your booking.</code></pre></li> </ul>
 
 <p><b>4. Phonemes / pronunciation control</b></p> <p>The phoneme alphabet depends exclusively on the model type:</p> <p><b>4a. IPA phonemes (vits and cloud providers only)</b> - the vits models and the cloud providers (Amazon Polly, Microsoft Azure and Google Cloud TTS) control pronunciation with the SSML <code>&lt;phoneme&gt;</code> element using the IPA alphabet (<code>alphabet=&quot;ipa&quot;</code>). The IPA string goes in the <code>ph</code> attribute and the written word between the tags:</p> <ul> <li>English: <pre><code>I would like a &lt;phoneme alphabet=&quot;ipa&quot; ph=&quot;t&#601;&#712;me&#618;to&#650;&quot;&gt;tomato&lt;/phoneme&gt; please</code></pre></li> <li>German: <pre><code>Ich h&auml;tte gerne ein &lt;phoneme alphabet=&quot;ipa&quot; ph=&quot;&#712;ba&#618;&#643;pi&#720;l&quot;&gt;Beispiel&lt;/phoneme&gt; bitte</code></pre></li> </ul> <p><b>4b. Arpabet phonemes (glow model only)</b> - the glow model controls pronunciation with Arpabet phonemes, supplied through the same SSML <code>&lt;phoneme&gt;</code> element but with <code>alphabet=&quot;arpabet&quot;</code>. The ARPAbet transcription goes in the <code>ph</code> attribute and the written word between the tags (the phonemes are <b>not</b> written in curly braces <code>{}</code> in the request text):</p> <ul> <li>English: <pre><code>Please say &lt;phoneme alphabet=&quot;arpabet&quot; ph=&quot;T EH1 S T&quot;&gt;test&lt;/phoneme&gt; out loud</code></pre></li> <li>German: <pre><code>Ich sage &lt;phoneme alphabet=&quot;arpabet&quot; ph=&quot;T EH1 S T&quot;&gt;test&lt;/phoneme&gt; laut</code></pre></li> </ul> <p><b>4c. qwen3-tts has no phonemes - use the verbalized form instead</b> - the qwen3-tts models do <b>not</b> support Arpabet or IPA phonemes; the <code>&lt;phoneme&gt;</code> element and its <code>ph</code> string are ignored. Instead, to have a special text (symbols, codes, abbreviations, ...) spoken correctly, pass its <b>verbalization</b>: the plain, written-out spoken form of the text in the target language. For example, to have <code>A-7+8*</code> pronounced correctly:</p> <ul> <li>English: <pre><code>ai dash seven plus eight asterisk</code></pre></li> <li>German: <pre><code>ah bindestrich sieben plus acht sternchen</code></pre></li> </ul>
 
-<p><b>5. Voice control for qwen3-tts (emotion / style / prosody)</b></p> <p>These ONDEWO-namespaced tags are compiled into the model instruction and stripped from the spoken text, so the transcription stays the plain sentence while the delivery changes. They only take effect on the qwen3-tts <b>CustomVoice</b> model; on the base and voicedesign models they are stripped and a warning is logged.</p> <ul> <li>Style - one of the five primary styles <code>apologetic</code>, <code>calm</code>, <code>empathetic</code>, <code>firm</code>, <code>lively</code>, or one of the accepted synonyms <code>cheerful</code> / <code>happy</code> / <code>joyful</code>, <code>sad</code> / <code>sorrowful</code>, <code>angry</code> / <code>furious</code>, <code>excited</code>, <code>serious</code>, <code>tender</code> / <code>gentle</code>. An unknown name falls back to <code>neutral</code> and a warning is logged: <pre><code>&lt;ondewo:style name=&quot;calm&quot;&gt;please stay calm everything will be fine&lt;/ondewo:style&gt;</code></pre></li> <li>Emphasis - selects the intensity tier of the chosen style: <code>strong</code> (intense), <code>moderate</code> (the default when no emphasis is given) or <code>reduced</code> / <code>none</code> (mild): <pre><code>&lt;ondewo:style name=&quot;firm&quot;&gt;&lt;emphasis level=&quot;strong&quot;&gt;listen carefully&lt;/emphasis&gt;&lt;/ondewo:style&gt;</code></pre></li> <li>Prosody - <code>rate</code> (<code>x-slow</code>/<code>slow</code>/<code>medium</code>/<code>fast</code>/<code>x-fast</code> or a percentage such as <code>+20%</code>/<code>-20%</code>/<code>120%</code>), <code>pitch</code> (<code>x-low</code>/<code>low</code>/<code>medium</code>/<code>high</code>/<code>x-high</code>, a semitone offset such as <code>+4st</code>/<code>-4st</code> or a percentage such as <code>+10%</code>/<code>-10%</code>) and <code>volume</code> (<code>silent</code>/<code>x-soft</code>/<code>soft</code>/<code>medium</code>/<code>loud</code>/<code>x-loud</code> or a decibel offset such as <code>+6dB</code>/<code>-6dB</code>): <pre><code>&lt;prosody rate=&quot;slow&quot; pitch=&quot;+4st&quot; volume=&quot;loud&quot;&gt;hello there&lt;/prosody&gt;</code></pre></li> <li>Nested combination (style + emphasis + prosody): <pre><code>&lt;ondewo:style name=&quot;calm&quot;&gt;&lt;emphasis level=&quot;moderate&quot;&gt;&lt;prosody rate=&quot;slow&quot; pitch=&quot;low&quot; volume=&quot;soft&quot;&gt;hello there&lt;/prosody&gt;&lt;/emphasis&gt;&lt;/ondewo:style&gt;</code></pre></li> <li>Free-form instruction (CustomVoice only) - describe the delivery in natural language in the <code>instruction</code> attribute. The attribute value is used verbatim as the model instruction and takes precedence over the style / emphasis / prosody tags; the wrapped inner text is kept as the spoken text and it should be always in English: <pre><code>&lt;ondewo:instruct instruction=&quot;speak slowly in a warm and reassuring tone&quot;&gt;hello there&lt;/ondewo:instruct&gt;</code></pre></li> <li>Inline audio tags (CustomVoice only) - emotional expressions / sound effects in square brackets. They are compiled into the instruction and stripped from the spoken text. The supported tags are: <ul> <li>Voice-related: <code>[laughs]</code>, <code>[laughs harder]</code>, <code>[starts laughing]</code>, <code>[wheezing]</code>, <code>[whispers]</code>, <code>[sighs]</code>, <code>[exhales]</code>, <code>[sarcastic]</code>, <code>[curious]</code>, <code>[excited]</code>, <code>[crying]</code>, <code>[snorts]</code>, <code>[mischievously]</code></li> <li>Sound effects: <code>[gunshot]</code>, <code>[applause]</code>, <code>[clapping]</code>, <code>[explosion]</code>, <code>[swallows]</code>, <code>[gulps]</code></li> <li>Unique and special: <code>[sings]</code>, <code>[woo]</code>, <code>[fart]</code></li> <li>Accent (variable form): <code>[strong &lt;accent&gt; accent]</code>, e.g. <code>[strong French accent]</code></li> </ul> <pre><code>[whispers] hello there</code></pre></li> </ul> <p>See also <code>RequestConfig.instruction</code> for supplying the instruction / voice description directly instead of embedding it in the text.</p>
+<p><b>5. Voice control for qwen3-tts (style / prosody)</b></p> <p>These ONDEWO-namespaced tags are compiled into the model instruction and stripped from the spoken text, so the transcription stays the plain sentence while the delivery changes. They only take effect on the qwen3-tts <b>CustomVoice</b> model; on the base and voicedesign models they are stripped from the text without changing the delivery.</p> <p>qwen3-tts is steered by a natural-language instruction rather than by numeric parameters, so every dimension has exactly <b>one step per direction</b> and the values listed below are the whole vocabulary. Any other value is reported in the server log and then ignored.</p> <ul> <li>Style - one of the four primary styles <code>apologetic</code>, <code>calm</code>, <code>empathetic</code>, <code>firm</code>, or one of the accepted synonyms <code>cheerful</code> / <code>happy</code> / <code>joyful</code>, <code>sad</code> / <code>sorrowful</code>, <code>angry</code> / <code>furious</code>, <code>excited</code>. An unknown name falls back to <code>neutral</code>, which adds no style at all, and a warning is logged: <pre><code>&lt;ondewo:style name=&quot;calm&quot;&gt;please stay calm everything will be fine&lt;/ondewo:style&gt;</code></pre></li> <li>Prosody - <code>rate</code> (<code>slow</code> / <code>medium</code> / <code>fast</code>) and <code>volume</code> (<code>soft</code> / <code>medium</code> / <code>loud</code>), where <code>medium</code> means &quot;leave it alone&quot; and adds nothing. <pre><code>&lt;prosody rate=&quot;slow&quot; volume=&quot;loud&quot;&gt;hello there&lt;/prosody&gt;</code></pre></li> <li>Nested combination (style + prosody): <pre><code>&lt;ondewo:style name=&quot;calm&quot;&gt;&lt;prosody rate=&quot;slow&quot; volume=&quot;soft&quot;&gt;hello there&lt;/prosody&gt;&lt;/ondewo:style&gt;</code></pre></li> <li>Free-form instruction (CustomVoice only) - describe the delivery in natural language in the <code>instruction</code> attribute. The attribute value is used verbatim as the model instruction and takes precedence over the style / prosody tags; the wrapped inner text is kept as the spoken text and the instruction should always be written in English: <pre><code>&lt;ondewo:instruct instruction=&quot;speak slowly in a warm and reassuring tone&quot;&gt;hello there&lt;/ondewo:instruct&gt;</code></pre></li> <li>Inline style tags (CustomVoice only) - the same style vocabulary written positionally in square brackets, so <code>[calm] hello there</code> and the <code>&lt;ondewo:style name=&quot;calm&quot;&gt;</code> element compile to the identical instruction. Such a tag applies to everything that follows it until another tag or the <code>[Neutral]</code> reset replaces it. <pre><code>[excited] we shipped it. it works. [calm] now let us review.</code></pre></li> </ul>
 
-<p><b>6. Provider-specific SSML (cloud pipelines only)</b></p> <p>Each cloud provider documents its own SSML vocabulary; use the elements matching the provider behind the selected pipeline. Standard <code>&lt;prosody&gt;</code>, <code>&lt;emphasis&gt;</code> and <code>&lt;break&gt;</code> are common to all three.</p> <ul> <li>Google Cloud TTS: <pre><code>&lt;google:style name=&quot;calm&quot;&gt;please stay calm everything will be fine&lt;/google:style&gt;</code></pre></li> <li>Microsoft Azure: <pre><code>&lt;mstts:express-as style=&quot;cheerful&quot;&gt;please stay calm everything will be fine&lt;/mstts:express-as&gt;</code></pre></li> <li>Amazon Polly (whispered): <pre><code>&lt;amazon:effect name=&quot;whispered&quot;&gt;please stay calm everything will be fine&lt;/amazon:effect&gt;</code></pre></li> <li>Amazon Polly (soft phonation): <pre><code>&lt;amazon:effect phonation=&quot;soft&quot;&gt;please stay calm everything will be fine&lt;/amazon:effect&gt;</code></pre></li> </ul> |
+<p><b>Styles supported per voice</b></p> <p>A style is rendered by the voice, not by the markup, and no voice renders all of them. The table below lists what each qwen3-tts speaker supports; the speaker is fixed by the pipeline selected through <code>RequestConfig.t2s_pipeline_id</code>.</p> <p>The table applies to <b>both</b> ways of asking for a style. The <code>&lt;ondewo:style name=&quot;calm&quot;&gt;</code> element and the inline <code>[calm]</code> tag compile to the very same instruction, so they are limited by the voice in exactly the same way - switching from one spelling to the other never makes a style work that the voice cannot render.</p> <p><b>The server does not check your request against this table.</b> If you ask a voice for a style it cannot render, the request still succeeds: audio is returned, no error is raised and nothing is written to the log. The only symptom is that the voice sounds exactly as it would have without the style. Use the table to choose a suitable voice <i>before</i> sending the request.</p> <p>This is not the same as writing a style name that does not exist, which <b>is</b> reported: <code>&lt;ondewo:style name=&quot;bored&quot;&gt;</code> logs a warning and falls back to no style, because <code>bored</code> is outside the vocabulary listed further above. The silent case is a name that is in the vocabulary but beyond what the selected voice can do, for example <code>excited</code> on <code>dylan</code>.</p> <table> <tr><th>Voice</th><th>apologetic</th><th>calm</th><th>empathetic</th><th>firm</th><th>cheerful</th><th>sad</th><th>excited</th><th>angry</th></tr> <tr><td>aiden</td><td>-</td><td>-</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>-</td><td>-</td></tr> <tr><td>dylan</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr> <tr><td>eric</td><td>-</td><td>-</td><td>-</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>-</td><td>-</td></tr> <tr><td>ono_anna</td><td>-</td><td>-</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>-</td></tr> <tr><td>ryan</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>-</td></tr> <tr><td>serena</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr> <tr><td>sohee</td><td>-</td><td>-</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>-</td><td>-</td></tr> <tr><td>uncle_fu</td><td>-</td><td>-</td><td>-</td><td>&#10003;</td><td>&#10003;</td><td>-</td><td>-</td><td>&#10003;</td></tr> <tr><td>vivian</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>-</td></tr> </table> <p>Notes on the table:</p> <ul> <li><code>dylan</code> and <code>serena</code> render no style at all - use them for neutral delivery only, and see the prosody table below for what little can still be varied on them.</li> <li><code>ryan</code> and <code>vivian</code> cover the widest range, so they are the safest choice when the style is chosen at runtime rather than fixed in advance.</li> <li>A synonym behaves exactly like its primary name, so <code>happy</code> / <code>joyful</code> work wherever <code>cheerful</code> does, as do <code>sorrowful</code> for <code>sad</code> and <code>furious</code> for <code>angry</code>.</li> </ul>
+
+<p><b>Prosody supported per voice</b></p> <p>Rate and volume are limited per voice in the same way, and the same caveat applies: the server does not check this table either, so asking for a step a voice cannot render succeeds silently and leaves the delivery unchanged. Only the two steps of each dimension are listed - <code>medium</code> (equally <code>default</code>) is available on every voice, because it means &quot;leave this dimension alone&quot; and sends no instruction at all.</p> <table> <tr><th>Voice</th><th>rate slow</th><th>rate fast</th><th>volume soft</th><th>volume loud</th></tr> <tr><td>aiden</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr> <tr><td>dylan</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>-</td></tr> <tr><td>eric</td><td>&#10003;</td><td>-</td><td>&#10003;</td><td>-</td></tr> <tr><td>ono_anna</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr> <tr><td>ryan</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr> <tr><td>serena</td><td>&#10003;</td><td>-</td><td>-</td><td>-</td></tr> <tr><td>sohee</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr> <tr><td>uncle_fu</td><td>-</td><td>-</td><td>&#10003;</td><td>&#10003;</td></tr> <tr><td>vivian</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>-</td></tr> </table> <p>Notes on the table:</p> <ul> <li><code>uncle_fu</code> does not respond to <code>rate</code> at all - change its pace by rewriting the text, or pick another voice.</li> <li><code>dylan</code> renders no style but does respond to <code>rate</code> and to <code>volume=&quot;soft&quot;</code>, so <code>&lt;prosody&gt;</code> is the only delivery control that works on it.</li> <li><code>serena</code> is the most constrained voice: <code>rate=&quot;slow&quot;</code> is the one control it responds to, and no style, no <code>rate=&quot;fast&quot;</code> and no volume step has any effect. Treat it as a fixed delivery that can only be slowed down.</li> <li><code>ono_anna</code>, <code>ryan</code>, <code>sohee</code> and <code>aiden</code> render every step of both dimensions.</li> </ul>
+
+<p>Every control is positional - it colours exactly the text it wraps - and a delivery change may only land on a <b>sentence boundary</b>. Markup wrapping part of a sentence is widened to the whole sentence, because a sentence fragment sent as a complete utterance makes the model hallucinate. Each delivery change also costs one additional inference call, so marking up whole sentences, or leaving the text unmarked, synthesises fastest.</p> <p>See also <code>RequestConfig.instruction</code> for supplying the instruction / voice description directly instead of embedding it in the text.</p>
+
+<p><b>6. Provider-specific SSML (cloud pipelines only)</b></p> <p>Each cloud provider documents its own SSML vocabulary; use the elements matching the provider behind the selected pipeline. Standard <code>&lt;prosody&gt;</code>, <code>&lt;emphasis&gt;</code> and <code>&lt;break&gt;</code> are common to all three.</p> <ul> <li>Google Cloud TTS: <pre><code>&lt;google:style name=&quot;calm&quot;&gt;please stay calm everything will be fine&lt;/google:style&gt;</code></pre> More information: <a href="https://docs.cloud.google.com/text-to-speech/docs/ssml#styles">Google Cloud TTS - SSML styles</a></li> <li>Microsoft Azure: <pre><code>&lt;mstts:express-as style=&quot;cheerful&quot;&gt;please stay calm everything will be fine&lt;/mstts:express-as&gt;</code></pre> More information: <a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup-voice">Microsoft Azure - speech synthesis markup, voice and speaking styles</a></li> <li>Amazon Polly (whispered): <pre><code>&lt;amazon:effect name=&quot;whispered&quot;&gt;please stay calm everything will be fine&lt;/amazon:effect&gt;</code></pre> More information: <a href="https://docs.aws.amazon.com/polly/latest/dg/whispered-tag.html">Amazon Polly - whispered speech with amazon:effect</a></li> <li>Amazon Polly (soft phonation): <pre><code>&lt;amazon:effect phonation=&quot;soft&quot;&gt;please stay calm everything will be fine&lt;/amazon:effect&gt;</code></pre></li> </ul> |
 | config | [RequestConfig](#ondewo.t2s.RequestConfig) |  | Required. Represents the specifications needed to do the text to speech transformation. |
 
 
@@ -20969,54 +22428,52 @@ UpdateMethod enum defines the method for updating custom phonemizers.
 <a name="ondewo.vtsi.AnsweringMachineDetectionConfig"></a>
 
 ### AnsweringMachineDetectionConfig
-Configuration of the answering machine detection (AMD) of an outbound call, i.e. deciding in the first
-seconds after the callee answered whether a person, an answering machine, a fax, an IVR or a network
-announcement picked up, and hanging up on the non-human ones.
-Detection listens first: the bot stays silent until the verdict is reached or the decision window ends.
-Every field is optional: an unset field takes the default of the CSI container (listed per field below).
-Only accepted for pooled persistent callers; the settings are part of the caller container configuration,
-so callers with different AMD settings are never pooled together.
-The verdict of a call is reported as ondewo.sip.SipStatus.amd_result. Reaching a hang-up-eligible verdict sets
-the non-terminal status ondewo.sip.SipStatus.StatusType.OUTGOING_CALL_ANSWERING_MACHINE_DETECTED (the call is
-still up), and a call ended by AMD reaches the terminal status OUTGOING_CALL_FINISHED with one of these
-descriptions:
-<ul>
-<li>"Answering machine detected with hang up": the caller hung up without leaving a voice message</li>
-<li>"Answering machine detected with left voice message and hang up": the caller hung up after starting the
-voice message</li>
-<li>"Answering machine detected, call ended by the answering machine": the far end hung up before a voice
-message was started</li>
-<li>"Answering machine detected, call ended by the answering machine after leaving a voice message": the far
-end hung up after the voice message was started</li>
-</ul>
-The description is also recorded on the call as Call.answering_machine_detection_end_description.
-Compliance: leaving a recorded message on a consumer's mailbox for marketing purposes requires the consent of
-the callee in many jurisdictions (e.g. in Germany § 7 UWG). HANG_UP is therefore the default action.
+Answering machine detection (AMD) of an outbound call: in the first seconds after the callee answered, the call decides who or what picked up (a person, an answering machine, a fax, an automated menu (IVR), a call screening assistant or a network announcement such as &quot;the number is not reachable&quot;) and can hang up on the ones that are not a person, or leave a voice message on a mailbox.
+
+How the call behaves while AMD decides: detection LISTENS first. The bot stays silent and nothing the callee says reaches the NLU until a verdict is reached or the decision window ends; the bot&apos;s greeting therefore starts only after the verdict. The possible verdicts and what happens with each:
+
+<ul> <li>a person, no speech at all (<code>initial_silence_ms</code>) or no verdict in time (UNKNOWN): the call continues with the bot&apos;s greeting like any other call; it is never hung up</li> <li>an answering machine (MACHINE): hung up under <code>HANG_UP</code>; under <code>LEAVE_VOICE_MESSAGE</code> a voice message is spoken first</li> <li>a fax, a network announcement, an IVR or a call screening assistant: hung up (also under <code>LEAVE_VOICE_MESSAGE</code>, without a message) only when its switch <code>hang_up_on_fax</code> / <code>hang_up_on_network_announcement</code> / <code>hang_up_on_ivr</code> / <code>hang_up_on_call_screening</code> is on; otherwise the call continues like a call to a person</li> <li>under <code>DETECT_ONLY</code> nothing is ever hung up</li> </ul>
+
+Reporting: the verdict is reported as <code>ondewo.sip.SipStatus.amd_result</code>. A verdict that would hang up (MACHINE, or a verdict whose <code>hang_up_on_*</code> switch is on) sets the non-terminal status <code>ondewo.sip.SipStatus.StatusType.OUTGOING_CALL_ANSWERING_MACHINE_DETECTED</code> (the call is still up), also under <code>DETECT_ONLY</code>. A call ended by AMD reaches the terminal status <code>OUTGOING_CALL_FINISHED</code> exactly once, with one of these descriptions, also recorded on the call as <code>Call.answering_machine_detection_end_description</code>:
+
+<ul> <li>&quot;Answering machine detected with hang up&quot;: the caller hung up without leaving a voice message</li> <li>&quot;Answering machine detected with left voice message and hang up&quot;: the caller hung up after starting the voice message</li> <li>&quot;Answering machine detected, call ended by the answering machine&quot;: the far end hung up before a voice message was started</li> <li>&quot;Answering machine detected, call ended by the answering machine after leaving a voice message&quot;: the far end hung up after the voice message was started</li> </ul>
+
+Where it is accepted: only on a caller served by the caller pool (a pooled persistent caller), i.e. <code>StartCaller</code> / <code>StartCallers</code> and the callers of a campaign while the deployment setting <code>ONDEWO_VTSI_CALLER_PERSISTENT</code> is on (the default). On a listener (also in <code>UpdateListener</code>), a scheduled caller, an <code>UpdateCaller</code> of a caller that is not pooled, or while <code>ONDEWO_VTSI_CALLER_PERSISTENT</code> is off the request is refused with <code>INVALID_ARGUMENT</code> (<code>reason=amd-requires-persistent-caller</code>) instead of placing calls that are silently not screened. The settings are part of the pooled caller&apos;s configuration: callers with different AMD settings are never pooled together, so a pooled caller is only reused for calls with identical settings.
+
+Defaults and precedence: every scalar is <code>optional</code>. A field left unset inherits the deployment&apos;s <code>ONDEWO_VTSI_AMD_&lt;FIELD&gt;</code> setting when the operator set one (e.g. <code>ONDEWO_VTSI_AMD_SENSITIVITY</code>), else the built-in default listed per field. A set value always wins over the deployment setting. Leaving the whole message unset runs no detection unless the deployment switched it on with <code>ONDEWO_VTSI_AMD_ACTIVE</code>. A value outside a documented range is refused with <code>INVALID_ARGUMENT</code>.
+
+Example: screen a campaign and hang up on mailboxes and faxes, with the built-in tuning:
+
+<pre><code>answering_machine_detection_config { active: true action: HANG_UP }</code></pre>
+
+To calibrate first, run the same campaign with <code>action: DETECT_ONLY</code>: every call is detected and reported but every callee is greeted.
+
+Compliance: leaving a recorded message on a consumer&apos;s mailbox for marketing purposes requires the consent of the callee in many jurisdictions (e.g. in Germany § 7 UWG). <code>HANG_UP</code> is therefore the default action.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| active | [bool](#bool) | optional | Optional: Master switch of the answering machine detection (default: false) |
-| action | [AnsweringMachineDetectionConfig.AmdAction](#ondewo.vtsi.AnsweringMachineDetectionConfig.AmdAction) | optional | Optional: Action on a non-human verdict (default: HANG_UP) |
-| sensitivity | [AnsweringMachineDetectionConfig.AmdSensitivity](#ondewo.vtsi.AnsweringMachineDetectionConfig.AmdSensitivity) | optional | Optional: Sensitivity of the detection (default: LOW) |
-| max_decision_time_ms | [int32](#int32) | optional | Optional: Maximum time in milliseconds after the callee answered to reach a verdict when no machine-leaning evidence was seen; the verdict is UNKNOWN when it is reached (default: 4000, valid range: 1500 - 10000) |
-| max_machine_wait_ms | [int32](#int32) | optional | Optional: Maximum time in milliseconds after the callee answered to reach a verdict once machine-leaning evidence extended the decision window (default: 11000, valid range: 4000 - 20000) |
-| beep_wait_after_greeting_ms | [int32](#int32) | optional | Optional: Time in milliseconds to wait for a beep after a long greeting ended (default: 1500, valid range: 0 - 4000) |
-| initial_silence_ms | [int32](#int32) | optional | Optional: Silence in milliseconds after the callee answered without any speech, after which the verdict is NO_SPEECH, which is treated like a person (default: 3500, valid range: 1000 - 10000) |
-| max_human_greeting_ms | [int32](#int32) | optional | Optional: Continuous speech in milliseconds beyond which a greeting is machine-leaning (default: 2400, valid range: 1000 - 6000) |
-| greeting_end_silence_ms | [int32](#int32) | optional | Optional: Silence in milliseconds after the first speech burst that ends a human greeting (default: 900, valid range: 300 - 3000) |
-| beep_detection_active | [bool](#bool) | optional | Optional: Enable the tone detector for the beep of an answering machine (default: true) |
-| additional_machine_phrases | [string](#string) | repeated | Additional phrases that indicate an answering machine, added to the built-in de and en phrase lists (maximum 50 phrases, each 1 - 80 characters) |
-| additional_human_phrases | [string](#string) | repeated | Additional phrases that indicate a person, added to the built-in de and en phrase lists (maximum 50 phrases, each 1 - 80 characters) |
-| hang_up_on_fax | [bool](#bool) | optional | Optional: Hang up on a FAX verdict when the action is HANG_UP (default: true) |
-| hang_up_on_network_announcement | [bool](#bool) | optional | Optional: Hang up on a NETWORK_ANNOUNCEMENT verdict, e.g. "the number is not reachable", when the action is HANG_UP (default: true) |
-| hang_up_on_ivr | [bool](#bool) | optional | Optional: Hang up on an IVR verdict, i.e. an automated menu, when the action is HANG_UP (default: false) |
-| hang_up_on_call_screening | [bool](#bool) | optional | Optional: Hang up on a CALL_SCREENING verdict, i.e. a call screening assistant asking for the reason of the call, when the action is HANG_UP (default: false) |
-| voice_message_intent | [string](#string) | optional | Optional: Name of the NLU intent whose fulfillment is the voice message when the action is LEAVE_VOICE_MESSAGE; it is triggered once (default: the welcome intent of the NLU project, 1 - 200 characters when set) |
-| voice_message_max_beep_wait_ms | [int32](#int32) | optional | Optional: Maximum time in milliseconds after the verdict to wait for the beep, or for the end of the machine greeting, before the voice message is spoken when the action is LEAVE_VOICE_MESSAGE; 0 speaks immediately (default: 10000, valid range: 0 - 30000) |
-| voice_message_timeout_ms | [int32](#int32) | optional | Optional: Maximum time in milliseconds after the verdict until the call is hung up when the action is LEAVE_VOICE_MESSAGE, also when the voice message has not finished playing (default: 30000, valid range: 5000 - 120000) |
-| keyword_detection_active | [bool](#bool) | optional | Optional: Enable the detection of machine and person phrases in the transcribed greeting, i.e. the built-in phrase lists plus additional_machine_phrases and additional_human_phrases; turning it off removes this evidence and the detection rules that need it (default: true) |
-| cadence_detection_active | [bool](#bool) | optional | Optional: Enable the detection based on the speech and silence cadence of the greeting, e.g. its length and the silence after it; turning it off removes this evidence and the detection rules that need it (default: true) |
+| active | [bool](#bool) | optional | Optional: Master switch: <code>true</code> runs the detection on every outbound call of this caller (default: <code>false</code>; deployment setting <code>ONDEWO_VTSI_AMD_ACTIVE</code>). While it is <code>false</code> no other field of this message has an effect and calls behave exactly as without AMD |
+| action | [AnsweringMachineDetectionConfig.AmdAction](#ondewo.vtsi.AnsweringMachineDetectionConfig.AmdAction) | optional | Optional: What the call does on a verdict that is not a person (default: <code>HANG_UP</code>; deployment setting <code>ONDEWO_VTSI_AMD_ACTION</code>). See <code>AmdAction</code> |
+| sensitivity | [AnsweringMachineDetectionConfig.AmdSensitivity](#ondewo.vtsi.AnsweringMachineDetectionConfig.AmdSensitivity) | optional | Optional: How readily a machine is detected (default: <code>LOW</code>; deployment setting <code>ONDEWO_VTSI_AMD_SENSITIVITY</code>). See <code>AmdSensitivity</code> |
+| max_decision_time_ms | [int32](#int32) | optional | Optional: Milliseconds after the callee answered by which a verdict must be reached when nothing so far pointed to a machine (default: 4000, valid range: 1500 - 10000; deployment setting <code>ONDEWO_VTSI_AMD_MAX_DECISION_TIME_MS</code>). When it is reached the verdict is UNKNOWN and the call continues with the greeting. It is roughly the longest a person waits for the bot when nothing pointed to a machine; a smaller value greets sooner, a larger one gives the detection more time |
+| max_machine_wait_ms | [int32](#int32) | optional | Optional: Milliseconds after the callee answered by which a verdict must be reached once something pointed to a machine, e.g. a long greeting, a weaker machine phrase or beep, or continuous music (default: 11000, valid range: 4000 - 20000; deployment setting <code>ONDEWO_VTSI_AMD_MAX_MACHINE_WAIT_MS</code>). Such evidence extends the decision window from <code>max_decision_time_ms</code> to this value, because a mailbox greeting can be long. When it is reached without a decision the verdict is UNKNOWN and the call continues with the greeting |
+| beep_wait_after_greeting_ms | [int32](#int32) | optional | Optional: Milliseconds to keep listening for a mailbox beep after a long greeting ended (default: 1500, valid range: 0 - 4000; deployment setting <code>ONDEWO_VTSI_AMD_BEEP_WAIT_AFTER_GREETING_MS</code>). Under <code>LEAVE_VOICE_MESSAGE</code> it is also the shortest silence after the greeting before the voice message may start without a beep, so a message does not talk over a late beep |
+| initial_silence_ms | [int32](#int32) | optional | Optional: Milliseconds of silence after the callee answered, without any speech, after which the verdict is NO_SPEECH (default: 3500, valid range: 1000 - 10000; deployment setting <code>ONDEWO_VTSI_AMD_INITIAL_SILENCE_MS</code>). NO_SPEECH is treated like a person: the bot greets, the call is not hung up. Needs <code>cadence_detection_active</code>; without it a silent line ends as UNKNOWN at <code>max_decision_time_ms</code> |
+| max_human_greeting_ms | [int32](#int32) | optional | Optional: Milliseconds of continuous speech beyond which a greeting points to a machine (default: 2400, valid range: 1000 - 6000; deployment setting <code>ONDEWO_VTSI_AMD_MAX_HUMAN_GREETING_MS</code>). People answer briefly (&quot;Hello?&quot;), mailboxes talk longer. A long greeting alone never hangs up; it extends the window to <code>max_machine_wait_ms</code> and, from sensitivity <code>MEDIUM</code>, can decide together with other evidence. A larger value treats long-winded people more safely and recognises fewer machines by their greeting length |
+| greeting_end_silence_ms | [int32](#int32) | optional | Optional: Milliseconds of silence after the callee&apos;s first words that end a short, person-like greeting (default: 900, valid range: 300 - 3000; deployment setting <code>ONDEWO_VTSI_AMD_GREETING_END_SILENCE_MS</code>). Under <code>LEAVE_VOICE_MESSAGE</code> it is also a lower bound of the silence after the machine greeting before the voice message may start |
+| beep_detection_active | [bool](#bool) | optional | Optional: Whether the tone detector listens for the beep of an answering machine (default: <code>true</code>; deployment setting <code>ONDEWO_VTSI_AMD_BEEP_DETECTION_ACTIVE</code>). With <code>false</code> a beep is no evidence, and under <code>LEAVE_VOICE_MESSAGE</code> the message starts when the greeting ended in silence or at <code>voice_message_max_beep_wait_ms</code> instead of after the beep |
+| additional_machine_phrases | [string](#string) | repeated | Phrases that indicate an answering machine, added to the built-in German and English phrase lists (at most 50 phrases, each 1 - 80 characters and not blank; otherwise refused with <code>INVALID_ARGUMENT</code>; no deployment setting). Hearing one of them in the callee&apos;s greeting is strong evidence: it alone decides MACHINE, at every sensitivity. Phrases are matched word by word against the transcribed greeting, ignoring case, punctuation and the spelling of umlauts and tolerating small transcription differences. Empty (the default) adds nothing. Example: <code>&quot;mailbox von&quot;</code>, the wording of a carrier&apos;s mailbox the built-in lists do not know. Needs <code>keyword_detection_active</code> |
+| additional_human_phrases | [string](#string) | repeated | Phrases that indicate a person, added to the built-in German and English phrase lists (at most 50 phrases, each 1 - 80 characters and not blank; otherwise refused with <code>INVALID_ARGUMENT</code>; no deployment setting). Hearing one of them counts as evidence of a person, matched like <code>additional_machine_phrases</code>, e.g. the way the people you call usually answer the phone. Empty (the default) adds nothing. Needs <code>keyword_detection_active</code> |
+| hang_up_on_fax | [bool](#bool) | optional | Optional: Hang up on a FAX verdict (default: <code>true</code>; deployment setting <code>ONDEWO_VTSI_AMD_HANG_UP_ON_FAX</code>). Applies under <code>HANG_UP</code> and <code>LEAVE_VOICE_MESSAGE</code> (a fax never gets a voice message); <code>false</code> lets the call continue with the greeting |
+| hang_up_on_network_announcement | [bool](#bool) | optional | Optional: Hang up on a NETWORK_ANNOUNCEMENT verdict, e.g. &quot;the number is not reachable&quot; or a special information tone (default: <code>true</code>; deployment setting <code>ONDEWO_VTSI_AMD_HANG_UP_ON_NETWORK_ANNOUNCEMENT</code>). Applies under <code>HANG_UP</code> and <code>LEAVE_VOICE_MESSAGE</code> (no voice message is left); <code>false</code> lets the call continue with the greeting |
+| hang_up_on_ivr | [bool](#bool) | optional | Optional: Hang up on an IVR verdict, i.e. an automated menu such as &quot;press 1 for ...&quot; (default: <code>false</code>; deployment setting <code>ONDEWO_VTSI_AMD_HANG_UP_ON_IVR</code>). With the default the bot greets the IVR. Applies under <code>HANG_UP</code> and <code>LEAVE_VOICE_MESSAGE</code> (no voice message is left) |
+| hang_up_on_call_screening | [bool](#bool) | optional | Optional: Hang up on a CALL_SCREENING verdict, i.e. a call screening assistant asking for the reason of the call (default: <code>false</code>; deployment setting <code>ONDEWO_VTSI_AMD_HANG_UP_ON_CALL_SCREENING</code>). With the default the bot greets the assistant, which may then put the call through to the person. Applies under <code>HANG_UP</code> and <code>LEAVE_VOICE_MESSAGE</code> (no voice message is left) |
+| voice_message_intent | [string](#string) | optional | Optional: Name of the NLU intent whose fulfillment is the voice message under <code>LEAVE_VOICE_MESSAGE</code>; it is triggered once per call (default: the welcome intent of the NLU project; 1 - 200 characters and not blank when set, otherwise refused with <code>INVALID_ARGUMENT</code>; deployment setting <code>ONDEWO_VTSI_AMD_VOICE_MESSAGE_INTENT</code>). Ignored under the other actions. Example: an intent <code>i.voice_message</code> whose response is &quot;Hello, this is ... Please call us back at ...&quot; |
+| voice_message_max_beep_wait_ms | [int32](#int32) | optional | Optional: Under <code>LEAVE_VOICE_MESSAGE</code>, the longest time in milliseconds after the verdict to wait for the beep, or for the machine greeting to end in silence, before the voice message is spoken anyway (default: 10000, valid range: 0 - 30000; deployment setting <code>ONDEWO_VTSI_AMD_VOICE_MESSAGE_MAX_BEEP_WAIT_MS</code>). <code>0</code> speaks it immediately at the verdict, possibly over the rest of the greeting. Ignored under the other actions |
+| voice_message_timeout_ms | [int32](#int32) | optional | Optional: Under <code>LEAVE_VOICE_MESSAGE</code>, the time in milliseconds after the verdict at which the call is hung up at the latest, also when the voice message has not finished playing (default: 30000, valid range: 5000 - 120000; deployment setting <code>ONDEWO_VTSI_AMD_VOICE_MESSAGE_TIMEOUT_MS</code>). It bounds the wait for the beep plus the message itself, so choose it above <code>voice_message_max_beep_wait_ms</code> plus the length of the message, or the message is cut off. Ignored under the other actions |
+| keyword_detection_active | [bool](#bool) | optional | Optional: Whether the words of the transcribed greeting are used as evidence, i.e. the built-in phrase lists plus <code>additional_machine_phrases</code> and <code>additional_human_phrases</code> (default: <code>true</code>; deployment setting <code>ONDEWO_VTSI_AMD_KEYWORD_DETECTION_ACTIVE</code>). With <code>false</code> the call is decided on tones and the rhythm of speech and silence alone: a mailbox phrase can no longer lead to a hangup, and the two phrase lists have no effect |
+| cadence_detection_active | [bool](#bool) | optional | Optional: Whether the rhythm of speech and silence of the greeting is used as evidence, e.g. its length and the silence after it (default: <code>true</code>; deployment setting <code>ONDEWO_VTSI_AMD_CADENCE_DETECTION_ACTIVE</code>). With <code>false</code> the call is decided on tones and phrases alone; <code>max_human_greeting_ms</code>, <code>greeting_end_silence_ms</code> and <code>initial_silence_ms</code> then no longer decide the verdict, and a silent line ends as UNKNOWN at <code>max_decision_time_ms</code> instead of NO_SPEECH. The start of a voice message is still timed |
 
 
 
@@ -21026,13 +22483,19 @@ the callee in many jurisdictions (e.g. in Germany § 7 UWG). HANG_UP is therefor
 <a name="ondewo.vtsi.AudioObjectStorageConfig"></a>
 
 ### AudioObjectStorageConfig
-Minio Audio Object Store
+Storage of the call audio: the caller&apos;s audio of every final transcription and the bot&apos;s audio of every answer as it was played (an answer the caller interrupted is stored as far as it played) are stored as audio files of the call&apos;s NLU session, next to the session&apos;s text.
+
+Nothing is stored unless <code>activate_audio_object_storage</code> AND the flag of the side are <code>true</code>. Every unset flag counts as <code>false</code>; there is no deployment-wide default for these flags.
+
+Example: <code>activate_audio_object_storage=true</code>, <code>audio_object_storage_services_activation_config.activate_s2t=true</code> and <code>activate_t2s=true</code> store both sides of the conversation. With only <code>activate_audio_object_storage=true</code> nothing is stored.
+
+The audio of a warm-transfer intro call is governed by <code>WarmTransferConfig.store_intro_audio</code> instead.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| activate_audio_object_storage | [bool](#bool) | optional | Audio storage should be activated or not |
-| audio_object_storage_services_activation_config | [AudioObjectStorageServicesActivationConfig](#ondewo.vtsi.AudioObjectStorageServicesActivationConfig) |  | Configuration of the Minio Audio Object Store |
+| activate_audio_object_storage | [bool](#bool) | optional | Optional: Master switch of the audio storage of the call. Unset or <code>false</code>: no audio of the call is stored, whatever the per-side flags say |
+| audio_object_storage_services_activation_config | [AudioObjectStorageServicesActivationConfig](#ondewo.vtsi.AudioObjectStorageServicesActivationConfig) |  | Which side of the conversation is stored while <code>activate_audio_object_storage</code> is <code>true</code> |
 
 
 
@@ -21042,13 +22505,13 @@ Minio Audio Object Store
 <a name="ondewo.vtsi.AudioObjectStorageServicesActivationConfig"></a>
 
 ### AudioObjectStorageServicesActivationConfig
-Configuration of the Minio Audio Object Store
+Which side of the conversation is stored. Only takes effect while <code>AudioObjectStorageConfig.activate_audio_object_storage</code> is <code>true</code>; every unset flag counts as <code>false</code>
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| activate_s2t | [bool](#bool) | optional | Should audio object store save audio sent to the Speech-2-Text platform |
-| activate_t2s | [bool](#bool) | optional | Should audio object store save audio generated from the Text-2-Speech platform |
+| activate_s2t | [bool](#bool) | optional | Optional: Store the caller&apos;s audio (the audio sent to speech-to-text), one file per final transcription. Unset: <code>false</code> |
+| activate_t2s | [bool](#bool) | optional | Optional: Store the bot&apos;s audio (the synthesized answers as they were played). Unset: <code>false</code> |
 
 
 
@@ -21058,14 +22521,39 @@ Configuration of the Minio Audio Object Store
 <a name="ondewo.vtsi.BaseServiceConfig"></a>
 
 ### BaseServiceConfig
-Base configuration of services (ondewo-nlu, text-to-speech, speech-to-text, asterisk)
+Address and server trust of one upstream service of a call: the speech-to-text (S2T), NLU and text-to-speech (T2S) services of a <code>CommonServicesConfig</code>, and the Asterisk of an <code>AsteriskConfig</code>.
+
+For S2T, NLU and T2S the request is checked LIVE when the caller or listener is started: VTSI connects to the service with these values (the S2T pipeline and the NLU agent are read), so an address that cannot be reached, or a certificate the service&apos;s certificate does not chain to, refuses the request instead of failing later inside the call.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| host | [string](#string) |  | Host name or IP address of the service. Required: an empty host is refused with <code>INVALID_ARGUMENT</code>. |
-| port | [int32](#int32) |  | TCP port of the service, 1 to 65535. A value of 0 or below (also an unset port) is refused with <code>INVALID_ARGUMENT</code>. |
-| grpc_cert | [string](#string) |  | PEM certificate(s) the service&apos;s gRPC server certificate chains to (CA or self-signed leaf), with real or escaped newlines; never a private key. Required for the S2T, NLU and T2S configs of a call unless the VTSI server runs with ONDEWO_VTSI_ALLOW_INSECURE_UPSTREAM=True (lab and CI only); an empty value is otherwise refused with FAILED_PRECONDITION (UPSTREAM_TLS_REQUIRED). |
+| host | [string](#string) |  | Host name or IP address of the service, as the call reaches it, e.g. <code>s2t.example.com</code>. Required: an empty host (or one of only whitespace) is refused with <code>INVALID_ARGUMENT</code>. |
+| port | [int32](#int32) |  | TCP port of the service&apos;s gRPC server, 1 to 65535. A value of 0 or below (also an unset port) or above 65535 is refused with <code>INVALID_ARGUMENT</code>. |
+| grpc_cert | [string](#string) |  | Optional: The PEM certificate(s) the service&apos;s gRPC server certificate chains to (its CA, or its self-signed certificate), with real or escaped (<code>\n</code>) newlines. Used for the S2T, NLU and T2S services: the connection to them is always TLS, and the server certificate and host name are always verified; there is no plaintext mode. <p>Empty (the default): the server is verified against the deployment&apos;s CA bundle, <code>ONDEWO_VTSI_CALL_UPSTREAM_CLIENT_CA_FILE</code>. Set: it is verified against these certificates instead.</p> <p>Only <code>-----BEGIN CERTIFICATE-----</code> blocks are accepted. A value carrying a private key, a file path, any other PEM block type or a certificate that cannot be parsed is refused with <code>INVALID_ARGUMENT</code>: the value is stored with the call and handed to the call, so it must never hold secret material.</p> |
+
+
+
+
+
+
+<a name="ondewo.vtsi.BotTransferConfig"></a>
+
+### BotTransferConfig
+The transfers the bot of a call starts itself, i.e. a transfer the NLU agent or an LLM agent decides on during the conversation. A transfer a client requests with <code>TransferCall</code> is not affected (its wait is the deployment&apos;s <code>ONDEWO_VTSI_TRANSFER_OUTCOME_TIMEOUT_MS</code>).
+
+What the caller experiences: the bot sends the transfer to the phone system and waits up to <code>outcome_timeout_ms</code> for its answer. Accepted: the caller is handed over to the target and the bot leaves the call. Rejected (e.g. the target does not exist): the call stays up and <code>failed_action</code> decides what happens next. No answer in time: the call stays up as well (if the phone system accepts the transfer later, the caller is still handed over and the bot leaves); <code>continue</code> and <code>exit</code> then keep the call with the bot, <code>hangup</code> ends it. A transfer refused because invited participants are in the call always keeps the call, whatever <code>failed_action</code> says. When the call&apos;s warm transfer configuration asks for warm intros on the bot&apos;s transfers, the bot&apos;s transfer is handed to that warm intro instead and the call stays with the bot meanwhile.
+
+Scope and precedence as in <code>VoiceInteractionConfig</code>; these fields have no deployment setting, so unset means the built-in default. Every field is <code>optional</code>, and a value outside its range is refused with <code>INVALID_ARGUMENT</code>.
+
+Example: to send a caller whose transfer failed to the project&apos;s exit extension (e.g. a queue) rather than back to the bot, and to wait up to 8 s for the phone system: <code>outcome_timeout_ms: 8000, failed_action: &quot;exit&quot;</code>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| outcome_timeout_ms | [uint32](#uint32) | optional | Optional: Milliseconds a bot transfer waits for the phone system to accept or reject it before the call is treated as not transferred (default: 5000, valid range: 0 - 10000). <code>0</code> is the blind transfer: the bot leaves the call at once without waiting, so a rejection cannot be noticed and <code>failed_action</code> does not apply to it |
+| failed_action | [string](#string) | optional | Optional: What happens when a transfer the bot started fails while the call is still up (default: <code>continue</code>). <code>continue</code>: the bot keeps the call and the conversation goes on. <code>hangup</code>: the call is ended. <code>exit</code>: the call is transferred once more, to the <code>exit</code> extension of the project&apos;s phone system, and ended if that fails too; while the first transfer is still waiting for its answer, the call is kept instead. The same action applies when a bot transfer that was handed to a warm intro is not taken up in time. Case-insensitive; any other value is refused with <code>INVALID_ARGUMENT</code> |
+| warm_transfer_outcome_commit_timeout_seconds | [float](#float) | optional | Optional: Only used with warm intros (<code>WarmTransferConfig</code>). After a warm transfer failed (the target declined or could not be reached, or a bot transfer handed to a warm intro was not taken up), the bot tells the caller. An NLU that answers warm transfer outcomes writes what the bot says; this is how many seconds the bot waits for that answer, and for a moment in which nobody speaks, before it speaks the notice&apos;s fallback text instead (<code>WarmTransferConfig.caller_declined_message</code> / <code>caller_unreachable_message</code>, else a built-in text) (default: 5.0, valid range: above 0 - 60). The notice is never dropped by this timeout |
 
 
 
@@ -21075,16 +22563,26 @@ Base configuration of services (ondewo-nlu, text-to-speech, speech-to-text, aste
 <a name="ondewo.vtsi.CommonServicesConfig"></a>
 
 ### CommonServicesConfig
-Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI which are common for both listener and caller
+The service configuration of a call: speech-to-text (S2T), NLU, text-to-speech (T2S), the speech-to-speech service (CSI), the voice interaction (turn-taking, interruptions, response timing, AMD, DTMF, transfers) and the media behaviour of the call&apos;s SIP container. The same message is used by callers, listeners, scheduled callers and campaigns.
+
+<b>Unset means inherit.</b> Every <code>optional</code> field and every message left unset sends nothing to the call, so the call runs with the deployment&apos;s setting where the operator configured one (an <code>ONDEWO_VTSI_*</code> setting of the VTSI server, named at the field) and otherwise with the built-in default documented at the field. A value set here always wins over both: per-call value &gt; deployment setting &gt; built-in default. A value outside its documented range is refused with <code>INVALID_ARGUMENT</code> and nothing is started.
+
+<b>Scope.</b>
+
+<ul> <li>A <b>listener</b>&apos;s configuration applies to every inbound call that listener deployment serves, one after the other, until it is stopped. <code>UpdateListener</code> changes the stored configuration only (see there).</li> <li>A <b>caller</b> or <b>scheduled caller</b> applies its configuration to its own call.</li> <li>A <b>campaign</b>&apos;s <code>campaign_common_services_config</code> is the default of every call of the campaign; each call&apos;s own configuration is merged over it, so a field the call sets wins (see <code>Campaign</code>).</li> <li>A <b>pooled persistent caller</b> is reused only for a request whose configuration is identical (only the callee and its SIP headers may differ), so a different value of any field here gets a different caller.</li> </ul>
+
+Example: to let the caller interrupt (barge in on) the bot, set <code>voice_interaction_config.interruption_handling_config.enabled = true</code> and leave everything else unset to keep the defaults; add e.g. <code>min_interruption_duration_seconds = 0.8</code> to let short noises pass. (How many words interrupt depends on the turn detection mode, see <code>InterruptionHandlingConfig</code>.)
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| s2t_vtsi_config | [S2tVtsiConfig](#ondewo.vtsi.S2tVtsiConfig) |  | speech-to-text service configuration |
-| nlu_vtsi_config | [NluVtsiConfig](#ondewo.vtsi.NluVtsiConfig) |  | ondewo-nlu configuration |
-| t2s_vtsi_config | [T2sVtsiConfig](#ondewo.vtsi.T2sVtsiConfig) |  | text-to-speech service configuration |
-| csi_vtsi_config | [CsiVtsiConfig](#ondewo.vtsi.CsiVtsiConfig) |  | CSI service configuration |
-| voice_interaction_config | [VoiceInteractionConfig](#ondewo.vtsi.VoiceInteractionConfig) |  | Voice interaction configuration for turn detection, interruption (barge-in) handling and response timing |
+| s2t_vtsi_config | [S2tVtsiConfig](#ondewo.vtsi.S2tVtsiConfig) |  | Speech-to-text configuration (see <code>S2tVtsiConfig</code>). Required |
+| nlu_vtsi_config | [NluVtsiConfig](#ondewo.vtsi.NluVtsiConfig) |  | NLU configuration: the agent, its login and its language (see <code>NluVtsiConfig</code>). Required |
+| t2s_vtsi_config | [T2sVtsiConfig](#ondewo.vtsi.T2sVtsiConfig) |  | Text-to-speech configuration (see <code>T2sVtsiConfig</code>). Required |
+| csi_vtsi_config | [CsiVtsiConfig](#ondewo.vtsi.CsiVtsiConfig) |  | Speech-to-speech service (CSI) configuration: callbacks, message broker, audio storage and preemptive generation (see <code>CsiVtsiConfig</code>) |
+| voice_interaction_config | [VoiceInteractionConfig](#ondewo.vtsi.VoiceInteractionConfig) |  | Optional: How the bot talks with the caller: turn detection, interruption (barge-in) handling, response timing, answering machine detection, DTMF keys and transfers (see <code>VoiceInteractionConfig</code>). Unset: the call runs with the deployment&apos;s settings and the built-in defaults of every one of them |
+| sip_vtsi_config | [SipVtsiConfig](#ondewo.vtsi.SipVtsiConfig) |  | Optional: Media and SIP behaviour of the call&apos;s SIP container: audio buffering, the media clock, statistics logging, hangup and dial timeouts, the SIP registration and live call audio streams (see <code>SipVtsiConfig</code>). Unset, or an unset field: the container&apos;s default applies |
+| max_call_duration_seconds | [uint32](#uint32) | optional | Optional: Seconds a call may last at most, counted from when it was connected; then VTSI hangs it up (an outbound call of a caller, and each inbound call of a listener). Valid range: 1 - 86400; 0 and any value outside the range are refused with <code>INVALID_ARGUMENT</code>. It can only shorten a call: the deployment&apos;s own cap on callers (<code>ONDEWO_VTSI_CALLER_MAX_CALL_DURATION_SEC</code>, default 1200 s, counted from the deployment of the caller; for a pooled caller with that cap off, <code>ONDEWO_VTSI_CALLER_POOLED_MAX_CALL_DURATION_SEC</code>) still applies, and whichever is reached first ends the call. Unset: only the deployment&apos;s cap applies, and an inbound call of a listener is not capped. Example: <code>max_call_duration_seconds=300</code> ends a survey call after five minutes |
 
 
 
@@ -21094,13 +22592,37 @@ Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI which are common fo
 <a name="ondewo.vtsi.Credentials"></a>
 
 ### Credentials
-Credentials
+User name and password the call logs in to the NLU service with (the NLU <code>credentials</code> of <code>NluVtsiConfig</code>), usually the project&apos;s technical user.
+
+They are checked when the caller or listener is started: VTSI reads the configured NLU agent with them, so credentials the NLU service (or its login server) refuses refuse the request. Where the deployment logs in through Keycloak, the same login also authorizes the S2T and T2S checks of that request. The password is never logged, and read responses may withhold it depending on the reader&apos;s role (see <code>GetCaller</code>).
+
+Pooled callers: credentials are not part of the configuration a pooled caller is matched by, but they are compared exactly before one is reused, so a changed password always gets a caller that logs in with it.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| account_name | [string](#string) |  | Account name - usually email address |
-| password | [string](#string) |  | password of the account |
+| account_name | [string](#string) |  | Account name the call logs in with, usually an email address, e.g. <code>technical-user@example.com</code> |
+| password | [string](#string) |  | Password of <code>account_name</code>. Stored with the call and never logged |
+
+
+
+
+
+
+<a name="ondewo.vtsi.CsiPreemptiveGenerationConfig"></a>
+
+### CsiPreemptiveGenerationConfig
+Preemptive (speculative) generation of the answer: on a stable partial transcription a draft answer is generated before the caller&apos;s final transcription arrives, and played only when the final transcription matches it; a draft that does not match is discarded and the caller hears nothing of it. A matching draft answers the caller sooner; every draft costs an extra NLU request (and, unless switched off, a speech synthesis), also when it is discarded. It never ends the caller&apos;s turn early.
+
+Every field is optional. An unset <code>enabled</code> keeps the deployment&apos;s setting (see the field); an unset <code>commit_wait_timeout_seconds</code> keeps the built-in default given at the field. A value outside its range is refused with <code>INVALID_ARGUMENT</code>. The NLU bounds (how many drafts a turn may start) are set with <code>NluVtsiConfig.preemptive_generation_config</code>, the speech synthesis of a draft with <code>T2sVtsiConfig.preemptive_synthesis_config</code>.
+
+Example: <code>enabled=false</code> switches speculation off for this call, e.g. to save NLU requests on an agent whose answers are expensive.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| enabled | [bool](#bool) | optional | Optional: Enable preemptive generation on this call. Precedence: this field, else the deprecated <code>ResponseTimingConfig.preemptive_generation_enabled</code>, else the deployment-wide setting <code>ONDEWO_VTSI_CSI_PREEMPTIVE_GENERATION_ACTIVE</code> (default <code>true</code>). Set together with the deprecated field to a different value, the request is refused with <code>INVALID_ARGUMENT</code>; the same value in both is accepted |
+| commit_wait_timeout_seconds | [float](#float) | optional | Optional: Seconds a draft that matches the final transcription may still take before it is discarded and the turn is answered normally. While the bot waits here the caller hears nothing, so a long wait on a slow draft adds to the silence instead of saving time. Unset: 3.0. Valid range: 0 - 3. While <code>T2sPreemptiveSynthesisConfig.chunked</code> is off the wait is for the whole draft; while it is on, only for the draft&apos;s first chunk. Only matters while preemptive generation is on |
 
 
 
@@ -21110,17 +22632,101 @@ Credentials
 <a name="ondewo.vtsi.CsiVtsiConfig"></a>
 
 ### CsiVtsiConfig
-CSI configuration
+Configuration of the speech-to-speech service of a call (the service that streams the caller&apos;s audio to speech-to-text, sends the transcriptions to the NLU and plays the synthesized answers): control messages, preemptive generation, storage of the call audio and publishing of call events to a RabbitMQ message broker.
+
+Scope: the configuration of a LISTENER applies to every inbound call that listener deployment serves; the configuration of a caller, a campaign or a scheduled caller applies to its own calls. A pooled (persistent) caller is only reused for a request whose configuration is identical.
+
+Unset fields inherit: the deployment-wide <code>ONDEWO_VTSI_*</code> setting where a field names one, else the built-in default. A value set here wins over both for this call.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| s2t_vtsi_callbacks | [S2tVtsiCallbacks](#ondewo.vtsi.S2tVtsiCallbacks) |  | Callback for the Speech-2-Text platform |
-| nlu_vtsi_callbacks | [NluVtsiCallbacks](#ondewo.vtsi.NluVtsiCallbacks) |  | Callback for the NLU platform |
-| t2s_vtsi_callbacks | [T2sVtsiCallbacks](#ondewo.vtsi.T2sVtsiCallbacks) |  | Callback for the Text-2-Speech platform |
-| audio_object_store_config | [AudioObjectStorageConfig](#ondewo.vtsi.AudioObjectStorageConfig) |  | Configuration of the Minio Audio Object Store |
-| message_broker_config | [MessageBrokerConfig](#ondewo.vtsi.MessageBrokerConfig) |  | Configuration of the RabbitMQ Message Broker |
-| activate_control_messages | [bool](#bool) | optional | Setting to activate if it is possible to send control messages <ul> <li>via RabbitMQ to remote control the system</li> <li>via embeddings in NLU text responses</li> </ul> Explicitly optional: leaving the field unset means the caller expresses no preference and the server keeps its own configured default. That is NOT the same as sending <pre><code>false</code></pre>, which is a request to switch control messages off. A presence-less bool cannot tell the two apart, so an unset field arrived as <pre><code>false</code></pre> and silently disabled control messages for callers that never mentioned them. |
+| s2t_vtsi_callbacks | [S2tVtsiCallbacks](#ondewo.vtsi.S2tVtsiCallbacks) |  | Speech-to-text callbacks. Accepted and validated, but they have no effect: see <code>S2tVtsiCallbacks</code> |
+| nlu_vtsi_callbacks | [NluVtsiCallbacks](#ondewo.vtsi.NluVtsiCallbacks) |  | NLU callbacks. Accepted and validated, but they have no effect: see <code>NluVtsiCallbacks</code> |
+| t2s_vtsi_callbacks | [T2sVtsiCallbacks](#ondewo.vtsi.T2sVtsiCallbacks) |  | Text-to-speech callbacks. Accepted and validated, but they have no effect: see <code>T2sVtsiCallbacks</code> |
+| audio_object_store_config | [AudioObjectStorageConfig](#ondewo.vtsi.AudioObjectStorageConfig) |  | Optional: Store the audio of the call (what the caller said and what the bot said) as audio files of the call&apos;s NLU session. Unset: nothing is stored. See <code>AudioObjectStorageConfig</code> |
+| message_broker_config | [MessageBrokerConfig](#ondewo.vtsi.MessageBrokerConfig) |  | Optional: Publish the events of the call (transcriptions, NLU answers, synthesized answers, SIP status) to a RabbitMQ message broker and receive control messages for the call from it. Unset: nothing is published. See <code>MessageBrokerConfig</code> |
+| activate_control_messages | [bool](#bool) | optional | Optional: Execute the control messages the NLU agent returns with an answer. A control message is an intent&apos;s webhook payload that names a <code>service</code> (<code>ondewo_nlu</code>, <code>ondewo_s2t</code>, <code>ondewo_t2s</code> or <code>ondewo_sip</code>), a <code>method</code> and its <code>parameters</code>; with this switch on, the bot performs that action in the call when the intent answers (e.g. a SIP action of the call or a change of the speech settings). <code>false</code>: payloads are ignored and the answers are only spoken. Control messages that arrive over RabbitMQ are not governed by this switch but by <code>message_broker_config</code>. <p>Unset is NOT the same as <code>false</code>: unset keeps the deployment-wide setting <code>ONDEWO_VTSI_CSI_SERVER_ACTIVATE_CONTROL_MESSAGES</code> (default <code>true</code>), while <code>false</code> switches control messages off for this call.</p> |
+| preemptive_generation_config | [CsiPreemptiveGenerationConfig](#ondewo.vtsi.CsiPreemptiveGenerationConfig) |  | Optional: Preemptive (speculative) generation of the answer: whether it runs on this call and how long a matching draft may still take. Unset keeps the deployment&apos;s setting. See <code>CsiPreemptiveGenerationConfig</code> |
+
+
+
+
+
+
+<a name="ondewo.vtsi.DictationConfig"></a>
+
+### DictationConfig
+Configuration of the dictation hold of a call. A caller who dictates a value often pauses 1 - 2.5 s between its groups (&quot;null sechs sechs vier ... eins zwei drei ...&quot;), and the speech-to-text service ends an utterance at every such pause, so without the hold the bot answers half a phone number. With the hold, a final transcription whose dictated value is not complete yet is held until the caller continues, and the groups reach the NLU as ONE turn; a complete value is released at once (a value that is only weakly complete is held at most <code>hold_generic_max_seconds</code>). The value recognition is German (number words, spelled letters, months); the hold is never applied while the bot speaks, and a caller who is not dictating costs no latency.
+
+The hold is ON by default, but only for a turn whose NLU answer asks for a dictated value (an expected slot, read with <code>expected_input_enabled</code>, also on by default): a turn that asks for no value is never held, so the default adds no latency there. How long a value is held depends on what the bot asked for: the expected value&apos;s category cap applies. The generic rule, a hold WITHOUT an expected value (a trailing digit group after a lead-in such as &quot;Kundennummer&quot;, or a trailing &quot;Stiege&quot;, &quot;Stock&quot;, &quot;Tür&quot;, &quot;am&quot;, &quot;um&quot;, ...), is a guess and stays off unless <code>hold_enabled</code> is set to true.
+
+Presence and precedence: every field is applied only when it is set; an unset field keeps the deployment setting (the <code>ONDEWO_VTSI_CSI_DICTATION_*</code> variable named at the field), else the default. A set per-call value wins over the deployment setting. A field that is out of range, and an unknown category, are refused with <code>INVALID_ARGUMENT</code>.
+
+Example, a line that collects IBANs from an agent whose prompts ask for them and gives an IBAN 4 s (the hold under the expected value is on by default):
+
+<pre><code>hold_max_seconds_by_category { key: &quot;iban&quot; value: 4.0 }</code></pre>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| hold_enabled | [bool](#bool) | optional | Optional: Hold a final transcription whose dictated value is unfinished, up to the cap of its category (or the generic cap), instead of committing the turn at the caller&apos;s pause. Unset (the default): the hold applies only to a turn whose NLU answer asks for a value (an expected slot, see <code>expected_input_enabled</code>), and a turn that asks for none is never held. True: the generic rule (<code>hold_generic_max_seconds</code>) holds turns without an expected value too. False: the master switch is off, and nothing else in this message holds a turn. Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_HOLD_ACTIVE</code> |
+| expected_input_enabled | [bool](#bool) | optional | Optional: Read the expected value (slot) from every NLU answer, so that the hold applies the rule and cap of the value the bot asked for (default: true; false leaves the default hold nothing to hold under, and with <code>hold_enabled</code> true only the generic rule holds). The slot comes from a slot-filling prompt for a required parameter, a read-back intent, or an AI Team&apos;s expected input; every answer replaces it, so a slot never leaks into a later turn. Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_EXPECTED_INPUT_ACTIVE</code> |
+| read_back_from_bot_text_enabled | [bool](#bool) | optional | Optional: With <code>expected_input_enabled</code>, take a bot answer that reads a complete value back and asks for confirmation (&quot;Ich wiederhole: 0664 1234567. Ist das korrekt?&quot;) as asking to confirm that value, also when the NLU answer carries no read-back marker (default: false). After such a read-back (from the marker or from this text rule) and while the hold is on, a lone &quot;nein&quot; is held up to the <code>confirm_value</code> cap for the correction that usually follows (&quot;Nein, die letzte ist sieben&quot;), and a lone &quot;ja&quot; for 0.6 s. Recognises digit, phone, card, IBAN, BIC and social security numbers read back in German; dates, times, addresses and e-mail addresses are not recognised. No deployment setting exists for it |
+| hold_generic_max_seconds | [float](#float) | optional | Optional: Seconds the generic rule (no expected value; only with <code>hold_enabled</code> true) holds at most, and the longest hold of an expected value that is only weakly complete (e.g. an address with only the street line, a date with only day and month) (valid range: 0 - 2; default: 1.5; 0 switches both off). The generic rule holds on a guess, which is why its ceiling is lower than a category&apos;s. Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_HOLD_GENERIC_MAX_SECONDS</code> |
+| hold_max_seconds_by_category | [DictationConfig.HoldMaxSecondsByCategoryEntry](#ondewo.vtsi.DictationConfig.HoldMaxSecondsByCategoryEntry) | repeated | Optional: Seconds an unfinished value of a category is held at most, keyed by the category (valid range: 0 - 4 each; 0 = no hold for that category). Categories and their defaults: <code>digits</code> 2.5, <code>phone</code> 2.5, <code>card</code> 3.0, <code>expiry_cvc</code> 2.0, <code>iban</code> 3.5, <code>bic</code> 2.5, <code>svnr</code> 2.5, <code>address</code> 3.0, <code>date</code> 2.0, <code>time</code> 1.5, <code>email</code> 2.5 and <code>confirm_value</code> 2.5 (the correction after a read-back). The rule without an expected value is not a category: it is set with <code>hold_generic_max_seconds</code>. An unknown category, <code>generic</code> included, is refused with <code>INVALID_ARGUMENT</code>. The map is ONE field: a non-empty map replaces the whole table of the deployment setting <code>ONDEWO_VTSI_CSI_DICTATION_HOLD_MAX_SECONDS</code>, so a category not listed here keeps its default above, not a cap the deployment setting chose; an empty map keeps the deployment setting |
+| hold_invalid_checksum_seconds | [float](#float) | optional | Optional: Seconds a full-length value whose checksum fails (an IBAN, a card number, ...) is held at most, so that the caller can still correct it but the bot soon gets the turn to ask again instead of waiting out the category&apos;s cap (valid range: 0 - 4; default: 1.5; never longer than the category&apos;s cap). Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_HOLD_INVALID_CHECKSUM_SECONDS</code> |
+| early_commit_on_complete_value | [bool](#bool) | optional | Optional: Commit the turn as soon as a stable partial transcription shows the expected value complete (and its checksum valid, where it has one), instead of waiting for the speech-to-text service&apos;s end-of-utterance silence (default: false). Saves the silence wait after a dictated value. Needs the hold (not <code>hold_enabled</code> false), <code>expected_input_enabled</code> and partial transcriptions; without an expected value it does nothing. Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_EARLY_COMMIT_ON_COMPLETE_VALUE</code> |
+| s2t_slot_min_duration_off_seconds | [float](#float) | optional | Optional: Minimum silence in seconds the speech-to-text service waits before it ends an utterance while a value is expected, so that the speech-to-text service itself stops cutting between the groups (valid: 0 = off, or 0.5 - 4; default: 0). Applies while an expected value other than a read-back confirmation is known, so it needs <code>expected_input_enabled</code> (not <code>hold_enabled</code>); after the turn the minimum silence is set back to <code>s2t_slot_min_duration_off_restore_seconds</code>. It only takes effect when the call&apos;s speech-to-text configuration carries a <code>pyannote</code> block (supplied in <code>S2tVtsiConfig.s2t_transcribe_request_config</code>, or created from <code>TurnDetectionConfig.min_endpointing_delay_seconds</code> on a deployment that supports creating it) and the restore value is known (set, or a minimum silence in that block), and it needs a speech-to-text service that accepts the change mid-call. A value between 0 and 0.5 is refused with <code>INVALID_ARGUMENT</code>. Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_SECONDS</code> |
+| s2t_slot_min_duration_off_restore_seconds | [float](#float) | optional | Optional: Minimum silence in seconds restored on the speech-to-text service after a turn with an expected value (valid range: 0.05 - 4; default: the minimum silence of the call&apos;s speech-to-text configuration). Set it to the pipeline&apos;s normal minimum silence when the speech-to-text configuration carries none; without any restore value, <code>s2t_slot_min_duration_off_seconds</code> stays off. Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_RESTORE_SECONDS</code> |
+
+
+
+
+
+
+<a name="ondewo.vtsi.DictationConfig.HoldMaxSecondsByCategoryEntry"></a>
+
+### DictationConfig.HoldMaxSecondsByCategoryEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [float](#float) |  |  |
+
+
+
+
+
+
+<a name="ondewo.vtsi.DtmfConfig"></a>
+
+### DtmfConfig
+How the call treats the DTMF keys (the telephone keypad) the caller presses. Keys let a caller answer a menu (&quot;for sales press 1, for support press 2&quot;) or type a value such as a PIN or a customer number instead of speaking it.
+
+A key reaches the bot only when the bot&apos;s LAST answer asked for keys: a key menu or a key entry, declared in the ONDEWO NLU agent by the intent tags <code>ondewo-voice:dtmf-menu:&lt;id&gt;</code> / <code>ondewo-voice:dtmf-digits:&lt;id&gt;</code> (or by an AI team through its <code>c-voice-turn</code> context). The finished choice or entry is then sent to the NLU as the caller&apos;s turn, by default as the text <code>[DTMF:&lt;keys&gt;]</code> (<code>*</code> and <code>#</code> spelled <code>STAR</code> and <code>HASH</code>, an invalid entry as <code>[DTMF:INVALID]</code>), together with a one-turn context <code>c-dtmf</code>. A menu key is sent at once; a key entry is sent when the caller presses the terminator (<code>#</code> by default), reaches the declared maximum number of keys, or stops pressing for <code>inter_digit_timeout_ms</code>. Keys are never written to a log in clear.
+
+While a key entry is open, and shortly after a key turn, the caller&apos;s speech is not sent to the NLU: a key wins its turn. Keys are also ignored while answering machine detection is still deciding on an outbound call.
+
+Scope: applies to every call of the deployment it is set on: every inbound call a listener serves, every call of a caller, a campaign or a scheduled caller. A pooled persistent caller is only reused for a call with an identical configuration.
+
+Every field is <code>optional</code>. A field left unset inherits: the deployment&apos;s <code>ONDEWO_VTSI_CSI_DTMF_*</code> / <code>ONDEWO_VTSI_SIP_DTMF_FORWARD_ACTIVE</code> setting where one exists and is set, else the built-in default listed per field. A set value always wins over the deployment setting. Leaving the whole message unset keeps the deployment settings, and without them gives the built-in behaviour: keys on, a key interrupts the bot, keys the bot did not ask for are ignored.
+
+Example: a bot that must let the caller finish listening before keys count, and that treats every key as a menu choice even when no menu was declared:
+
+<pre><code>dtmf_config { barge_in: false undeclared_policy: &quot;COMMIT_SINGLE&quot; }</code></pre>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| enabled | [bool](#bool) | optional | Optional: Whether the caller&apos;s keys are used at all (default: <code>true</code>; deployment setting <code>ONDEWO_VTSI_CSI_DTMF_ACTIVE</code> and <code>ONDEWO_VTSI_SIP_DTMF_FORWARD_ACTIVE</code>). <code>false</code> ignores every key of the call: no key interrupts the bot and no key turn reaches the NLU, also when the bot declared a menu or an entry. <code>true</code> switches keys on for this call even when the deployment switched them off. The other fields have no effect while this is <code>false</code> |
+| barge_in | [bool](#bool) | optional | Optional: Whether a key pressed while the bot speaks stops the bot at once, like a spoken interruption (default: <code>true</code>; deployment setting <code>ONDEWO_VTSI_CSI_DTMF_BARGE_IN_ACTIVE</code>). <p>A key interruption is always treated as a real one (a key is never mistaken for a cough), and it applies even when spoken interruptions are switched off for the call (<code>InterruptionHandlingConfig</code>): a key is the caller&apos;s deliberate choice. A key entry interrupts at its first key, a menu key when it is taken. Only a key the bot asked for interrupts; a key that is ignored (see <code>undeclared_policy</code>) never does.</p> <p><code>false</code> lets the bot finish its sentence first; the key is still collected and sent as the caller&apos;s next turn.</p> |
+| inter_digit_timeout_ms | [uint32](#uint32) | optional | Optional: Milliseconds of no further key after which an open key entry (e.g. a PIN or a customer number) is considered finished and sent to the NLU, when the caller presses no terminator (default: 2000, valid range: 300 - 10000; deployment setting <code>ONDEWO_VTSI_CSI_DTMF_INTER_DIGIT_TIMEOUT_MS</code>). A value outside the range is refused with <code>INVALID_ARGUMENT</code>. <p>It applies to key entries only, never to a menu (a menu key is taken at once), and only to an entry whose declaration names no timeout of its own: the tag option <code>timeout_ms=N</code> of <code>ondewo-voice:dtmf-digits</code> wins. An entry ended by this timeout with fewer keys than the declared minimum is sent as <code>[DTMF:INVALID]</code>.</p> <p>Example: <code>4000</code> gives callers who type a long customer number slowly more time between two keys; a smaller value answers sooner after the last key.</p> |
+| undeclared_policy | [string](#string) | optional | Optional: What a key does that the bot did not ask for, i.e. when the bot&apos;s last answer declared no menu and no entry, or the declared one was already used (default: <code>DROP</code>; deployment setting <code>ONDEWO_VTSI_CSI_DTMF_UNDECLARED_POLICY</code>). The values, written exactly in upper case: <ul> <li><code>DROP</code>: the key is ignored; it does not interrupt the bot and starts no turn, so a project that declares no keys sees no change</li> <li><code>COMMIT_SINGLE</code>: every such key is taken as a one-key menu choice: it interrupts a speaking bot (when <code>barge_in</code> is on) and is sent to the NLU as its own turn, e.g. <code>[DTMF:1]</code></li> </ul> Any other value (also <code>drop</code> in lower case) is refused with <code>INVALID_ARGUMENT</code> |
+| speech_guard_ms | [uint32](#uint32) | optional | Optional: Milliseconds after a key turn was sent during which a spoken sentence of the caller is NOT sent to the NLU, so a word the caller says while pressing does not become a second turn (default: 300, valid range: 0 - 5000; no deployment setting). A value outside the range is refused with <code>INVALID_ARGUMENT</code>. <code>0</code> switches this guard off. It does not change that speech is ignored while a key entry is still open, nor while an entry declared with the tag option <code>nospeech</code> is asked for |
+| text_template | [string](#string) | optional | Optional: The text a key choice or key entry is sent to the NLU as, with <code>{digits}</code> standing for the keys (default: <code>[DTMF:{digits}]</code>; no deployment setting). Example: <code>Taste {digits}</code> sends the entry 4711 as <code>Taste 4711</code> and an invalid entry as <code>Taste INVALID</code>. <p>Rules: 1 - 64 characters, no control character; <code>{digits}</code> must occur exactly once and no other placeholder may occur (write a literal brace twice: <code>{{</code> / <code>}}</code>, but not around the word <code>digits</code>). Otherwise refused with <code>INVALID_ARGUMENT</code>.</p> <p>Change it only together with the training phrases of the NLU agent: the ONDEWO NLU recognises a key turn by the default <code>[DTMF:...]</code> form only (it passes that form to intent detection unchanged, matches <code>[DTMF:ANY]</code> training phrases and stores masked entries masked). With another template the turn is handled like ordinary text.</p> |
 
 
 
@@ -21130,19 +22736,38 @@ CSI configuration
 <a name="ondewo.vtsi.InterruptionHandlingConfig"></a>
 
 ### InterruptionHandlingConfig
-Configuration of the interruption (barge-in) handling, i.e. the caller speaking while the bot is speaking
+Interruption (barge-in) handling: what happens when the caller speaks while the bot is speaking. Off by default: the caller is not listened to while the bot speaks, and speech never stops the bot. A DTMF key the bot asked for still stops it (<code>DtmfConfig.barge_in</code>, on by default; set it to false as well for a disclaimer that must be heard in full).
+
+With <code>enabled=true</code>, caller speech over the bot goes through these steps:
+
+(1) Is it an interruption? Speech within <code>first_message_protected_seconds</code> after the greeting started, speech shorter than <code>min_interruption_duration_seconds</code> and sounds without words (&quot;hmm&quot;, &quot;mhm&quot;) are ignored. Otherwise, with the turn detection mode <code>VAD</code> (and whenever no semantic turn detection runs for the call), any recognised speech interrupts; with <code>SEMANTIC_MODEL</code> or <code>AUDIO_MODEL</code> a final transcription with at least one word interrupts at once, and a partial transcription interrupts once it has <code>min_interruption_words</code> words. Speech that does not interrupt is dropped: the bot keeps talking and the speech is not answered. One exception: a final transcription with at least one word that is refused only because it was shorter than <code>min_interruption_duration_seconds</code> does not stop the bot either, but it is kept and answered as the caller&apos;s next turn once the bot has finished speaking.
+
+(2) The bot pauses: its voice fades out over <code>interruption_fade_out_ms</code>, and the rest of its answer is kept.
+
+(3) Real or false? If the caller&apos;s speech becomes a complete turn (a final transcription) within <code>false_interruption_timeout_seconds</code>, the interruption is REAL: the rest of the answer is discarded, the bot stays silent for <code>backoff_seconds</code> and then answers what the caller said. Its synthesis is cancelled (<code>t2s_cancel_on_barge_in</code>), and an NLU that supports it is told which turn was cut and what the caller heard of it (<code>nlu_turn_control_enabled</code>, <code>heard_report_enabled</code>). If no turn is committed in time, the interruption is FALSE (a cough, a short noise): with <code>resume_after_false_interruption</code> the bot continues where its fade-out ended, so nothing is heard twice, else the rest of the answer is dropped, and then, as after a real one, its synthesis is cancelled and a call action it carries is dropped (<code>t2s_cancel_on_barge_in</code>). The window waits for a caller who is still speaking: each partial transcription that changes what the caller said extends it, up to twice <code>false_interruption_timeout_seconds</code> (at most 9 s) after the interruption.
+
+Example: let the caller interrupt, ignore anything shorter than 0.6 s, and never interrupt the first 3 s of the greeting: <code>enabled: true, min_interruption_duration_seconds: 0.6, first_message_protected_seconds: 3</code>
+
+Scope and precedence as in <code>VoiceInteractionConfig</code>: unset means inherit, i.e. the deployment&apos;s <code>ONDEWO_VTSI_*</code> setting where a field names one, else the default given at the field. A value outside a field&apos;s range is refused with <code>INVALID_ARGUMENT</code>.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| enabled | [bool](#bool) | optional | Optional: Enable interruption (barge-in) handling, i.e. the caller can interrupt the bot while it is speaking (default: false, i.e. the bot cannot be interrupted) |
-| min_interruption_duration_seconds | [float](#float) | optional | Optional: Minimum duration in seconds of caller speech while the bot is speaking to trigger an interruption (noise gate) (default: 0.5) |
-| min_interruption_words | [int32](#int32) | optional | Optional: Minimum number of transcribed words of caller speech while the bot is speaking to trigger an interruption (default: 2) |
-| false_interruption_timeout_seconds | [float](#float) | optional | Optional: Time in seconds after an interruption trigger without a committed transcription after which the interruption is classified as a false interruption (default: 2.0) |
-| resume_after_false_interruption | [bool](#bool) | optional | Optional: Resume the paused bot response after a false interruption, e.g. a cough or brief background noise (default: true) |
-| backoff_seconds | [float](#float) | optional | Optional: Silence in seconds after a real interruption before the next bot response is played (default: 1.0) |
-| first_message_protected_seconds | [float](#float) | optional | Optional: Protect the first bot message from interruptions for the given number of seconds (default: 0 = no protection) |
-| transcribe_on_disabled_interruptions | [bool](#bool) | optional | Optional: Transcribe caller speech while the bot is speaking even if interruptions are disabled (default: false, i.e. caller speech during bot speech is not transcribed while <code>enabled</code> is false) |
+| enabled | [bool](#bool) | optional | Optional: Let the caller interrupt (barge in on) the bot by speaking while it speaks (default: false). False: the caller&apos;s speech is not heard while the bot speaks, and speech never stops the bot. A DTMF key the bot asked for still stops it (see <code>DtmfConfig.barge_in</code>, on by default; set it to false as well for a disclaimer that must be heard in full). The speech-related fields of this message only matter when this is true. Exceptions: <code>transcribe_on_disabled_interruptions</code> and <code>cancel_on_speech_while_thinking</code>, plus <code>interruption_fade_out_ms</code>, <code>t2s_cancel_on_barge_in</code>, <code>nlu_turn_control_enabled</code>, <code>heard_report_enabled</code>, <code>heard_text_alignment_enabled</code> and <code>ai_teams_cancel_pending_on_interrupt</code>, which also apply when a key stops the bot, when an operator mutes it and when a turn is replaced |
+| min_interruption_duration_seconds | [float](#float) | optional | Optional: Minimum duration in seconds the caller must have been speaking over the bot before it counts as an interruption, measured from the start of the caller&apos;s speech (noise gate) (default: 0.5, valid range: 0 - 10). Raise it (e.g. 0.8) to let short noises pass without stopping the bot. A final transcription with at least one word that is too short to interrupt is not lost: it is answered as the caller&apos;s next turn once the bot has finished speaking |
+| min_interruption_words | [int32](#int32) | optional | Optional: Minimum number of words a PARTIAL transcription of caller speech over the bot needs to interrupt it early (default: 2, valid range: 0 - 10; 0 and 1 both let one word interrupt). Only used with the turn detection modes <code>SEMANTIC_MODEL</code> and <code>AUDIO_MODEL</code>: a FINAL transcription with at least one word always interrupts, so a short &quot;no&quot; still stops the bot, and with <code>VAD</code> any recognised speech interrupts. Higher values keep the bot talking over short remarks until the caller has said more |
+| false_interruption_timeout_seconds | [float](#float) | optional | Optional: Seconds after an interruption within which the caller&apos;s speech must become a complete turn for the interruption to be REAL; otherwise it is FALSE (a cough, brief noise) and <code>resume_after_false_interruption</code> decides (default: 2.0, valid: 0 or more). Each partial transcription that changes what the caller said re-arms the window. The window lasts at most twice this value after the interruption, and never more than 9 s (a window of 9 s or more is not extended). The paused rest of an answer is kept for at most 10 s, so a longer window cannot resume it |
+| resume_after_false_interruption | [bool](#bool) | optional | Optional: After a FALSE interruption, continue the paused answer where the bot&apos;s fade-out ended, with a short fade-in, so nothing the caller already heard is played twice, whatever <code>interruption_fade_out_ms</code> is (default: true). False: the rest of the answer is dropped |
+| backoff_seconds | [float](#float) | optional | Optional: Seconds of silence after a REAL interruption before the bot&apos;s next answer plays, so the caller keeps the floor for a moment (default: 1.0, valid: 0 or more) |
+| first_message_protected_seconds | [float](#float) | optional | Optional: Seconds, counted from the start of the greeting, during which caller speech never interrupts the bot (default: 0 = no protection, valid: 0 or more). Speech in that window is ignored, not answered. Example: 5 makes sure the first 5 s of a greeting are heard |
+| transcribe_on_disabled_interruptions | [bool](#bool) | optional | Optional: Transcribe the caller while the bot speaks although interruptions are disabled (default: false). The speech neither stops the bot nor is answered. Only matters when <code>enabled</code> is false |
+| interruption_fade_out_ms | [int32](#int32) | optional | Optional: Milliseconds over which the bot&apos;s voice fades out (raised cosine) when the caller interrupts it, so the bot trails off like a person instead of stopping with a click (default: 100, valid range: 0 - 500; 0 = stop at once). Any value above 0 also gives every other stop of the bot&apos;s voice a 5 ms ramp and fades a resumed answer back in over 20 ms. A set value wins over the deployment&apos;s <code>ONDEWO_VTSI_INTERRUPTION_FADE_OUT_MS</code> |
+| cancel_on_speech_while_thinking | [bool](#bool) | optional | <p>Optional: Let the caller replace a turn the bot is still thinking about (default: false). When a caller turn is committed while the bot is still working on the previous one (its answer is being generated and nothing of it plays yet), that answer is cancelled and never spoken, and the new turn is answered at once; the earlier turn stays in the conversation history. Example: the caller says &quot;I need a taxi&quot; and, before the bot answers, &quot;for tomorrow morning&quot;: with true the bot answers only the second turn; with false it first speaks its answer to &quot;I need a taxi&quot;, then answers the second.</p> <p>Trade-off: a caller who says one sentence in two parts with a pause gets only the second part answered. Works whether or not <code>enabled</code> is set; has no effect with <code>ResponseTimingConfig.streaming_enabled=false</code>. The greeting and DTMF key entries are never replaced. An NLU that supports turn control is told to cancel the replaced turn (<code>nlu_turn_control_enabled</code>); another NLU still finishes it, but its answer is not spoken. A set value wins over the deployment&apos;s <code>ONDEWO_VTSI_CSI_CANCEL_ON_SPEECH_WHILE_THINKING</code></p> |
+| ai_teams_cancel_pending_on_interrupt | [bool](#bool) | optional | <p>Optional: Whether a turn that was cut cancels the AI Teams asynchronous tool calls it dispatched that have not started yet. A turn is cut by a caller&apos;s interruption, by a turn replaced through <code>cancel_on_speech_while_thinking</code>, by an operator mute or takeover, or by the end of the call while its answer is still being generated (default: unset = the NLU deployment&apos;s own setting, which is on unless its operator turned it off). True or false decides it for this call alone, also against the deployment&apos;s setting.</p> <p>Only tools, agents or members whose team document declares <code>async.on_interrupt: cancel_pending</code> are ever cancelled (one declaring <code>keep</code> never is), only while the task is still pending (a task already running is delivered as usual), and only when the caller did not hear the dispatch acknowledged. Needs an NLU with turn control, <code>nlu_turn_control_enabled</code> and the call-length NLU request (<code>ResponseTimingConfig.nlu_call_stream_enabled</code>); without them nothing is cancelled and this value never reaches the NLU. Example: false keeps a callback the caller asked for even when they talked over the bot&apos;s confirmation</p> |
+| t2s_cancel_on_barge_in | [bool](#bool) | optional | Optional: When an interruption discards the rest of the bot&apos;s answer, stop producing it (default: true). That is a REAL interruption, or a FALSE one while <code>resume_after_false_interruption</code> is false. In that case the answer&apos;s speech synthesis is cancelled at once, and a call action the answer carries (e.g. a transfer or hangup the answer would have triggered) is dropped. While a false interruption may still resume the answer, a further message of it is held until that is decided instead of starting. False restores the previous behaviour: the interrupted answer is synthesised to its end unheard, nothing is held and its call actions still run. A set value wins over the deployment&apos;s <code>ONDEWO_VTSI_CSI_T2S_CANCEL_ON_BARGE_IN</code> |
+| nlu_turn_control_enabled | [bool](#bool) | optional | Optional: Tell an NLU that supports turn control which turn was cancelled (default: true): the turn a real interruption cut, a turn replaced by <code>cancel_on_speech_while_thinking</code>, and a turn still being generated when the call ends. The NLU then stops generating it and stores it as an interrupted turn. An NLU without turn control is sent nothing either way. An operator mute or takeover through call control also tells the NLU that the current turn was cut. Turn control rides the call-length NLU request, so it needs <code>ResponseTimingConfig.streaming_enabled</code> and <code>nlu_call_stream_enabled</code> (both true by default); without them nothing is sent. <code>heard_report_enabled</code> and <code>ai_teams_cancel_pending_on_interrupt</code> depend on it. A set value wins over the deployment&apos;s <code>ONDEWO_VTSI_CSI_NLU_TURN_CONTROL_ACTIVE</code> |
+| heard_report_enabled | [bool](#bool) | optional | Optional: Report to an NLU that supports turn control what the caller actually heard of an interrupted answer, so the conversation history and the agent&apos;s memory hold what was said rather than everything that was generated (default: true). Example: the bot is cut after &quot;Your appointment is on Monday&quot; of a longer answer; the agent&apos;s next turn knows the caller heard only that much. Needs <code>nlu_turn_control_enabled</code> and the call-length NLU request (<code>ResponseTimingConfig.nlu_call_stream_enabled</code>). A set value wins over the deployment&apos;s <code>ONDEWO_VTSI_CSI_HEARD_REPORT_ACTIVE</code> |
+| heard_text_alignment_enabled | [bool](#bool) | optional | Optional: Place the cut of an interrupted answer on the sentence or word it fell in, using the timings the text-to-speech service returns, instead of estimating it proportionally over the whole message (default: true). Makes the heard report (<code>heard_report_enabled</code>) more precise and only matters with it; with a text-to-speech service that returns no timings nothing changes. A set value wins over the deployment&apos;s <code>ONDEWO_VTSI_CSI_HEARD_TEXT_ALIGNMENT_ACTIVE</code> |
 
 
 
@@ -21152,14 +22777,20 @@ Configuration of the interruption (barge-in) handling, i.e. the caller speaking 
 <a name="ondewo.vtsi.MessageBrokerConfig"></a>
 
 ### MessageBrokerConfig
-Configuration of the RabbitMQ Message Broker
+Publishing of call events to a RabbitMQ message broker, and receiving control messages for the call from it.
+
+While <code>activate_message_broker</code> is <code>true</code>, the call publishes its NLU project and session with every NLU answer, starts listening for control messages addressed to its session after the first final transcription (they are executed in the call), and publishes the events of every service whose flag in <code>message_broker_services_activation_config</code> is <code>true</code>. Every unset flag counts as <code>false</code>; there is no deployment-wide default for these flags.
+
+Activating the broker requires a complete <code>rabbit_mq_config</code>: host, both ports, user and password must be set. When the request is validated the broker must be reachable over TLS, present a certificate for <code>host</code> that the deployment trusts, accept VTSI&apos;s client certificate and accept the credentials; otherwise the request is refused with <code>INVALID_ARGUMENT</code>. The call connects to the broker over TLS as well.
+
+Example: <code>activate_message_broker=true</code> with <code>message_broker_services_activation_config.activate_s2t=true</code> publishes every final transcription of the call, e.g. for a live transcript in another application.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| activate_message_broker | [bool](#bool) | optional | Should the broker be activated or not |
-| message_broker_services_activation_config | [MessageBrokerServicesActivationConfig](#ondewo.vtsi.MessageBrokerServicesActivationConfig) |  | Configuration of the Broker service activation |
-| rabbit_mq_config | [RabbitMqConfig](#ondewo.vtsi.RabbitMqConfig) |  | Configuration of the RabbitMQ Message Broker |
+| activate_message_broker | [bool](#bool) | optional | Optional: Master switch of the message broker for the call. Unset or <code>false</code>: nothing is published, no control message is received over RabbitMQ, and <code>rabbit_mq_config</code> is not validated |
+| message_broker_services_activation_config | [MessageBrokerServicesActivationConfig](#ondewo.vtsi.MessageBrokerServicesActivationConfig) |  | Which services publish their events while <code>activate_message_broker</code> is <code>true</code> |
+| rabbit_mq_config | [RabbitMqConfig](#ondewo.vtsi.RabbitMqConfig) |  | Address and credentials of the RabbitMQ server. Required while <code>activate_message_broker</code> is <code>true</code> |
 
 
 
@@ -21169,15 +22800,36 @@ Configuration of the RabbitMQ Message Broker
 <a name="ondewo.vtsi.MessageBrokerServicesActivationConfig"></a>
 
 ### MessageBrokerServicesActivationConfig
-Configuration of the RabbitMQ Message Broker
+Which services of the call publish their events to RabbitMQ. Only takes effect while <code>MessageBrokerConfig.activate_message_broker</code> is <code>true</code>; every unset flag counts as <code>false</code>
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| activate_s2t | [bool](#bool) | optional | should RabbitMQ Message Broker be activated for Speech-2-Text platform |
-| activate_nlu | [bool](#bool) | optional | should RabbitMQ Message Broker be activated for NLU platform |
-| activate_t2s | [bool](#bool) | optional | should RabbitMQ Message Broker be activated for Text-2-Speech platform |
-| activate_sip | [bool](#bool) | optional | should RabbitMQ Message Broker be activated for SIP platform |
+| activate_s2t | [bool](#bool) | optional | Optional: Publish every final transcription of the caller. Unset: <code>false</code> |
+| activate_nlu | [bool](#bool) | optional | Optional: Publish every NLU answer. Unset: <code>false</code> |
+| activate_t2s | [bool](#bool) | optional | Optional: Publish every synthesized answer. Unset: <code>false</code> |
+| activate_sip | [bool](#bool) | optional | Optional: Publish the SIP information of the call with every NLU answer. Unset: <code>false</code> |
+
+
+
+
+
+
+<a name="ondewo.vtsi.NluPreemptiveGenerationConfig"></a>
+
+### NluPreemptiveGenerationConfig
+Bounds of the preemptive (speculative) NLU requests. While preemptive generation is on (<code>CsiVtsiConfig.preemptive_generation_config.enabled</code>), the bot asks the NLU for the answer of a stable partial transcription BEFORE the caller&apos;s final transcription arrives, and uses that draft only when the final transcription matches it; otherwise the draft is discarded and the caller hears nothing of it. A draft never ends the caller&apos;s turn early; it only saves time when it matches. Every extra draft is an extra NLU request, and these bounds limit how many a turn may cost.
+
+Every field is optional; an unset field keeps the built-in default (there is no deployment-wide setting for these). A value outside its range is refused with <code>INVALID_ARGUMENT</code>.
+
+Example: <code>max_drafts_per_turn=1</code> and <code>min_stable_dwell_seconds=0.5</code> allow one draft per turn, started only after the partial transcription stayed unchanged for half a second: fewer extra NLU requests, less time saved.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| max_drafts_per_turn | [int32](#int32) | optional | Optional: Number of drafts one caller turn may start at most. Unset: 2. Valid range: 0 - 5; 0 starts no draft at all, i.e. preemptive generation does nothing on this call |
+| min_stable_dwell_seconds | [float](#float) | optional | Optional: Seconds a partial transcription must stay unchanged before the first draft of a turn starts. A longer wait drafts less often on a caller who only paused to breathe. Unset: 0.25. Valid range: 0 - 2; 0 = no wait |
+| min_interval_seconds | [float](#float) | optional | Optional: Minimum seconds between the starts of two drafts within one turn, so a caller whose transcription keeps changing cannot use up <code>max_drafts_per_turn</code> at once. Unset: 0.5. Valid range: 0 - 5; 0 = no minimum interval |
 
 
 
@@ -21188,16 +22840,14 @@ Configuration of the RabbitMQ Message Broker
 
 ### NluVtsiCallbacks
 Callbacks for the NLU platform.
-<p>Each entry is a non-empty string (an empty entry is <code>INVALID_ARGUMENT</code>) naming a callback. The
-callbacks are accepted and validated but currently NOT executed: no component of the call consumes them. The
-field is kept for wire compatibility and reserved for a future callback mechanism, whose naming scheme will be
-documented then; do not rely on any effect.</p>
+
+Each entry is a non-empty string (an empty entry is <code>INVALID_ARGUMENT</code>) naming a callback. The callbacks are accepted and validated but currently NOT executed: no component of the call consumes them, and a call behaves exactly the same with or without them. The field is kept for wire compatibility and reserved for a future callback mechanism, whose naming scheme will be documented then; do not rely on any effect.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| pre_nlu_callbacks | [string](#string) | repeated | Callback executed before the NLU will be called |
-| post_nlu_callbacks | [string](#string) | repeated | Callback executed after the NLU has been called |
+| pre_nlu_callbacks | [string](#string) | repeated | Names of callbacks to run before a request is sent to the NLU. No effect (see the message comment) |
+| post_nlu_callbacks | [string](#string) | repeated | Names of callbacks to run after the NLU answered. No effect (see the message comment) |
 
 
 
@@ -21207,20 +22857,32 @@ documented then; do not rely on any effect.</p>
 <a name="ondewo.vtsi.NluVtsiConfig"></a>
 
 ### NluVtsiConfig
-NLU Configuration
+NLU configuration of a call: which NLU agent answers the caller, in which language, how the call authenticates to the NLU, how the conversation is opened, and how the bot behaves when the NLU is slow or unreachable.
+
+Scope: the configuration of a LISTENER applies to every inbound call that listener deployment serves; the configuration of a caller, a campaign or a scheduled caller applies to its own calls. A pooled (persistent) caller is only reused for a request whose configuration is identical (the credentials are compared exactly, so a changed password deploys a new caller).
+
+Unless a field says otherwise, an unset <code>optional</code> field means &quot;inherit&quot;: the call keeps the built-in default of the speech-to-speech service. A value set here wins for the calls this configuration serves.
+
+The request is validated before any call is placed: the NLU must be reachable and the agent must exist and be readable with the given credentials. A missing <code>agent_name</code>, an unknown agent or rejected credentials are refused with <code>INVALID_ARGUMENT</code>; an NLU that does not answer at all is <code>UNAVAILABLE</code> (retryable).
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| nlu_base_config | [BaseServiceConfig](#ondewo.vtsi.BaseServiceConfig) |  | Base config Host, Port, and [Optional] GRPC cert |
-| credentials | [Credentials](#ondewo.vtsi.Credentials) |  | Credentials with classical username and password |
-| auth_token | [string](#string) |  | Authentication token |
-| agent_name | [string](#string) |  | The resource name of the agent. Format: <pre><code>projects/&lt;uuid&gt;/agent</code></pre> |
-| language_code | [string](#string) |  | Language of the NLU requests of the call: an ISO 639-1 code (e.g. <code>de</code>, <code>en</code>) or a language tag the agent supports (e.g. <code>de-DE</code>). VTSI does not validate it: the NLU agent decides whether it supports the value, and an empty value is accepted (a warning is logged, and the agent&apos;s default language applies). |
-| initial_intent | [string](#string) |  | name of intent to trigger at the start of a call |
-| contexts | [ondewo.nlu.Context](#ondewo.nlu.Context) | repeated | ondewo-nlu list of contexts |
-| http_basic_auth_token | [string](#string) |  | http basic auth token |
-| platform | [ondewo.nlu.Intent.Message.Platform](#ondewo.nlu.Intent.Message.Platform) | optional | Return the message specified in Intent.Message.Platform platform to the user in the DetectIntentResponse |
+| nlu_base_config | [BaseServiceConfig](#ondewo.vtsi.BaseServiceConfig) |  | Required: Address of the NLU gRPC server (host, port and the certificate its server certificate chains to). See <code>BaseServiceConfig</code> for what is refused |
+| credentials | [Credentials](#ondewo.vtsi.Credentials) |  | Account name and password of the NLU user the call talks to the NLU as (typically a technical user of the project). Used twice: once when the request is validated (the agent is read with these credentials) and once inside the call, which logs in with them. This is the authentication current deployments use. The values are never logged and can be withheld when the call configuration is read back |
+| auth_token | [string](#string) |  | Authentication token. Kept for wire compatibility only: VTSI does not validate the request with it, and the speech-to-speech service of current SIP images does not read it, so it has no effect there. It is still handed to the call, so a call running an older SIP image (<code>SipBaseConfig.sip_sim_version</code>) may still use it. Use <code>credentials</code> instead |
+| agent_name | [string](#string) |  | Required: Resource name of the NLU agent that answers the caller. An empty or unknown agent is refused with <code>INVALID_ARGUMENT</code>. Format: <pre><code>projects/&lt;uuid&gt;/agent</code></pre> |
+| language_code | [string](#string) |  | Language of the NLU requests of the call: an ISO 639-1 code (e.g. <code>de</code>, <code>en</code>) or a language tag the agent supports (e.g. <code>de-DE</code>). It is sent with every NLU request of the call and also selects the language of the default <code>failure_apology_message</code>. VTSI does not check it against the agent. An empty value is accepted with a warning, but the call then asks the NLU in no language, the agent cannot answer and the bot stays silent: always set a language the agent supports |
+| initial_intent | [string](#string) |  | Display name of the intent that opens the conversation, e.g. <code>Default Welcome Intent</code>. When the call is connected the bot triggers this intent before the caller says anything and speaks its answer (the greeting). Empty: the bot says nothing first and waits for the caller to speak. With answering machine detection active the intent is triggered only once the detector decided to greet |
+| contexts | [ondewo.nlu.Context](#ondewo.nlu.Context) | repeated | Contexts created in the call&apos;s NLU session before the first NLU request, e.g. to hand the agent the customer number of an outbound call. Only the last segment of a context&apos;s <code>name</code> (the context id) is used: the context is created in the session of the call. A context without a name is skipped. Example: a context named <code>c-customer</code> with the parameter <code>customer_id</code> lets the agent greet a known customer by the data behind that id |
+| http_basic_auth_token | [string](#string) |  | HTTP basic auth token. Kept for wire compatibility only: it is not forwarded to the call and has no effect |
+| platform | [ondewo.nlu.Intent.Message.Platform](#ondewo.nlu.Intent.Message.Platform) | optional | Optional: Platform of the response messages the bot speaks. An NLU answer can carry messages for several platforms; the bot speaks only the text messages of this platform and skips every other one. Unset: <code>PLATFORM_UNSPECIFIED</code>, the messages without a platform. Set it to the platform the agent&apos;s voice answers are written for. A platform the agent&apos;s answers carry no text message for leaves the bot silent, so check the agent before changing it |
+| preemptive_generation_config | [NluPreemptiveGenerationConfig](#ondewo.vtsi.NluPreemptiveGenerationConfig) |  | Optional: Bounds of the preemptive (speculative) NLU requests of the call. Unset keeps the built-in defaults. The bounds only matter while preemptive generation is on, which is set with <code>CsiVtsiConfig.preemptive_generation_config.enabled</code> |
+| ai_teams_fillers_audible | [bool](#bool) | optional | Optional: Speak the filler sentences an AI Teams agent of the NLU sends while it is still working on a slow answer (e.g. &quot;One moment, I am checking that for you.&quot;), so the caller does not hear dead air. A filler is spoken before the answer of its turn, and a final answer that repeats a filler already spoken is not spoken a second time. <code>false</code>: every filler is dropped and only the answers are spoken. Only fillers the NLU marks as fillers are affected; agents that are not AI Teams agents send none. Default: <code>true</code>. There is no deployment-wide setting for it; a value set here wins for this call |
+| failure_apology_message | [string](#string) | optional | Optional: Text the bot speaks when an NLU request of a turn still fails after its retries (the NLU is unreachable), so the caller hears a request to repeat instead of silence. Unset: a built-in apology in the language of <code>language_code</code>, German for <code>de</code> / <code>de-*</code> and English for every other language (&quot;Sorry, I didn&apos;t quite catch that. Could you please repeat that?&quot;). An empty text switches the apology off: the failed turn then stays unanswered. Leading and trailing spaces are removed. At most 500 characters and no control characters (a line break included); otherwise refused with <code>INVALID_ARGUMENT</code>. There is no deployment-wide setting for it; a value set here wins for this call |
+| session_id_from_sip_context | [bool](#bool) | optional | Optional: Take the call&apos;s SIP context into the NLU session. <code>true</code> (default): the NLU session id of the call is derived from the SIP header <code>X-ondewo-phonesystem-call-id</code> when the call carries it (an <code>@</code> becomes <code>_at_</code>), so the conversation can be found by the phone system&apos;s own call id; and the session gets the context <code>c-sip-context</code>, whose parameters are the SIP account (<code>account_name</code>), the called party (<code>callee_id</code>) and the SIP headers of the call, so the agent can read e.g. a customer header the dialer added. <code>false</code>: the session id is the one generated for the call, no <code>c-sip-context</code> is created, and an agent that reads SIP headers from that context finds nothing. There is no deployment-wide setting for it; a value set here wins |
+| ai_teams_push_max_age_seconds | [float](#float) | optional | Optional: Seconds a result an AI Teams agent delivers on its own (a push, e.g. the later result of a tool that ran in the background) may wait at most to be spoken. A push is held while the caller speaks or the bot is still answering, and spoken once the floor is free; a push that has waited longer than this by then is dropped without being spoken and reported as dropped with the reason <code>stale</code>, because a result the caller asked for long ago is confusing once the conversation has moved on. Unit: seconds. Default: 30. Valid range: 0 - 3600; 0 switches the age limit off (every held push is spoken, subject to <code>ai_teams_push_max_spoken</code>). Pushes only reach the call with <code>ResponseTimingConfig.nlu_call_stream_enabled</code>; agents that are not AI Teams agents send none. A set value wins over the deployment&apos;s <code>ONDEWO_VTSI_CSI_NLU_PUSH_MAX_AGE_SECONDS</code> |
+| ai_teams_push_max_spoken | [int32](#int32) | optional | Optional: Number of held pushes (see <code>ai_teams_push_max_age_seconds</code>) spoken at most when the floor becomes free: of the pushes still held after the age limit, only the NEWEST ones up to this number are spoken, oldest first; every older one is dropped without being spoken and reported as dropped with the reason <code>coalesced</code>. Example: three tool results arrived while the caller was talking; with 2 the caller hears the two latest. Default: 2. Valid range: 0 - 16; 0 switches the limit off (every held push is spoken). A set value wins over the deployment&apos;s <code>ONDEWO_VTSI_CSI_NLU_PUSH_MAX_SPOKEN</code> |
 
 
 
@@ -21230,16 +22892,16 @@ NLU Configuration
 <a name="ondewo.vtsi.RabbitMqConfig"></a>
 
 ### RabbitMqConfig
-Configuration of the RabbitMQ Message Broker
+Address and credentials of the RabbitMQ server the call publishes to. Validated only while <code>MessageBrokerConfig.activate_message_broker</code> is <code>true</code>: then every field is required, and the server is contacted with these credentials when the request is validated
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| host | [string](#string) |  | host where the rabbit mq server runs |
+| host | [string](#string) |  | Host name or IP address of the RabbitMQ server. Required while the broker is activated; empty is <code>INVALID_ARGUMENT</code> |
 | port | [int32](#int32) |  | AMQP port of the RabbitMQ server (typically <code>5672</code>), 1 to 65535; used for the messages and for the connectivity check at start. 0 or below is <code>INVALID_ARGUMENT</code> |
-| port_2 | [int32](#int32) |  | Management (HTTP API) port of the RabbitMQ server (typically <code>15672</code>), 1 to 65535. It is passed to the call&apos;s CSI process as <code>RABBIT_PORT_2</code> and is not used for the connectivity check. 0 or below is <code>INVALID_ARGUMENT</code> |
-| user | [string](#string) |  | user of server |
-| password | [string](#string) |  | password of server |
+| port_2 | [int32](#int32) |  | Management (HTTP API) port of the RabbitMQ server (typically <code>15672</code>), 1 to 65535. Required while the broker is activated (0 or below is <code>INVALID_ARGUMENT</code>), but currently not used: neither the connectivity check nor the call connects to it |
+| user | [string](#string) |  | User name on the RabbitMQ server. Required while the broker is activated; empty is <code>INVALID_ARGUMENT</code> |
+| password | [string](#string) |  | Password of <code>user</code>. Required while the broker is activated; empty is <code>INVALID_ARGUMENT</code>. Never logged, and can be withheld when the call configuration is read back |
 
 
 
@@ -21249,16 +22911,28 @@ Configuration of the RabbitMQ Message Broker
 <a name="ondewo.vtsi.ResponseTimingConfig"></a>
 
 ### ResponseTimingConfig
-Configuration of the response timing, i.e. when and how the bot responds
+Response timing of the call: what the bot does while the caller stays silent, how it bridges a slow answer, and how an answer is requested from the NLU and streamed to the caller.
+
+Every scalar is <code>optional</code>: an unset field inherits, i.e. the call keeps the deployment&apos;s value where a replica-wide <code>ONDEWO_VTSI_*</code> setting exists for it (named per field), and the built-in default listed per field otherwise. A set value always wins over the deployment setting. A value outside its range is refused with <code>INVALID_ARGUMENT</code>.
+
+Scope: the configuration of a listener applies to every inbound call that listener deployment serves; the configuration of a caller, a campaign or a scheduled caller applies to its own calls. A pooled persistent caller is reused only for a request with the identical configuration.
+
+The caller-silence windows (<code>turn_timeout_seconds</code>, <code>silence_end_call_timeout_seconds</code>) restart whenever the caller speaks, presses a key or the bot plays audio, and never elapse while the bot is speaking, an answer is being prepared or an interruption is being decided. While listening is paused through call control, neither window and no soft-timeout filler fires.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| turn_timeout_seconds | [float](#float) | optional | Optional: Seconds of caller silence after a bot response until a follow-up event is triggered (default: 20.0, valid range: 1.0 - 30.0) |
-| silence_end_call_timeout_seconds | [float](#float) | optional | Optional: Seconds of caller silence until the call is ended. Unset = off (-1 is also accepted as explicit off) |
-| soft_timeout_config | [SoftTimeoutConfig](#ondewo.vtsi.SoftTimeoutConfig) |  | Configuration of the soft timeout filler messages |
-| preemptive_generation_enabled | [bool](#bool) | optional | Optional: Enable preemptive response generation on an eagerly detected end of turn (default: false) |
-| t2s_chunked_streaming_enabled | [bool](#bool) | optional | Optional: Enable chunked text-to-speech streaming for a lower time to first audio (default: false) |
+| turn_timeout_seconds | [float](#float) | optional | Optional: Seconds of caller silence after which the bot re-engages the caller by triggering <code>turn_timeout_intent</code> (default: 20.0, valid range: 1.0 - 30.0). Has no effect unless <code>turn_timeout_intent</code> is set. As long as the caller stays silent, the re-engagement repeats every <code>turn_timeout_seconds</code>. Example: <code>turn_timeout_seconds=8</code> with <code>turn_timeout_intent=&quot;i.still.there&quot;</code> plays the answer of the intent <code>i.still.there</code> (e.g. &quot;Are you still there?&quot;) after 8 s of silence |
+| silence_end_call_timeout_seconds | [float](#float) | optional | Optional: Seconds of caller silence after which the bot hangs up (default: off). Any value above 0 is accepted; -1 is also accepted as an explicit off, and 0 or any other negative value is refused with <code>INVALID_ARGUMENT</code>. The hangup happens at once, without a closing message. Every bot utterance restarts this window, a turn-timeout re-engagement included: with <code>turn_timeout_intent</code> set, the call only ends on silence when this value is below <code>turn_timeout_seconds</code>. Example: <code>silence_end_call_timeout_seconds=30</code> without a <code>turn_timeout_intent</code> ends a call after 30 s in which neither the caller nor the bot said anything |
+| soft_timeout_config | [SoftTimeoutConfig](#ondewo.vtsi.SoftTimeoutConfig) |  | Optional: Filler messages the bot speaks while an answer takes long to prepare (default: off). See <code>SoftTimeoutConfig</code> |
+| preemptive_generation_enabled | [bool](#bool) | optional | Optional, DEPRECATED: use <code>CsiVtsiConfig.preemptive_generation_config.enabled</code>, which does the same. Ask the NLU for the answer of a stable partial transcription before the caller finished speaking, so that a matching answer is ready sooner (default: the deployment&apos;s <code>ONDEWO_VTSI_CSI_PREEMPTIVE_GENERATION_ACTIVE</code>, which is true unless changed). Still honoured when it is set alone; set together with <code>CsiVtsiConfig.preemptive_generation_config.enabled</code> to the same value it is accepted, to a different value the request is refused with <code>INVALID_ARGUMENT</code> |
+| t2s_chunked_streaming_enabled | [bool](#bool) | optional | Optional: Start playing an answer as soon as its first audio chunk is synthesized, instead of waiting until the speech synthesis of the whole answer has finished (default: true). Shortens the pause before the bot answers, the more the longer the answer. <code>false</code> waits for the whole synthesis of every answer. Applies to the answers of caller turns while <code>streaming_enabled</code> is on (its default); the opening message of the call and the turn-timeout re-engagement are always synthesized whole |
+| streaming_enabled | [bool](#bool) | optional | Optional: Ask the NLU for each answer with its streaming request instead of the unary one (default: the deployment&apos;s <code>ONDEWO_VTSI_CSI_STREAMING_ACTIVE</code>, and true when that is not set). <code>false</code> asks every caller turn with the unary request, and the caller is not transcribed while an answer is being prepared, so speech in that time is lost. It also turns off <code>nlu_call_stream_enabled</code> (and with it turn control, heard reports and results the NLU delivers on its own), the chunked playback of answers (<code>t2s_chunked_streaming_enabled</code>) and <code>InterruptionHandlingConfig.cancel_on_speech_while_thinking</code> |
+| nlu_call_stream_enabled | [bool](#bool) | optional | Optional: Keep ONE streaming NLU request open for the whole call instead of opening one per caller turn (default: the deployment&apos;s <code>ONDEWO_VTSI_CSI_NLU_CALL_STREAM_ACTIVE</code>, and true when that is not set). Only takes effect while <code>streaming_enabled</code> is on. It is the only way an NLU can deliver a result on its own, e.g. the later result of an AI Teams tool that ran in the background: with <code>false</code> such results never reach the call |
+| turn_timeout_intent | [string](#string) | optional | Optional: Display name of the NLU intent the bot triggers to re-engage a silent caller after <code>turn_timeout_seconds</code>; the bot speaks the answer of that intent (default: none, i.e. silence never triggers a re-engagement). Name an intent of the NLU agent of the call. 1 - 256 characters, not blank, no control characters; any other value is refused with <code>INVALID_ARGUMENT</code>. Example: <code>&quot;i.still.there&quot;</code> |
+| t2s_max_edge_silence_ms | [int32](#int32) | optional | Optional: Milliseconds of silence kept at most at the start and at the end of every synthesized bot utterance; longer silence at the edges is cut off, so the bot starts speaking sooner and the caller is not kept waiting after it (default: 40, valid range: -1 - 1000). Silence inside an utterance is never changed. 0 keeps no edge silence at all; -1 turns the trimming off and plays the audio exactly as synthesized. A value outside the range is refused with <code>INVALID_ARGUMENT</code> |
+| nlu_call_stream_turn_timeout_seconds | [float](#float) | optional | Optional: Seconds a caller turn waits at most for the first answer of the NLU on the call-length NLU request (<code>nlu_call_stream_enabled</code>); past it the turn is treated as a failed NLU request, i.e. the bot speaks <code>NluVtsiConfig.failure_apology_message</code> (default: 120, valid range: 5 - 600). A lower value keeps a caller whose NLU hangs from waiting in silence for two minutes, but cuts off an agent that legitimately thinks longer. Only matters with <code>streaming_enabled</code> and <code>nlu_call_stream_enabled</code> on; the per-turn request has its own deadline. There is no deployment-wide setting for it; a value set here wins |
+| nlu_call_stream_turn_quiet_seconds | [float](#float) | optional | Optional: Seconds of silence on the call-length NLU request after a turn was already answered that end the turn when the NLU never marks it finished (default: 5, valid range: 1 - 60). While a turn is open the next caller turn waits behind it, so a lower value frees it sooner; it must stay above the longest pause the agent makes between two parts of one answer, or the rest of the answer is lost. Only matters with <code>streaming_enabled</code> and <code>nlu_call_stream_enabled</code> on. There is no deployment-wide setting for it; a value set here wins |
 
 
 
@@ -21269,16 +22943,14 @@ Configuration of the response timing, i.e. when and how the bot responds
 
 ### S2tVtsiCallbacks
 Callbacks for the Speech-2-Text platform.
-<p>Each entry is a non-empty string (an empty entry is <code>INVALID_ARGUMENT</code>) naming a callback. The
-callbacks are accepted and validated but currently NOT executed: no component of the call consumes them. The
-field is kept for wire compatibility and reserved for a future callback mechanism, whose naming scheme will be
-documented then; do not rely on any effect.</p>
+
+Each entry is a non-empty string (an empty entry is <code>INVALID_ARGUMENT</code>) naming a callback. The callbacks are accepted and validated but currently NOT executed: no component of the call consumes them, and a call behaves exactly the same with or without them. The field is kept for wire compatibility and reserved for a future callback mechanism, whose naming scheme will be documented then; do not rely on any effect.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| pre_s2t_callbacks | [string](#string) | repeated | Callback executed before the Speech-2-Text will be called |
-| post_s2t_callbacks | [string](#string) | repeated | Callback executed after the Speech-2-Text has been called |
+| pre_s2t_callbacks | [string](#string) | repeated | Names of callbacks to run before the audio is sent to speech-to-text. No effect (see the message comment) |
+| post_s2t_callbacks | [string](#string) | repeated | Names of callbacks to run after speech-to-text returned a transcription. No effect (see the message comment) |
 
 
 
@@ -21288,13 +22960,16 @@ documented then; do not rely on any effect.</p>
 <a name="ondewo.vtsi.S2tVtsiConfig"></a>
 
 ### S2tVtsiConfig
-Speech-2-Text Configuration
+Speech-to-text (S2T) configuration of a call: which S2T service and pipeline transcribe the caller, how each utterance is transcribed, and what happens when the S2T service becomes unreachable during the call.
+
+Checked when the caller or listener is started: the S2T service must be reachable and the pipeline named in <code>s2t_transcribe_request_config.s2t_pipeline_id</code> must exist and be active, otherwise the request is refused.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| s2t_base_config | [BaseServiceConfig](#ondewo.vtsi.BaseServiceConfig) |  | Host, Port, and [Optional] GRPC cert |
-| s2t_transcribe_request_config | [ondewo.s2t.TranscribeRequestConfig](#ondewo.s2t.TranscribeRequestConfig) |  | Configuration of Speech-2-Text |
+| s2t_base_config | [BaseServiceConfig](#ondewo.vtsi.BaseServiceConfig) |  | Address and server trust of the S2T service (see <code>BaseServiceConfig</code>). Required |
+| s2t_transcribe_request_config | [ondewo.s2t.TranscribeRequestConfig](#ondewo.s2t.TranscribeRequestConfig) |  | The transcription request the call sends to the S2T service for the caller&apos;s audio, e.g. the pipeline, the voice activity detection and which results are returned. <code>s2t_pipeline_id</code> is required: an empty one is refused with <code>INVALID_ARGUMENT</code>, and one that does not exist or is not active refuses the request. <p>VTSI adds what the call&apos;s <code>VoiceInteractionConfig</code> needs and never overwrites a value set here: for example, with interruptions enabled, preemptive generation enabled or a <code>TurnDetectionConfig</code> present, partial (not final) transcripts and the start-of-speech signal are requested unless this config already says otherwise. <code>TurnDetectionConfig.min_endpointing_delay_seconds</code> is applied through the <code>pyannote</code> block of this config. Supply a <code>pyannote</code> block when you set it: without one the delay is applied only where the deployment supports creating the block, and is otherwise dropped with a warning in the server log.</p> |
+| failure_sip_trigger | [string](#string) | optional | Optional: What the call does when the S2T service stays unreachable after all retries, i.e. when the bot can no longer hear the caller: <ul> <li><code>hangup</code> (the default when unset): the call is ended.</li> <li><code>human_handover</code>: a handover to a human agent is requested. This trigger carries no transfer target, so the call currently ends as with <code>hangup</code>.</li> <li><code>none</code>: nothing is done; the call stays up, but nothing the caller says is transcribed or answered any more.</li> </ul> Case-insensitive, e.g. <code>HANGUP</code> is accepted; any other value is refused with <code>INVALID_ARGUMENT</code>. There is no deployment-wide setting for it: unset always means <code>hangup</code>. |
 
 
 
@@ -21304,13 +22979,12 @@ Speech-2-Text Configuration
 <a name="ondewo.vtsi.SipBaseConfig"></a>
 
 ### SipBaseConfig
-The base config is for both the listener and caller. If you only provide it you will get a listener
-You will need to provide <code>SipCallerConfig</code> for the caller
+SIP side of a listener or caller: which version of the SIP container image carries the call. A listener is started with this message alone (<code>StartListenerRequest.sip_base_config</code>); a caller needs the callee as well and carries it inside <code>SipCallerConfig</code>.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| sip_sim_version | [string](#string) |  | version of sip to use for call, semantic versioning e.g., 1.0.0, 1.1.0-pre-release, etc. |
+| sip_sim_version | [string](#string) |  | Optional: Tag of the SIP container image the call runs in, e.g. a semantic version (<code>5.1.0</code>, <code>1.1.0-pre-release</code>), a moving tag (<code>latest</code>, <code>develop</code>) or a build tag. Empty (the default): the deployment&apos;s <code>ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG</code> is filled in and stored with the call. A valid tag is up to 128 letters, digits, <code>.</code>, <code>_</code> or <code>-</code>, starting with a letter, digit or <code>_</code>; anything else (a <code>/</code>, a <code>:</code>, whitespace, a leading <code>.</code> or <code>-</code>) is refused with <code>INVALID_ARGUMENT</code>. A host that already has the image runs its copy at once and refreshes it in the background, so after a moving tag was re-pointed a call may still run the previous image. Pin a version to know exactly which image a call ran. Part of the configuration a pooled persistent caller is matched by. |
 
 
 
@@ -21320,14 +22994,16 @@ You will need to provide <code>SipCallerConfig</code> for the caller
 <a name="ondewo.vtsi.SipCallerConfig"></a>
 
 ### SipCallerConfig
-Configuration of the SIP caller
+SIP side of an outbound call: the SIP container image, whom to dial and the SIP headers of the INVITE. Used by <code>StartCaller</code>, scheduled callers and campaigns (<code>Campaign.campaign_sip_caller_config</code>, merged under each call&apos;s own value).
+
+Pooled persistent callers: <code>callee_id</code> and <code>sip_headers</code> are sent with each call and are NOT part of the configuration a pooled caller is matched by, so calls to different callees, or with different headers, can reuse the same caller; <code>sip_base_config</code> is part of it.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| sip_base_config | [SipBaseConfig](#ondewo.vtsi.SipBaseConfig) |  | SIP configuration |
+| sip_base_config | [SipBaseConfig](#ondewo.vtsi.SipBaseConfig) |  | SIP container image of the call (see <code>SipBaseConfig</code>) |
 | callee_id | [string](#string) |  | The callee to dial: a phone number, e.g. <code>+4365012345678</code>, or a SIP / VoIP id, e.g. <code>ondewo0001@ondewo.com</code> or a dialplan extension of the project&apos;s Asterisk. Required, at most 2048 characters. A value with no letter and no <code>@</code> is a phone number and must match <pre><code>^(?:(\+|00)\d{1,4})?\d{9,20}$</code></pre> (an optional <code>+</code> or <code>00</code> country prefix of 1 to 4 digits, then 9 to 20 digits; no spaces or separators). A value containing a letter or an <code>@</code> is passed to the Asterisk as it is and only its length is checked. Violations are <code>INVALID_ARGUMENT</code>. Of a campaign call, the <code>callee_id</code> is resolved once when the call is added (see <code>Campaign.campaign_sip_caller_config</code>). |
-| sip_headers | [SipCallerConfig.SipHeadersEntry](#ondewo.vtsi.SipCallerConfig.SipHeadersEntry) | repeated | SIP headers sent on the outbound INVITE, header name to value, e.g. <code>{"X-ondewo-phonesystem-call-id": "4711"}</code>. At most 64 entries, otherwise <code>INVALID_ARGUMENT</code>. Keys are sent as SIP header names, so they should be valid header names (by convention <code>X-</code> headers); VTSI does not restrict them further, and a header the SIP stack or the Asterisk cannot send is dropped by them. Unlike <code>TransferCallRequest.headers</code>, which only takes <code>X-ondewo-*</code> keys because it is delivered through the dialplan, these are sent by the caller&apos;s own SIP stack. Updatable on a scheduled caller with <code>UpdateScheduledCaller</code>. |
+| sip_headers | [SipCallerConfig.SipHeadersEntry](#ondewo.vtsi.SipCallerConfig.SipHeadersEntry) | repeated | SIP headers sent on the outbound INVITE, header name to value, e.g. <code>{"X-ondewo-phonesystem-call-id": "4711"}</code>. At most 64 entries, otherwise <code>INVALID_ARGUMENT</code>. Keys are sent as SIP header names, so they should be valid header names (by convention <code>X-</code> headers). <code>X-ondewo-vtsi-caller-call-id</code> is reserved: on a pooled persistent caller VTSI replaces it with the id of the call. VTSI does not restrict the other keys; a header the SIP stack or the Asterisk cannot send is dropped by them. Unlike <code>TransferCallRequest.headers</code>, which only takes <code>X-ondewo-*</code> keys because it is delivered through the dialplan, these are sent by the caller&apos;s own SIP stack. Updatable on a scheduled caller with <code>UpdateScheduledCaller</code>. |
 
 
 
@@ -21350,18 +23026,63 @@ Configuration of the SIP caller
 
 
 
-<a name="ondewo.vtsi.SoftTimeoutConfig"></a>
+<a name="ondewo.vtsi.SipVtsiConfig"></a>
 
-### SoftTimeoutConfig
-Configuration of the soft timeout, i.e. filler messages played
-when the response generation takes longer than the timeout
+### SipVtsiConfig
+Media and SIP behaviour of the SIP container that carries the call. A container serves one call, one listener deployment (all its inbound calls) or one pooled persistent caller, and a pooled caller is reused only for a request with the same configuration, so every field applies to the call(s) of exactly this configuration.
+
+Every field is <code>optional</code>. An unset field sends nothing, and the container&apos;s built-in default applies. <code>register_interval_seconds</code> has a deployment-wide setting (<code>ONDEWO_VTSI_SIP_REGISTER_INTERVAL_S</code>), which a set value wins over. For the two live call audio stream limits the deployment&apos;s own limit applies in addition, so the stricter of the two wins. A value outside its range (including NaN for a float field) is refused with <code>INVALID_ARGUMENT</code> naming the field.
+
+The defaults are the recommended values; most integrations leave this message unset.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| timeout_seconds | [float](#float) | optional | Optional: Seconds after which a filler message is played while the response is still being generated. Unset = off (-1 is also accepted as explicit off). Recommended: 3.0 |
-| messages | [string](#string) | repeated | Filler messages, rotated per soft timeout (maximum 7 messages, each 1 - 200 characters) |
-| max_per_generation | [int32](#int32) | optional | Optional: Maximum number of filler messages per response generation (default: 1) |
+| playback_latency_ms | [uint32](#uint32) | optional | Optional: Milliseconds of audio the sound device&apos;s playback buffer holds for the caller&apos;s audio on its way to the speech-to-text service (and to a live LISTEN stream of the call). A smaller buffer lets the bot hear the caller sooner (faster turn ends and interruptions); a larger one rides out short stalls of the host better, at the price of that delay. Unit: milliseconds. Default: 60. Valid range: 40 - 1000; 140 is the previous default and the rollback value. Values below 60 save little and tolerate stalls worse. |
+| software_clock_enabled | [bool](#bool) | optional | Optional: Whether the call&apos;s media (sending RTP and reading the caller&apos;s audio) is clocked by a software clock instead of the sound device. The software clock keeps the call&apos;s audio running in real time when the sound device stalls; with the sound device&apos;s clock a stall delays or drops audio in both directions. Default: true; false is the rollback to the sound device&apos;s clock. |
+| rtp_stats_sample_interval_seconds | [float](#float) | optional | Optional: Seconds between two RTP statistics log lines (packets, loss, jitter per direction) of a live call. Diagnostics only: it changes nothing about the audio. Unit: seconds. Default: 10. Valid: 0 (no periodic lines; the statistics line at the end of each audio stream is still written) or 1 - 3600. |
+| hangup_wait_for_playback_timeout_seconds | [float](#float) | optional | Optional: Seconds a graceful hangup waits at most for audio files still playing into the call before it ends the call anyway. A hangup that ends the call at once does not wait. Unit: seconds. Default: 5.0. Valid range: 0 - 60; 0 hangs up without waiting. |
+| outgoing_dial_watchdog_seconds | [float](#float) | optional | Optional: Seconds an outbound call of a pooled persistent caller may stay at <code>OUTGOING_CALL_INITIATED</code> with no SIP session behind it before the call is failed and the caller is made ready for its next call. It has no effect on listeners or on callers that are not pooled. Unit: seconds. Default: 45. Valid range: above 30 up to 600 (30 itself is refused): it must stay above the 30 s a lookup of the callee&apos;s address may take, or a slow but working dial would be cut short. |
+| register_interval_seconds | [uint32](#uint32) | optional | Optional: Seconds the container asks the Asterisk to keep its SIP registration; the Asterisk may grant less (it grants no less than 60 s and, by default, no more than 7200 s), and the registration is renewed 30 s before the GRANTED time expires. A listener can be reached by inbound calls only while it is registered. Unit: seconds. Default: 600. Valid range: 60 - 86400; a value above the Asterisk&apos;s maximum behaves like that maximum. A set value wins over the deployment&apos;s <code>ONDEWO_VTSI_SIP_REGISTER_INTERVAL_S</code>; unset, that setting applies when the operator set it above 0, else the default. |
+| call_audio_stream_max_concurrent | [uint32](#uint32) | optional | Optional: Live call audio streams (<code>StreamCallAudio</code>, <code>ListenCallAudio</code>) the call admits at the same time; at most one of them may TALK. A stream beyond the limit is refused with <code>RESOURCE_EXHAUSTED</code>. The deployment&apos;s own limit (<code>ONDEWO_VTSI_CALL_AUDIO_STREAM_MAX_CONCURRENT</code>) applies as well. Default: 2. Valid range: 1 - 2. |
+| call_audio_stream_max_duration_seconds | [uint32](#uint32) | optional | Optional: Seconds a live call audio stream of the call may last at most; it then ends with <code>CALL_AUDIO_END_REASON_MAX_DURATION</code>. A stream&apos;s own <code>max_duration_s</code> can only lower it, and the deployment&apos;s limit (<code>ONDEWO_VTSI_CALL_AUDIO_STREAM_MAX_DURATION_S</code>) applies as well. Unit: seconds. Default: 3600. Valid range: 1 - 86400. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.SoftTimeoutConfig"></a>
+
+### SoftTimeoutConfig
+Soft timeout of the call: filler messages (e.g. &quot;One moment please.&quot;) the bot speaks while the answer to a caller turn takes longer than <code>timeout_seconds</code> to prepare, so that the caller does not hear a silent line. The timer starts when the NLU is asked for the answer and is stopped as soon as the answer starts playing; a filler is never played after the answer. With interruptions enabled, the caller can interrupt a filler like any other bot utterance.
+
+Example: <code>timeout_seconds=3</code>, <code>messages=[&quot;One moment please.&quot;, &quot;Let me check that.&quot;]</code> and <code>max_per_generation=1</code> speak &quot;One moment please.&quot; when an answer is not ready after 3 s, &quot;Let me check that.&quot; the next time it happens in the call, and then start over.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| timeout_seconds | [float](#float) | optional | Optional: Seconds an answer may take before a filler message is played (default: off; valid range: 0.5 - 8.0, and -1 as an explicit off). Any other value is refused with <code>INVALID_ARGUMENT</code>. Fillers are only played while this is set. Recommended: 3.0 |
+| messages | [string](#string) | repeated | Filler messages, spoken one per filler in the order given and starting over after the last one; the rotation runs over the whole call. At most 7 messages, each 1 - 200 characters and not blank; anything else is refused with <code>INVALID_ARGUMENT</code>. Write them in the language of the call: when the list is empty, a short built-in filler is used |
+| max_per_generation | [int32](#int32) | optional | Optional: Maximum number of filler messages played while one answer is prepared (default: 1; 0 or more, a negative value is refused with <code>INVALID_ARGUMENT</code>; 0 plays no filler at all). With a value above 1, the next filler follows about <code>timeout_seconds</code> after the previous one while the answer is still not ready |
+
+
+
+
+
+
+<a name="ondewo.vtsi.T2sPreemptiveSynthesisConfig"></a>
+
+### T2sPreemptiveSynthesisConfig
+Speech synthesis of the answer of a preemptive (speculative) draft. With preemptive generation on, the NLU is asked for the answer of a stable partial transcription while the caller is still finishing the sentence; when the final transcription matches that draft, its answer is used instead of asking again, which shortens the pause before the bot speaks. These two switches decide how much of the speech synthesis is done ahead of time as well.
+
+Every field is optional; an unset field keeps the built-in default listed per field. Neither field has a value that is refused, and both are ignored while preemptive generation is off (<code>CsiVtsiConfig.preemptive_generation_config.enabled</code>).
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| enabled | [bool](#bool) | optional | Optional: Synthesize the answer of a draft already while the caller is still speaking (default: true). <code>true</code>: a matching draft is played at once, without waiting for its speech synthesis. <code>false</code>: drafts only ask the NLU; the answer of a matching draft is synthesized after the final transcription, like a normal answer. This saves the speech synthesis of every draft that is discarded, and gives back the part of the time saving that comes from synthesizing early |
+| chunked | [bool](#bool) | optional | Optional: Play the answer of a matching draft chunk by chunk while it is still being synthesized, instead of waiting until its whole speech synthesis has finished (default: false). Only takes effect when <code>enabled</code> is true (or unset) and chunked text-to-speech streaming is on (<code>ResponseTimingConfig.t2s_chunked_streaming_enabled</code>, true by default); otherwise it is ignored. Example: <code>enabled=true</code> and <code>chunked=true</code> give the shortest pause after the caller finished speaking for a long answer |
 
 
 
@@ -21372,16 +23093,14 @@ when the response generation takes longer than the timeout
 
 ### T2sVtsiCallbacks
 Callbacks for the Text-2-Speech platform.
-<p>Each entry is a non-empty string (an empty entry is <code>INVALID_ARGUMENT</code>) naming a callback. The
-callbacks are accepted and validated but currently NOT executed: no component of the call consumes them. The
-field is kept for wire compatibility and reserved for a future callback mechanism, whose naming scheme will be
-documented then; do not rely on any effect.</p>
+
+Each entry is a non-empty string (an empty entry is <code>INVALID_ARGUMENT</code>) naming a callback. The callbacks are accepted and validated but currently NOT executed: no component of the call consumes them, and a call behaves exactly the same with or without them. The field is kept for wire compatibility and reserved for a future callback mechanism, whose naming scheme will be documented then; do not rely on any effect.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| pre_t2s_callbacks | [string](#string) | repeated | Callback executed before the Text-2-Speech will be called |
-| post_t2s_callbacks | [string](#string) | repeated | Callback executed after the Text-2-Speech has been called |
+| pre_t2s_callbacks | [string](#string) | repeated | Names of callbacks to run before a text is synthesized. No effect (see the message comment) |
+| post_t2s_callbacks | [string](#string) | repeated | Names of callbacks to run after a text was synthesized. No effect (see the message comment) |
 
 
 
@@ -21391,13 +23110,20 @@ documented then; do not rely on any effect.</p>
 <a name="ondewo.vtsi.T2sVtsiConfig"></a>
 
 ### T2sVtsiConfig
-Text-2-Speech Configuration
+Text-to-speech configuration of the call: which text-to-speech service and pipeline voices the bot, and how the answers of preemptive drafts are synthesized.
+
+Scope: the configuration of a listener applies to every inbound call that listener deployment serves; the configuration of a caller, a campaign or a scheduled caller applies to its own calls. A pooled persistent caller is reused only for a request with the identical configuration, so callers with different values are never shared.
+
+The service and the pipeline are checked when the request arrives: an empty <code>t2s_pipeline_id</code>, a pipeline the text-to-speech service does not know and an inactive pipeline are refused with <code>INVALID_ARGUMENT</code>; a text-to-speech service that does not answer is reported as <code>UNAVAILABLE</code> (a campaign then retries the call later).
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| t2s_base_config | [BaseServiceConfig](#ondewo.vtsi.BaseServiceConfig) |  | Host, Port, and [Optional] GRPC cert |
-| t2s_request_config | [ondewo.t2s.RequestConfig](#ondewo.t2s.RequestConfig) |  | Configuration of Text-2-Speech |
+| t2s_base_config | [BaseServiceConfig](#ondewo.vtsi.BaseServiceConfig) |  | Host, port and trust anchor of the text-to-speech service the call uses. Required; see <code>BaseServiceConfig</code> for what is refused |
+| t2s_request_config | [ondewo.t2s.RequestConfig](#ondewo.t2s.RequestConfig) |  | Request configuration sent with the speech synthesis of the bot&apos;s utterances. <code>t2s_pipeline_id</code> is required and selects the text-to-speech pipeline, i.e. the voice the bot speaks with; the other fields (e.g. <code>length_scale</code>, the time stretching of the speech) are optional and keep the pipeline&apos;s defaults when unset. Example: <code>t2s_pipeline_id=&quot;my-german-voice&quot;</code> lets the bot speak with that pipeline |
+| preemptive_synthesis_config | [T2sPreemptiveSynthesisConfig](#ondewo.vtsi.T2sPreemptiveSynthesisConfig) |  | Optional: Whether and how the answer of a preemptive (speculative) draft is synthesized before the final transcription arrives. Unset keeps the built-in defaults listed in <code>T2sPreemptiveSynthesisConfig</code>. Only matters while preemptive generation is on (<code>CsiVtsiConfig.preemptive_generation_config.enabled</code>) |
+| synthesize_timeout_seconds | [float](#float) | optional | Optional: Seconds one speech synthesis request of the call may take before it is given up (default: 20, valid range: 1 - 120). A failed or timed-out request of an answer is retried, so a slow text-to-speech service can keep the caller waiting for several times this value; a lower value gives up sooner. The opening message of the call stops retrying when the time the caller is kept muted at the start of the call runs out, and an audible AI Teams filler gets one attempt of at most 1 s, never more than this value. There is no deployment-wide setting for it; a value set here wins |
+| cache_retention | [string](#string) | optional | Optional: How long the synthesized audio of the bot&apos;s answers is kept for reuse (case-insensitive): <ul> <li><code>call</code> (the default when unset): everything synthesized during a call is dropped when the call ends. Audio synthesized when the speech-to-speech service starts (the greeting, the answers of static intents, fillers) is kept, so the next call still starts without a synthesis wait.</li> <li><code>process</code>: nothing is dropped; an utterance repeated in a later call served by the same container is not synthesized again. The audio of one caller (e.g. a name or an amount the bot read back) then stays in memory while later callers of a listener are served. The audio is reused only for the identical request, so it is never played to another caller unless the bot says the same text.</li> </ul> Any other value is refused with <code>INVALID_ARGUMENT</code>. There is no deployment-wide setting for it; a value set here wins |
 
 
 
@@ -21407,17 +23133,74 @@ Text-2-Speech Configuration
 <a name="ondewo.vtsi.TurnDetectionConfig"></a>
 
 ### TurnDetectionConfig
-Configuration of the turn detection, i.e. deciding when the caller has finished speaking
+Configuration of the turn detection of a call, i.e. how the bot decides that the caller has finished speaking and that it is its turn to answer. Too eager, and the bot answers a caller who only paused (&quot;Ich möchte ... einen Termin am Dienstag&quot; becomes two turns); too patient, and the caller waits in silence for every answer.
+
+Two services take part: the speech-to-text service ends an utterance after a silence (voice activity detection) and, with a turn detection model, judges whether the words so far are a finished turn; the speech-to-speech service of the call decides which final transcription becomes ONE turn for the NLU, and when the caller may interrupt the bot.
+
+Presence and precedence: every <code>optional</code> field is applied only when it is set; an unset field inherits, in this order, the deployment setting of the VTSI server (the <code>ONDEWO_VTSI_*</code> variable named at the field, where one exists), then the built-in default of the service that applies it. A set per-call value wins over the deployment setting. Leaving the whole message unset keeps the deployment&apos;s turn detection: the deployment-wide turn detection model when the operator switched it on (<code>ONDEWO_VTSI_S2T_TURN_DETECTION_ACTIVE</code>), else the speech-to-text pipeline&apos;s own silence detection. Setting the message at all also asks the speech-to-text service for partial transcriptions and the start of speech, which every timer of the turn detection needs.
+
+Scope: the configuration of a LISTENER applies to every inbound call that listener deployment serves; the one of a caller, a campaign or a scheduled caller to each of its own calls. A pooled persistent caller is only reused for a call with an identical configuration.
+
+Validation: a value outside its range, and a field that only the semantic turn detection model reads set together with the mode <code>VAD</code> or <code>AUDIO_MODEL</code>, are refused with <code>INVALID_ARGUMENT</code>.
+
+Example, a line that collects phone numbers and wants patient turn taking:
+
+<pre><code>mode: SEMANTIC_MODEL&#10;turn_eagerness: PATIENT&#10;final_merge_window_seconds: 0.7&#10;dictation_config { hold_max_seconds_by_category { key: &quot;phone&quot; value: 3.0 } }</code></pre>
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| mode | [TurnDetectionConfig.TurnDetectionMode](#ondewo.vtsi.TurnDetectionConfig.TurnDetectionMode) |  | Mode of the turn detection. Defaults to SEMANTIC_MODEL if unspecified |
-| min_endpointing_delay_seconds | [float](#float) | optional | Optional: Minimum delay in seconds before a confidently detected end of turn is committed (default: 0.5, valid range: 0 - 10). When both delays are set, it must not be larger than <code>max_endpointing_delay_seconds</code>; a request with min &gt; max, or a value outside the range, is refused with <code>INVALID_ARGUMENT</code> |
-| max_endpointing_delay_seconds | [float](#float) | optional | Optional: Maximum delay in seconds to wait for an end of turn before the turn is committed from the latest stable partial transcription (default: 3.0, valid range: 0 - 10; at least <code>min_endpointing_delay_seconds</code> when both are set) |
-| turn_eagerness | [TurnDetectionConfig.TurnEagerness](#ondewo.vtsi.TurnDetectionConfig.TurnEagerness) |  | Eagerness of the turn detection: scales both endpointing delays. Defaults to NORMAL if unspecified |
-| turn_detection_system_prompt | [string](#string) | optional | Optional: System prompt for the semantic (LLM) turn detection model of the speech-to-text service. Unset uses the model&apos;s built-in prompt. Only valid with the mode <code>SEMANTIC_MODEL</code> (or unspecified): set together with <code>VAD</code> or <code>AUDIO_MODEL</code> it is refused with <code>INVALID_ARGUMENT</code>. VTSI enforces no length limit; the speech-to-text service may refuse a prompt that exceeds its model&apos;s context |
-| turn_detection_user_prompt | [string](#string) | optional | Optional: User prompt for the semantic (LLM) turn detection model of the speech-to-text service, with the rules of <code>turn_detection_system_prompt</code> |
+| mode | [TurnDetectionConfig.TurnDetectionMode](#ondewo.vtsi.TurnDetectionConfig.TurnDetectionMode) |  | How the end of the caller&apos;s turn is detected (see <code>TurnDetectionMode</code>). Default: <code>TURN_DETECTION_MODE_UNSPECIFIED</code> |
+| min_endpointing_delay_seconds | [float](#float) | optional | Optional: Seconds of caller silence after which the speech-to-text service ends an utterance and sends its final transcription (its minimum silence; valid range: 0 - 10). Applies in every mode and is scaled by <code>turn_eagerness</code> (e.g. 1.0 with <code>PATIENT</code> becomes 1.7 s, clamped to 10). Unset keeps the minimum silence of the call&apos;s speech-to-text pipeline. It is delivered only where the call&apos;s speech-to-text configuration can carry it: when <code>S2tVtsiConfig.s2t_transcribe_request_config</code> contains a <code>pyannote</code> block, or when the deployment declares a pyannote speech-to-text pipeline (<code>ONDEWO_VTSI_S2T_PYANNOTE_PARTIAL_BLOCK_SUPPORTED=True</code>); otherwise the value is not applied and the VTSI server logs a warning naming the call. A larger value lets a hesitant caller pause longer, at the cost of a longer wait before every answer. When both delays are set it must not be larger than <code>max_endpointing_delay_seconds</code>; min &gt; max, or a value outside the range, is refused with <code>INVALID_ARGUMENT</code> |
+| max_endpointing_delay_seconds | [float](#float) | optional | Optional: Safety net for a slow end of turn: once the caller&apos;s partial transcription has stopped changing, the turn is committed from it after this many seconds even if the speech-to-text service has not sent its final transcription yet (valid range: 0 - 10; scaled by <code>turn_eagerness</code>). Default: 0 = off, the turn always waits for the final transcription. The risk is answering a caller who only paused longer than this mid-sentence; when the final transcription then differs, the bot answers again. Use a value above the usual end-of-turn latency, e.g. 3.0. When both delays are set it must be at least <code>min_endpointing_delay_seconds</code> (so 0 together with a minimum above 0 is refused); a value outside the range is refused with <code>INVALID_ARGUMENT</code> |
+| turn_eagerness | [TurnDetectionConfig.TurnEagerness](#ondewo.vtsi.TurnDetectionConfig.TurnEagerness) |  | How eagerly the bot takes the turn: scales <code>min_endpointing_delay_seconds</code> and <code>max_endpointing_delay_seconds</code> (see <code>TurnEagerness</code>). It only scales delays set in this message: with neither delay set it has no effect. Default: <code>TURN_EAGERNESS_UNSPECIFIED</code> (<code>NORMAL</code>) |
+| turn_detection_system_prompt | [string](#string) | optional | Optional: System prompt for a chat-LLM turn detection model of the speech-to-text service (the model that answers yes or no to &quot;is this turn finished?&quot;). Unset uses the model&apos;s built-in prompt. Only a chat-LLM model reads it; the other turn detection models ignore it. Only valid with the mode <code>SEMANTIC_MODEL</code> (or unspecified): set together with <code>VAD</code> or <code>AUDIO_MODEL</code> it is refused with <code>INVALID_ARGUMENT</code>. No length limit is enforced here; the speech-to-text service may refuse a prompt that exceeds its model&apos;s context. A value already set in the call&apos;s <code>S2tVtsiConfig.s2t_transcribe_request_config</code> wins |
+| turn_detection_user_prompt | [string](#string) | optional | Optional: User prompt for a chat-LLM turn detection model of the speech-to-text service, with the rules of <code>turn_detection_system_prompt</code> |
+| conversation_context_turns | [uint32](#uint32) | optional | Optional: Number of the latest conversation turns (the caller&apos;s committed turns and the bot&apos;s utterances as the caller heard them, cut where the caller interrupted) handed to the turn detection model together with the utterance it judges, so that a bare &quot;vierzehn&quot; is judged as the answer to &quot;Wie alt sind Sie?&quot; (valid range: 0 - 10; default: 0 = off). Use it only where the speech-to-text service serves a turn detection model trained with conversation context (an end-of-utterance model); a chat-LLM model and the audio Smart Turn model ignore it. Each turn sent adds up to 1000 characters to every speech-to-text request. Only valid with the mode <code>SEMANTIC_MODEL</code> (or unspecified): a value above 0 together with <code>VAD</code> or <code>AUDIO_MODEL</code>, or a value outside the range, is refused with <code>INVALID_ARGUMENT</code> |
+| semantic_model_name | [string](#string) | optional | Optional: Name of the turn detection model the speech-to-text service uses for this call; the name also selects the kind of model: <code>livekit/turn-detector</code> is an end-of-utterance model, a name starting with <code>pipecat-smart-turn</code> the audio Smart Turn model, a name starting with <code>ondewo-s2t-model-de-vad-tsd-ondewo-qwen3</code> or <code>ondewo-s2t-model-de-fusion-turn-detection</code> one of the ONDEWO German turn detection models, any other name a chat-LLM model. A model or a detector already named in the call&apos;s <code>S2tVtsiConfig.s2t_transcribe_request_config</code> wins over this value (it is then applied only when it selects the same kind of model). Unset uses that model, else the deployment&apos;s <code>ONDEWO_VTSI_S2T_TURN_DETECTION_MODEL</code>. The model must be served by the deployment: its endpoint is deliberately not configurable per call. Valid: 1 - 256 characters, no whitespace or control characters. Only valid with the mode <code>SEMANTIC_MODEL</code> (or unspecified): set together with <code>VAD</code> or <code>AUDIO_MODEL</code>, or invalid, it is refused with <code>INVALID_ARGUMENT</code> |
+| end_of_turn_probability_threshold | [float](#float) | optional | Optional: End-of-turn probability at or above which the turn detection model takes the caller to have finished the turn (valid range: 0 - 1). Higher means more patient: a turn needs a more certain &quot;finished&quot; to be committed. Unset uses the speech-to-text service&apos;s configured threshold for the language of the call. Read by every turn detection model that computes a probability; a chat-LLM model, which answers yes or no, ignores it. Only valid with the mode <code>SEMANTIC_MODEL</code> (or unspecified): set together with <code>VAD</code> or <code>AUDIO_MODEL</code>, or outside the range, it is refused with <code>INVALID_ARGUMENT</code> |
+| hold_bands | [TurnDetectionConfig.EndOfTurnHoldBands](#ondewo.vtsi.TurnDetectionConfig.EndOfTurnHoldBands) |  | Optional: Hold bands of an end-of-utterance turn detection model: a turn judged finished, but only with a probability below a band&apos;s upper bound, waits for that band&apos;s silence before it is committed, and is judged again if the caller speaks on. Unset uses the speech-to-text service&apos;s configured bands for the language of the call; set with NO bands, every turn at or above the threshold is committed without a hold. At most 10 bands, with the ranges of <code>EndOfTurnHoldBand</code>. Only an end-of-utterance model reads it; the other models ignore it. Only valid with the mode <code>SEMANTIC_MODEL</code> (or unspecified): set together with <code>VAD</code> or <code>AUDIO_MODEL</code>, or invalid, it is refused with <code>INVALID_ARGUMENT</code>. Example: bands (0.7, 1.0 s) and (0.9, 0.4 s) hold a turn judged finished with 0.6 for 1.0 s and one with 0.8 for 0.4 s, and commit one with 0.95 at once |
+| uncertain_min_words | [uint32](#uint32) | optional | Optional: Minimum number of words a turn needs before a hold band may hold it; a shorter turn judged finished is committed without the hold, so that short answers such as &quot;ja&quot; are answered quickly (valid range: 0 - 20; unset uses the speech-to-text service&apos;s default, 3). Only an end-of-utterance model reads it. Only valid with the mode <code>SEMANTIC_MODEL</code> (or unspecified): set together with <code>VAD</code> or <code>AUDIO_MODEL</code>, or outside the range, it is refused with <code>INVALID_ARGUMENT</code> |
+| incomplete_max_silence_seconds | [float](#float) | optional | Optional: Seconds of silence after which a turn the turn detection model judged NOT finished is committed anyway, so that a caller who really stopped is still answered (valid range: 0 - 4). Unset uses the speech-to-text service&apos;s configured value, else its minimum silence; the speech-to-text service raises a value below the minimum silence to it. It also caps every hold band. Read with every kind of turn detection model. Only valid with the mode <code>SEMANTIC_MODEL</code> (or unspecified): set together with <code>VAD</code> or <code>AUDIO_MODEL</code>, or outside the range, it is refused with <code>INVALID_ARGUMENT</code> |
+| exact_probability | [bool](#bool) | optional | Optional: Compute the exact end-of-turn probability instead of reading it from the model&apos;s returned top log probabilities (default: false). Requires a model deployment that returns prompt log probabilities (vLLM <code>prompt_logprobs</code>); on any other deployment every turn waits for <code>incomplete_max_silence_seconds</code>, so leave it unset unless the operator confirmed that support. Only an end-of-utterance model reads it. Only valid with the mode <code>SEMANTIC_MODEL</code> (or unspecified): set together with <code>VAD</code> or <code>AUDIO_MODEL</code> it is refused with <code>INVALID_ARGUMENT</code> |
+| final_merge_window_seconds | [float](#float) | optional | Optional: Seconds a final transcription that looks like half a sentence is held, so that it is sent to the NLU together with the caller&apos;s continuation as ONE turn instead of being answered on its own (valid range: 0 - 2; default: 0 = off). A final is held only when it ends on a continuation word (&quot;und&quot;, &quot;oder&quot;, &quot;and&quot;, ...), is a single short word that is not a complete answer, or was cut at the speech-to-text service&apos;s maximum utterance length; never while the bot is speaking. When the caller goes on inside the window, the held part waits for the next final (up to 4 s after the last sign of speech); otherwise it is sent alone when the window ends, so an answer such as &quot;ja&quot; is delayed by at most the window, never dropped. Every second is added latency on such finals; 0.5 - 1.0 is a typical value. Valid with every mode. A value outside the range is refused with <code>INVALID_ARGUMENT</code> |
+| dictation_config | [DictationConfig](#ondewo.vtsi.DictationConfig) |  | Optional: Configuration of the dictation hold: waiting for the rest of a dictated value (digits, a phone or card number, an IBAN, an address, a date, ...) instead of ending the turn at the caller&apos;s pause between its groups (see <code>DictationConfig</code>). Valid with every mode. Unset, and every unset field of it, keeps the deployment setting, else the default (a hold only for a turn whose NLU answer asks for a value) |
+| s2t_emit_ms | [uint32](#uint32) | optional | Optional: Milliseconds of caller audio the call sends to the speech-to-text service per request (valid range: 20 - 1000; default: 40). Smaller values let the speech-to-text service react sooner at the cost of more requests; larger values bundle audio and add up to that much latency to every transcription. Unset keeps the deployment&apos;s <code>ONDEWO_VTSI_CSI_S2T_EMIT_MS</code>, else 40; a set value wins. A value outside the range is refused with <code>INVALID_ARGUMENT</code> |
+| s2t_request_partials | [bool](#bool) | optional | Optional: Ask the speech-to-text service for partial transcriptions and the start of speech wherever the call&apos;s speech-to-text configuration says nothing about them (default: true). The interruption noise gate, <code>max_endpointing_delay_seconds</code>, the merge window and the dictation hold&apos;s early commit all depend on them. Note that a call carrying this message already asks for both in its speech-to-text configuration (see the message comment), so <code>false</code> here does not switch them off; to switch partial transcriptions off, set <code>utterance_detection.transcribe_not_final=false</code> explicitly in <code>S2tVtsiConfig.s2t_transcribe_request_config</code>, which always wins |
+| s2t_request_end_of_speech_candidate | [bool](#bool) | optional | Optional: Ask the speech-to-text service for an early end-of-speech candidate while preemptive generation is active, so that the bot can start preparing its answer while the turn detection model still holds the caller&apos;s turn open, before the final transcription (default: true). The candidate is sent only with a speech-to-text turn detection model and never shortens the turn: a prepared answer is only used when the final transcription confirms it. <code>false</code> saves one speech-to-text response per pause; it has no effect while preemptive generation is off |
+| smart_turn_threshold | [float](#float) | optional | Optional: End-of-turn probability threshold of the audio-native turn detection of the mode <code>AUDIO_MODEL</code> (valid range: 0 - 1; default: 0.5). The released speech-to-speech service does not run that model yet (see <code>AUDIO_MODEL</code>), so today the value does not change the call. The threshold of the speech-to-text service&apos;s turn detection model, the audio Smart Turn model included, is <code>end_of_turn_probability_threshold</code>. A value outside the range is refused with <code>INVALID_ARGUMENT</code> |
+| post_unmute_phantom_window_seconds | [float](#float) | optional | Optional: Phantom-turn guard after the bot stops speaking (valid range: 0 - 1; default: 0.3; 0 = off). While the caller&apos;s audio is muted during the bot&apos;s speech (interruptions disabled and <code>InterruptionHandlingConfig.transcribe_on_disabled_interruptions</code> off), the speech-to-text service can open an utterance right after the audio is unmuted although the caller says nothing, and the bot would answer words nobody said. A final transcription whose speech started within this many seconds after the unmute is dropped when no voiced caller audio arrived since the unmute; a caller who really starts speaking as the bot stops always keeps the turn. It has no effect while the caller&apos;s audio is not muted. A value outside the range is refused with <code>INVALID_ARGUMENT</code> |
+
+
+
+
+
+
+<a name="ondewo.vtsi.TurnDetectionConfig.EndOfTurnHoldBand"></a>
+
+### TurnDetectionConfig.EndOfTurnHoldBand
+One hold band of an end-of-utterance turn detection model
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| upper_probability | [float](#float) |  | Exclusive upper bound of the end-of-turn probabilities the band covers (valid range: 0 - 1); the lower bound is the next lower band&apos;s upper bound, or the end-of-turn threshold |
+| max_silence_seconds | [float](#float) |  | Seconds of silence a turn in the band waits before it is committed; speech inside it resumes the turn (valid range: 0 - 4, and at most <code>incomplete_max_silence_seconds</code> when that is set in the same message) |
+
+
+
+
+
+
+<a name="ondewo.vtsi.TurnDetectionConfig.EndOfTurnHoldBands"></a>
+
+### TurnDetectionConfig.EndOfTurnHoldBands
+Hold bands of an end-of-utterance turn detection model (see <code>hold_bands</code>). The message is a wrapper so that &quot;no bands&quot; can be told apart from &quot;unset&quot;
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| bands | [TurnDetectionConfig.EndOfTurnHoldBand](#ondewo.vtsi.TurnDetectionConfig.EndOfTurnHoldBand) | repeated | The bands (at most 10, in any order). They are sorted by <code>upper_probability</code>, and the first band whose upper probability is above the end-of-turn probability decides the hold; a probability at or above every band&apos;s upper bound is committed without a hold. Empty: no turn is held |
 
 
 
@@ -21427,16 +23210,103 @@ Configuration of the turn detection, i.e. deciding when the caller has finished 
 <a name="ondewo.vtsi.VoiceInteractionConfig"></a>
 
 ### VoiceInteractionConfig
-Configuration of the voice interaction behavior of a call:
-turn detection, interruption (barge-in) handling and response timing
+How the bot of a call takes turns, lets the caller interrupt it, times its answers, reads the caller&apos;s keypad and transfers the call: turn detection, interruption (barge-in) handling, response timing, answering machine detection, DTMF keys, warm intros and the transfers the bot starts itself.
+
+Scope: set in the <code>CommonServicesConfig</code> of a listener, it applies to every inbound call that listener deployment serves; set for a caller, a campaign or a scheduled caller, it applies to each of its own calls. A pooled persistent caller is reused only for a request with an identical configuration, so two requests that differ here never share a caller.
+
+Precedence: every sub-message and every field is optional, and unset means inherit. A set per-call value wins over the deployment&apos;s <code>ONDEWO_VTSI_*</code> setting for the same behaviour (where one exists), which wins over the built-in default. A value outside its documented range is refused with <code>INVALID_ARGUMENT</code>.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| turn_detection_config | [TurnDetectionConfig](#ondewo.vtsi.TurnDetectionConfig) |  | Configuration of the turn detection |
-| interruption_handling_config | [InterruptionHandlingConfig](#ondewo.vtsi.InterruptionHandlingConfig) |  | Configuration of the interruption (barge-in) handling |
-| response_timing_config | [ResponseTimingConfig](#ondewo.vtsi.ResponseTimingConfig) |  | Configuration of the response timing |
+| turn_detection_config | [TurnDetectionConfig](#ondewo.vtsi.TurnDetectionConfig) |  | When the caller&apos;s turn is over and the bot may answer: turn detection mode, endpointing delays, partial transcriptions and dictation holds (see <code>TurnDetectionConfig</code>). Unset keeps the defaults |
+| interruption_handling_config | [InterruptionHandlingConfig](#ondewo.vtsi.InterruptionHandlingConfig) |  | Whether and how the caller can interrupt (barge in on) the bot while it speaks, and what happens to the interrupted answer (see <code>InterruptionHandlingConfig</code>). Unset: speech never interrupts the bot; a DTMF key the bot asked for still does unless <code>DtmfConfig.barge_in</code> is false |
+| response_timing_config | [ResponseTimingConfig](#ondewo.vtsi.ResponseTimingConfig) |  | When and how the bot responds, e.g. after caller silence, with fillers while it is thinking, and how its answers are streamed (see <code>ResponseTimingConfig</code>). Unset keeps the defaults |
 | answering_machine_detection_config | [AnsweringMachineDetectionConfig](#ondewo.vtsi.AnsweringMachineDetectionConfig) |  | Configuration of the answering machine detection (AMD) of an outbound call. Only accepted for pooled persistent callers: a listener or a one-shot caller that carries it is rejected with INVALID_ARGUMENT |
+| dtmf_config | [DtmfConfig](#ondewo.vtsi.DtmfConfig) |  | Configuration of the DTMF keys the CALLER presses (keypad input to the bot). Unset keeps the deployment&apos;s behaviour (keys on, a key barges in, undeclared keys dropped) |
+| warm_transfer_config | [WarmTransferConfig](#ondewo.vtsi.WarmTransferConfig) |  | Configuration of the warm intro of a WARM transfer of this call (see <code>WarmTransferConfig</code>). Unset inherits the project default <code>VtsiProject.warm_transfer_defaults</code>; a <code>TransferCallRequest.warm_transfer_config</code> wins over it for that one transfer |
+| bot_transfer_config | [BotTransferConfig](#ondewo.vtsi.BotTransferConfig) |  | How the transfers the bot starts itself behave: a transfer the NLU agent or an LLM agent decides on during the conversation, not one a client asks for with <code>TransferCall</code> (see <code>BotTransferConfig</code>). Unset keeps the defaults: wait up to 5 s for the outcome, and keep the call with the bot when the transfer fails |
+
+
+
+
+
+
+<a name="ondewo.vtsi.WarmIntroRecord"></a>
+
+### WarmIntroRecord
+Audit of one warm intro, in <code>CallTransferRecord.warm_intro</code>. Output only. Holds NO intro text and NO decline reason text.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| intro_id | [string](#string) |  | Id of the intro: the participant id of the target&apos;s leg (the <code>participant_id</code> of the events) |
+| decision | [WarmIntroDecision](#ondewo.vtsi.WarmIntroDecision) |  | The target&apos;s decision |
+| decided_by | [WarmIntroDecidedBy](#ondewo.vtsi.WarmIntroDecidedBy) |  | How it was taken |
+| decline_reason_present | [bool](#bool) |  | Whether the target gave a reason for a decline (the reason itself never leaves the intro bot&apos;s NLU session); <code>false</code> also when <code>decline_reason_question</code> is <code>&quot;&quot;</code> |
+| intro_call_name | [string](#string) |  | The intro bot&apos;s call, labelled <code>{&quot;purpose&quot;: &quot;warm_intro&quot;}</code>. Empty when no intro bot answered |
+| ring_duration | [google.protobuf.Duration](#google.protobuf.Duration) |  | From the start of the ring to the target&apos;s answer |
+| intro_duration | [google.protobuf.Duration](#google.protobuf.Duration) |  | From the target&apos;s answer to the decision or the end of the intro |
+| text_source | [WarmIntroTextSource](#ondewo.vtsi.WarmIntroTextSource) |  | The text source actually requested (UNSPECIFIED resolved); see <code>text_fell_back</code> for what was spoken |
+| text_fell_back | [bool](#bool) |  | Whether the LLM summary could not be written (no LLM, failed, too slow, empty) and the built-in template was spoken instead |
+| cause | [string](#string) |  | Bounded kebab-case token naming why the intro ended or did not run, e.g. <code>declined</code>, <code>no-decision</code>, <code>voicemail-suspected</code>, <code>intro-timeout</code>, <code>target-hung-up</code>, <code>busy</code>, <code>no-answer</code>, <code>no-free-listener</code>, <code>prepare-failed</code>; empty on accept. New tokens may be added: treat an unknown one as a failure without a known cause |
+| notice_delivered | [bool](#bool) |  | Whether the caller&apos;s bot queued the outcome notice (decline / unreachable) for the caller. Only meaningful when a notice was owed (every decision but <code>WARM_INTRO_DECISION_ACCEPTED</code>); <code>false</code> there goes with <code>VTSI_EVENT_CALL_WARM_TRANSFER_OUTCOME_NOTICE_UNDELIVERED</code>: the caller may not have been told |
+| intro_started | [bool](#bool) |  | Whether the intro started (an intro bot answered). <code>false</code> with <code>WARM_INTRO_UNAVAILABLE_POLICY_CONNECT_WITHOUT_INTRO</code> means the target was joined without an intro; <code>cause</code> says why |
+
+
+
+
+
+
+<a name="ondewo.vtsi.WarmTransferConfig"></a>
+
+### WarmTransferConfig
+Warm intro of a WARM transfer: after the human target answered and before the target is joined, an ONDEWO bot (a free listener of the project, in an NLU session of its own) greets the target, confirms that a person is on the line, briefs them (who calls and why), asks whether they accept the call and, on a decline, asks what to tell the caller. Meanwhile the caller stays with the paused bot of the call and hears only what <code>caller_disclosure_message</code>, <code>caller_hold_message</code> and <code>caller_hold_music</code> configure (silence by default). On accept the caller hears <code>caller_accepted_message</code>, the target is joined and the bot leaves as in every WARM transfer; on a decline, no decision or an unreachable target the target is hung up and the call stays with the bot, which tells the caller (<code>caller_declined_message</code> / <code>caller_unreachable_message</code>) and goes on with the conversation.
+
+The conversation with the target, step by step, with the default settings:
+
+<pre>&#10;1. ready_question   &quot;... Ich habe einen Anruf für Sie. Sind Sie am Apparat? Sagen Sie ja oder drücken&#10;                    Sie 1.&quot;&#10;                    yes / key 1: go on; anything else: asked once more; no answer within decision_timeout_s or&#10;                    a second unclear answer: NO_DECISION (a mailbox is suspected)&#10;2. briefing + accept_question&#10;                    &quot;{caller_name} möchte mit Ihnen sprechen. Es geht um {topic}. Möchten Sie das Gespräch&#10;                    übernehmen? Ja oder 1, nein oder 2.&quot;&#10;                    yes / key 1: ACCEPTED; no / key 2: step 3; unclear: asked once more, then NO_DECISION&#10;3. decline_reason_question  &quot;Was darf ich dem Anrufer ausrichten?&quot;&#10;                    whatever the target says next is the reason; silence: a decline without a reason&#10;</pre>
+
+Levels: unset fields inherit, the most specific level winning per field (protobuf <code>MergeFrom</code>): <code>TransferCallRequest.warm_transfer_config</code> (one transfer) &gt; <code>VoiceInteractionConfig.warm_transfer_config</code> of the call (listener, caller, campaign, scheduled caller) &gt; <code>VtsiProject.warm_transfer_defaults</code> &gt; the built-in defaults documented at each field. The texts <code>ready_question</code>, <code>accept_question</code>, <code>decline_reason_question</code>, <code>caller_declined_message</code> and <code>caller_unreachable_message</code> have one more level between the project and the built-in text: the warm transfer settings of the ONDEWO NLU agent, in the intro&apos;s language. The built-in texts exist in German and English; any other language gets the English one. The deployment settings <code>ONDEWO_VTSI_WARM_TRANSFER_*</code> are not field defaults: they switch the feature on and off and govern how many listeners are kept free (below). A LISTENER&apos;s config applies to every inbound call that listener serves, a caller&apos;s, campaign&apos;s or scheduled caller&apos;s config to its own calls; a pooled persistent caller is only reused for a call with an identical configuration.
+
+Example: the project sets <code>warm_transfer_defaults { enabled: true caller_hold_message: &quot;Einen Moment bitte, ich kündige Sie an.&quot; }</code>; one campaign sets <code>warm_transfer_config { decision_timeout_s: 30 }</code>. A WARM transfer of that campaign then runs an intro with the project&apos;s hold message and a 30 s decision timeout, and every other field at its default.
+
+Requires the deployment switch <code>ONDEWO_VTSI_WARM_TRANSFER_ENABLED=true</code> (default <code>false</code>); otherwise an explicit <code>enabled=true</code> is refused with <code>FAILED_PRECONDITION</code> <code>reason=warm-intro-disabled</code>, at every level (also on <code>UpdateVtsiProject</code>), and a value stored before the switch was turned off is ignored: every WARM transfer behaves exactly as before 9.5.0. <code>VtsiProject.feature_availability.warm_intro</code> says up front whether warm intros can run in a project. Fields marked <i>phase B</i> (<code>intro_text_source = WARM_INTRO_TEXT_SOURCE_LLM_SUMMARY</code>, <code>caller_hold_music = true</code>, a non-empty <code>llm_ccai_service_name</code>) are refused with <code>FAILED_PRECONDITION</code> <code>reason=phase-b-not-enabled</code> while the deployment has not enabled phase B (<code>ONDEWO_VTSI_WARM_TRANSFER_PHASE_B</code>, <code>VtsiProject.feature_availability.warm_intro_phase_b</code>).
+
+A WARM transfer with an enabled intro is refused before anything rings when the target is not a person (<code>INVALID_ARGUMENT</code> <code>reason=warm-intro-target-not-human</code>: only a phone number or a softphone account can be briefed) and with <code>FAILED_PRECONDITION</code> when in-call control is not configured (<code>ONDEWO_VTSI_CALL_CONTROL_KEY</code>, <code>reason=call-control-disabled</code>), the call has no live NLU session (<code>no-nlu-session</code>), the project has no listener to spare (<code>warm-intro-needs-listener</code>), a listener the intro may reach uses another NLU project than the call (<code>warm-intro-cross-project</code>) or the call cannot tell the caller the outcome (<code>warm-intro-notice-unsupported</code>: an older component, or a listener or pooled caller deployed before warm intros were switched on in the deployment; such a container refuses warm intros until it is redeployed). What can only fail once the transfer runs (no listener free at that moment, the NLU agent has warm intros switched off, the intro could not be prepared within <code>ONDEWO_VTSI_WARM_TRANSFER_PREPARE_TIMEOUT_S</code>, default 6 s) makes the intro unavailable, and <code>on_intro_unavailable</code> decides.
+
+Texts are spoken by text-to-speech: what the target hears in the voice and language of the intro bot, what the caller hears (<code>caller_disclosure_message</code>, <code>caller_hold_message</code>, <code>caller_accepted_message</code>) in the voice and language of the call. The placeholders are <code>{project}</code>, <code>{caller_name}</code>, <code>{callee_name}</code>, <code>{topic}</code>, <code>{summary}</code> and <code>{reason}</code>, where a field lists them; any other placeholder is refused with <code>INVALID_ARGUMENT</code> <code>reason=unknown-placeholder</code>. A text must not contain SIP markup (<code>&lt;SIP:</code>): refused with <code>INVALID_ARGUMENT</code> <code>reason=sip-markup</code>. No text of an intro (the briefing, the decline reason) is ever stored by VTSI, logged, sent in an event or a SIP header: it lives only in the intro bot&apos;s NLU session.
+
+Every scalar is <code>optional</code>: unset inherits, a set value (also <code>&quot;&quot;</code> or <code>0</code>) is that level&apos;s value. Values outside a documented range are refused with <code>INVALID_ARGUMENT</code> (<code>reason=out-of-range</code>, <code>text-too-long</code>, ...), naming the field.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| enabled | [bool](#bool) | optional | Master switch of the warm intro: <code>true</code> turns every WARM transfer on this level into a WARM transfer with an intro. Unset at every level means <code>false</code>: the target is joined without an intro, as before 9.5.0. Only a WARM transfer gets an intro. <code>enabled=true</code> needs <code>ONDEWO_VTSI_WARM_TRANSFER_ENABLED=true</code> in the deployment, else <code>FAILED_PRECONDITION</code> <code>reason=warm-intro-disabled</code>. Set <code>false</code> on a <code>TransferCallRequest</code> to skip the intro for that one transfer while the project or the call enables it |
+| intro_prompt | [string](#string) | optional | With <code>WARM_INTRO_TEXT_SOURCE_TEMPLATE</code>: the briefing the target hears after the <code>ready_question</code>, with the placeholders <code>{caller_name}</code>, <code>{callee_name}</code>, and <code>{topic}</code> (what the call&apos;s NLU session knows of the caller and the topic; a value that is not known renders empty, an unknown caller as &quot;Ein Anrufer&quot; / &quot;A caller&quot;). <code>{summary}</code> is accepted but always renders empty with a TEMPLATE: only an LLM summary writes one. Unset or empty: the built-in template, (de) &quot;{caller_name} möchte mit Ihnen sprechen. Es geht um {topic}.&quot; (without the second sentence when no topic is known). Example: &quot;{caller_name} ruft wegen {topic} an.&quot; With <code>WARM_INTRO_TEXT_SOURCE_LLM_SUMMARY</code> (<i>phase B</i>): the instruction to the LLM that writes the briefing from the call so far; unset or empty, a built-in instruction asks for at most two short sentences on who calls and why. The briefing spoken is capped at 600 characters. At most 4000 characters, else <code>INVALID_ARGUMENT</code> |
+| intro_text_source | [WarmIntroTextSource](#ondewo.vtsi.WarmIntroTextSource) |  | How the briefing is produced. <code>WARM_INTRO_TEXT_SOURCE_UNSPECIFIED</code> (default) means <code>WARM_INTRO_TEXT_SOURCE_LLM_SUMMARY</code> when the deployment has enabled phase B, else <code>WARM_INTRO_TEXT_SOURCE_TEMPLATE</code>. An LLM summary that cannot be written (the project has no LLM service, the LLM fails, is too slow or answers nothing) falls back to the built-in template, and <code>WarmIntroRecord.text_fell_back</code> says so. An explicit <code>WARM_INTRO_TEXT_SOURCE_LLM_SUMMARY</code> is <i>phase B</i>: refused with <code>FAILED_PRECONDITION</code> <code>reason=phase-b-not-enabled</code> while the deployment has not enabled phase B |
+| ready_question | [string](#string) | optional | The first sentence the target hears, before anything about the caller: it carries no personal data, so a mailbox that answers records nothing about the caller. Placeholder <code>{project}</code> (the project&apos;s display name). Unset or empty: the NLU agent&apos;s text, else the built-in one, (de) &quot;Hier ist der digitale Assistent von {project}. Ich habe einen Anruf für Sie. Sind Sie am Apparat? Sagen Sie ja oder drücken Sie 1.&quot; (the effective <code>accept_dtmf</code> in place of 1). A configured text should name the accept key itself. At most 1000 characters |
+| confirm_human_before_intro | [bool](#bool) | optional | Whether the briefing is spoken only after the target confirmed being there, by saying yes or pressing <code>accept_dtmf</code> at the <code>ready_question</code>. Default <code>true</code>: the mailbox guard, so a voicemail that answers never records the briefing; an intro whose <code>ready_question</code> gets no yes ends with <code>WARM_INTRO_DECISION_NO_DECISION</code> (cause <code>voicemail-suspected</code>). <code>false</code> skips the <code>ready_question</code>: the target hears the briefing and the <code>accept_question</code> at once, which is faster but lets a mailbox record the briefing |
+| accept_question | [string](#string) | optional | The question after the briefing. Unset or empty: the NLU agent&apos;s text, else the built-in one, (de) &quot;Möchten Sie das Gespräch übernehmen? Ja oder 1, nein oder 2.&quot; (the effective <code>accept_dtmf</code> / <code>decline_dtmf</code> in place of 1 / 2). A configured text should name the keys itself. An answer that is neither yes nor no is asked once more, a second one ends the intro with <code>WARM_INTRO_DECISION_NO_DECISION</code>. At most 1000 characters |
+| decline_reason_question | [string](#string) | optional | Asked after a decline, to learn what to tell the caller. Unset: the NLU agent&apos;s text, else the built-in one, (de) &quot;Was darf ich dem Anrufer ausrichten?&quot;, (en) &quot;What may I tell the caller?&quot;. <code>&quot;&quot;</code> means: do not ask; the intro bot thanks the target (&quot;Danke, ich richte es aus.&quot;) and hangs up, and the caller hears the decline without a reason. Whatever the target says next is the reason (a key press gives none; no answer within <code>decision_timeout_s</code> is a decline without a reason). The reason is relayed to the caller only through the bot&apos;s NLU (normalised: SIP markup removed, at most 300 characters, digit runs of 12 or more masked); VTSI never receives it. At most 1000 characters |
+| caller_declined_message | [string](#string) | optional | What the caller hears after a decline, placeholders <code>{callee_name}</code> and <code>{reason}</code>. Unset or empty: the NLU agent&apos;s text, else the built-in one, (de) &quot;{callee_name} kann das Gespräch gerade nicht übernehmen und lässt ausrichten: {reason}&quot;, or &quot;{callee_name} kann das Gespräch gerade nicht übernehmen.&quot; when the target gave no reason. A configured text that names <code>{reason}</code> is used only when a reason was given (else the built-in text without a reason is spoken); one without <code>{reason}</code> is always used. An unknown target is named &quot;Die gewünschte Person&quot; / &quot;The person you asked for&quot;. At most 1000 characters |
+| caller_unreachable_message | [string](#string) | optional | What the caller hears when the target was busy, did not answer, gave no decision, hung up during the intro, or the intro could not run with <code>WARM_INTRO_UNAVAILABLE_POLICY_RETURN_TO_CALLER</code>. Placeholder <code>{callee_name}</code>. Unset or empty: the NLU agent&apos;s text, else the built-in one, (de) &quot;{callee_name} ist gerade nicht erreichbar.&quot;, (en) &quot;{callee_name} cannot be reached right now.&quot; At most 1000 characters |
+| accept_dtmf | [string](#string) | optional | The key the target presses to accept, which also answers the <code>ready_question</code>. Default <code>1</code>; exactly one of <code>0-9 * #</code>, else <code>INVALID_ARGUMENT</code> <code>reason=invalid-dtmf-key</code>. A key is decisive at once; speech (&quot;ja&quot;, &quot;yes&quot;, the NLU agent&apos;s extra phrases) works as well |
+| decline_dtmf | [string](#string) | optional | The key the target presses to decline. Default <code>2</code>; exactly one of <code>0-9 * #</code> and different from the effective <code>accept_dtmf</code>: equal keys on one level, or after inheritance when the transfer starts (e.g. the project sets <code>accept_dtmf=&quot;2&quot;</code> and nothing overrides the default <code>decline_dtmf</code>), are refused with <code>INVALID_ARGUMENT</code> <code>reason=dtmf-keys-equal</code> |
+| decision_timeout_s | [uint32](#uint32) | optional | Seconds the target has to answer each question (<code>ready_question</code>, <code>accept_question</code>, <code>decline_reason_question</code>), counted from the moment the question is asked plus the time it takes to speak. No answer in time ends the intro: <code>WARM_INTRO_DECISION_NO_DECISION</code> at the first two questions, a decline without a reason at the third. Default 20, valid range 5 - 60 |
+| max_intro_duration_s | [uint32](#uint32) | optional | Hard cap in seconds from the moment the target answered the call to the decision, whatever the questions do. Past it the intro bot is hung up and the intro ends with <code>WARM_INTRO_DECISION_NO_DECISION</code> (cause <code>intro-timeout</code>). Default 90, valid range 30 - 300. The caller waits at most the ring time plus this |
+| callee_display_name | [string](#string) | optional | Who the target is, spoken as <code>{callee_name}</code> to the target and to the caller, e.g. &quot;Frau Berger, Buchhaltung&quot;. Unset or empty: the target softphone account&apos;s <code>display_name</code>, then the target&apos;s entry in <code>VtsiProject.transfer_target_directory</code>, else no name (the texts then use a name-less wording). At most 128 characters. Meaningful per transfer only: set it on the <code>TransferCallRequest</code>, or let the directory name every target |
+| callee_description | [string](#string) | optional | The target&apos;s role and context, handed to the briefing (LLM_SUMMARY). Unset or empty: the target softphone account&apos;s <code>description</code>, then the target&apos;s entry in <code>VtsiProject.transfer_target_directory</code>. At most 512 characters. Meaningful per transfer only |
+| on_intro_unavailable | [WarmIntroUnavailablePolicy](#ondewo.vtsi.WarmIntroUnavailablePolicy) |  | What happens when the intro cannot run although the transfer was accepted: no listener free at that moment, the NLU agent has warm intros switched off, or the intro could not be prepared in time. Not consulted for the refusals before anything rings (see the message). <code>WARM_INTRO_UNAVAILABLE_POLICY_UNSPECIFIED</code> (default) means <code>WARM_INTRO_UNAVAILABLE_POLICY_CONNECT_WITHOUT_INTRO</code>; choose <code>WARM_INTRO_UNAVAILABLE_POLICY_RETURN_TO_CALLER</code> when a target must never be joined unannounced |
+| apply_to_bot_transfers | [bool](#bool) | optional | Whether the bot&apos;s OWN transfers to a person (a transfer or human handover the NLU answer asks for, to a phone number or a softphone account) get a warm intro too: the bot does not send the transfer itself but hands it to VTSI, which runs it as a WARM transfer with an intro. Only when <code>enabled</code> is effectively <code>true</code> and <code>ONDEWO_VTSI_CALL_CONTROL_KEY</code> is set; any other bot transfer is sent exactly as the bot asked. Default <code>false</code>. Valid on the call and project levels; set on a <code>TransferCallRequest</code> it is refused with <code>INVALID_ARGUMENT</code> <code>reason=field-not-valid-on-level</code> |
+| caller_hold_message | [string](#string) | optional | Spoken to the caller while the intro runs, after <code>caller_disclosure_message</code>, e.g. &quot;Einen Moment bitte, ich verbinde Sie.&quot; <code>&quot;&quot;</code> or unset: none (silence, or the hold music). Repeated every <code>caller_reassure_interval_s</code>. At most 1000 characters |
+| caller_hold_music | [bool](#bool) | optional | <i>Phase B</i>: music on hold for the caller between the hold messages while the intro runs. Default <code>false</code> (silence). <code>true</code> is refused with <code>FAILED_PRECONDITION</code> <code>reason=phase-b-not-enabled</code> while the deployment has not enabled phase B |
+| caller_reassure_interval_s | [uint32](#uint32) | optional | Repeat <code>caller_hold_message</code> while the intro runs, with N seconds of silence between two repetitions. <code>0</code> (default): it is spoken once. Valid: 0 or 15 - 120, e.g. 20 to reassure a waiting caller about every 20 seconds. Without a <code>caller_hold_message</code> it has no effect |
+| llm_ccai_service_name | [string](#string) | optional | <i>Phase B</i>: the resource name of the LLM service of the ONDEWO NLU project that writes the briefing of an LLM_SUMMARY intro (and decides a spoken answer to its <code>accept_question</code> that the built-in phrases leave unclear). Empty (default): the NLU agent&apos;s warm transfer setting, else the project&apos;s first LLM service of the intro&apos;s language. A name the project has no LLM service of for that language means no LLM: the built-in template is spoken (<code>WarmIntroRecord.text_fell_back</code>). A non-empty value is refused with <code>FAILED_PRECONDITION</code> <code>reason=phase-b-not-enabled</code> while the deployment has not enabled phase B |
+| caller_disclosure_message | [string](#string) | optional | Spoken to the caller FIRST when the intro starts, e.g. that the call is being announced to the target: &quot;Ich kündige Sie jetzt bei der Kollegin an.&quot; Default empty: none. At most 1000 characters |
+| caller_accepted_message | [string](#string) | optional | Spoken to the caller after the target accepted and before the target is joined, placeholder <code>{callee_name}</code>, e.g. &quot;Ich verbinde Sie jetzt mit {callee_name}.&quot; The target does not hear it; the join waits until it has been spoken, at most <code>ONDEWO_VTSI_WARM_TRANSFER_ACCEPTED_CLIP_MAX_S</code> (default 6 s). Default empty: none, the target is joined at once. At most 1000 characters |
+| store_intro_audio | [bool](#bool) | optional | Whether the intro bot&apos;s NLU session may store the intro audio (the target&apos;s voice and the bot&apos;s). Default <code>false</code>. This version validates and inherits the field but does not act on it yet: setting it to <code>true</code> changes nothing |
+| intro_listener_names | [string](#string) | repeated | Project level only: listeners (<pre><code>projects/&lt;project_uuid&gt;/listeners/&lt;listener_uuid&gt;</code></pre>) reserved as intro bots. Empty (default): any free listener of the project takes the intro, but only while more than <code>ONDEWO_VTSI_WARM_TRANSFER_RESERVED_LISTENERS</code> (default 1) listeners are ready, so customer calls keep that many. Listed: only these listeners take intros, and they no longer answer customer calls (no reserve is kept); a project whose listed listeners are none of them deployed refuses an intro with <code>FAILED_PRECONDITION</code> <code>reason=warm-intro-needs-listener</code>. At most 50 distinct listeners of this project; set on another level it is refused with <code>INVALID_ARGUMENT</code> |
 
 
 
@@ -21448,56 +23318,110 @@ turn detection, interruption (barge-in) handling and response timing
 <a name="ondewo.vtsi.AnsweringMachineDetectionConfig.AmdAction"></a>
 
 ### AnsweringMachineDetectionConfig.AmdAction
-What to do once a non-human verdict is reached
+What the call does once a verdict is reached that is not a person
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
-| AMD_ACTION_UNSPECIFIED | 0 | Unspecified action defaults to HANG_UP |
-| HANG_UP | 1 | Hang up at once on a non-human verdict whose per-verdict hang-up switch is on (an answering machine is always hung up on) (default) |
-| DETECT_ONLY | 2 | Only detect and record the verdict, never hang up: OUTGOING_CALL_ANSWERING_MACHINE_DETECTED is still set, then the far end is treated as a person and the call continues with the greeting and ends normally (shadow mode to calibrate the detection before enabling HANG_UP) |
-| LEAVE_VOICE_MESSAGE | 3 | Leave a voice message on a hang-up-eligible verdict, then hang up: the fulfillment of voice_message_intent is spoken once after the beep (or after the end of the machine greeting), and the call is hung up when it finished playing or when voice_message_timeout_ms elapsed, whichever comes first. A FAX verdict never gets a voice message; it is hung up on when hang_up_on_fax is on. See the compliance note above before enabling it |
+| AMD_ACTION_UNSPECIFIED | 0 | Not set explicitly. As a value of <code>action</code> it selects the built-in default <code>HANG_UP</code>; leave <code>action</code> unset instead to inherit the deployment setting <code>ONDEWO_VTSI_AMD_ACTION</code> |
+| HANG_UP | 1 | Hang up at once on an answering machine, and on a fax, a network announcement, an IVR or a call screening assistant whose <code>hang_up_on_*</code> switch is on (default). The bot says nothing before the hangup |
+| DETECT_ONLY | 2 | Shadow mode: detect and report the verdict, never hang up. <code>OUTGOING_CALL_ANSWERING_MACHINE_DETECTED</code> is still set for a verdict that would hang up, then the far end is treated as a person: the call continues with the greeting and ends normally. Use it to measure how the detection would decide on real calls before switching to <code>HANG_UP</code> |
+| LEAVE_VOICE_MESSAGE | 3 | Leave a voice message on an answering machine, then hang up. Only a MACHINE verdict gets a message: a fax, a network announcement, an IVR or a call screening assistant is not a mailbox and is hung up on at once, without a message, when its <code>hang_up_on_*</code> switch is on. <p>The fulfillment of <code>voice_message_intent</code> is prepared at the verdict and spoken once, when the first of these happens: the beep of the mailbox ended, the greeting ended in silence, or <code>voice_message_max_beep_wait_ms</code> passed. The call is hung up when the message finished playing or when <code>voice_message_timeout_ms</code> after the verdict elapsed, whichever comes first. If the NLU fails, no apology is spoken onto the mailbox. The voice message intent is triggered on the call&apos;s NLU session at the verdict, also when the machine hangs up before the message is played. See the compliance note above before enabling it</p> |
 
 
 
 <a name="ondewo.vtsi.AnsweringMachineDetectionConfig.AmdSensitivity"></a>
 
 ### AnsweringMachineDetectionConfig.AmdSensitivity
-Sensitivity of the detection: selects the enabled detection rules and their internal thresholds
+How readily the detection decides that a machine answered. It selects which detection rules may hang up; the timing fields below are not changed by it. Whatever the sensitivity, a person-like answer, silence and an undecided call are never hung up on
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
-| AMD_SENSITIVITY_UNSPECIFIED | 0 | Unspecified sensitivity defaults to LOW |
-| LOW | 1 | Most conservative towards people: only strong machine evidence leads to a machine verdict (default) |
-| MEDIUM | 2 | Balanced between missed machines and people classified as machines |
-| HIGH | 3 | Most aggressive: detects more machines at a higher risk of hanging up on a person |
+| AMD_SENSITIVITY_UNSPECIFIED | 0 | Not set explicitly. As a value of <code>sensitivity</code> it selects the built-in default <code>LOW</code>; leave <code>sensitivity</code> unset instead to inherit the deployment setting <code>ONDEWO_VTSI_AMD_SENSITIVITY</code> |
+| LOW | 1 | Most conservative towards people (default): a machine verdict needs one piece of strong evidence on its own, e.g. a clear mailbox beep or a mailbox phrase such as &quot;leave a message after the beep&quot;. Fewest people hung up on; some machines are missed and greeted |
+| MEDIUM | 2 | Balanced: in addition, a long greeting together with a weaker machine phrase is enough |
+| HIGH | 3 | Most aggressive: in addition, a long greeting together with a weaker beep is enough. Detects the most machines, at the highest risk of hanging up on a person |
 
 
 
 <a name="ondewo.vtsi.TurnDetectionConfig.TurnDetectionMode"></a>
 
 ### TurnDetectionConfig.TurnDetectionMode
-Mode of the turn detection
+How the end of the caller&apos;s turn is detected
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
-| TURN_DETECTION_MODE_UNSPECIFIED | 0 | Unspecified turn detection mode defaults to SEMANTIC_MODEL |
-| VAD | 1 | Turn detection based on voice activity detection, i.e. pauses in the caller audio (fallback mode) |
-| SEMANTIC_MODEL | 2 | Turn detection based on a semantic (LLM) turn detection model of the speech-to-text service (default) |
-| AUDIO_MODEL | 3 | Turn detection based on an audio-native turn detection model |
+| TURN_DETECTION_MODE_UNSPECIFIED | 0 | No mode chosen: the speech-to-text side is configured as for <code>SEMANTIC_MODEL</code> (its turn detection model is used where the deployment provides one), and the interruption rules follow what the call actually got: those of <code>SEMANTIC_MODEL</code> when a turn detection model is active for the call, those of <code>VAD</code> otherwise. Every field of this message is valid with it |
+| VAD | 1 | The turn ends on silence alone: the speech-to-text service commits a final transcription once the caller was silent for its minimum silence (<code>min_endpointing_delay_seconds</code>). VTSI asks no turn detection model, not even a deployment-wide one; a turn detection block already in the call&apos;s <code>S2tVtsiConfig.s2t_transcribe_request_config</code> is passed on unchanged, so remove it there as well. With interruptions enabled, any caller speech that lasts the minimum interruption duration interrupts the bot. The fields read only by a turn detection model are refused with this mode |
+| SEMANTIC_MODEL | 2 | The speech-to-text service asks a turn detection model whether the words so far are a finished turn, so that a caller who pauses mid-sentence keeps the turn. The model must be provided by the deployment (a turn detection endpoint configured with <code>ONDEWO_VTSI_S2T_TURN_DETECTION_BASE_URL</code>, an audio Smart Turn model, or a turn detection block in the call&apos;s <code>S2tVtsiConfig.s2t_transcribe_request_config</code>); without one the call keeps silence-based endpointing and only the interruption rules below apply. With interruptions enabled, a final transcription with at least one meaningful word interrupts the bot, and a partial transcription needs <code>InterruptionHandlingConfig.min_interruption_words</code>, so a short &quot;mhm&quot; does not stop the bot |
+| AUDIO_MODEL | 3 | Reserved for an audio-native turn detection model run by the speech-to-speech service on the caller audio. The released speech-to-speech service does not run such a model yet: a call in this mode ends its turns on the speech-to-text silence detection, as with <code>VAD</code>, and applies the interruption rules of <code>SEMANTIC_MODEL</code>. The fields read only by a turn detection model are refused with this mode. To use an audio turn model today, choose <code>SEMANTIC_MODEL</code> with a Smart Turn model in <code>semantic_model_name</code> |
 
 
 
 <a name="ondewo.vtsi.TurnDetectionConfig.TurnEagerness"></a>
 
 ### TurnDetectionConfig.TurnEagerness
-Eagerness of the turn detection
+How eagerly the bot takes the turn
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
-| TURN_EAGERNESS_UNSPECIFIED | 0 | Unspecified turn eagerness defaults to NORMAL |
-| PATIENT | 1 | Patient turn taking: scales the endpointing delays by a factor of 1.7 |
-| NORMAL | 2 | Normal turn taking: keeps the endpointing delays unchanged (factor 1.0) |
-| EAGER | 3 | Eager turn taking: scales the endpointing delays by a factor of 0.6 |
+| TURN_EAGERNESS_UNSPECIFIED | 0 | No eagerness chosen: the same as <code>NORMAL</code> |
+| PATIENT | 1 | Patient turn taking, e.g. for collecting structured information: both endpointing delays are multiplied by 1.7 |
+| NORMAL | 2 | Normal turn taking: both endpointing delays are used as set (factor 1.0) |
+| EAGER | 3 | Eager turn taking, for quick exchanges: both endpointing delays are multiplied by 0.6 |
+
+
+
+<a name="ondewo.vtsi.WarmIntroDecidedBy"></a>
+
+### WarmIntroDecidedBy
+How the decision of a warm intro was taken
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| WARM_INTRO_DECIDED_BY_UNSPECIFIED | 0 | Not decided |
+| WARM_INTRO_DECIDED_BY_DTMF | 1 | A key (<code>accept_dtmf</code> / <code>decline_dtmf</code>) |
+| WARM_INTRO_DECIDED_BY_SPEECH | 2 | A spoken answer |
+| WARM_INTRO_DECIDED_BY_TIMEOUT | 3 | No answer within <code>decision_timeout_s</code> / <code>max_intro_duration_s</code> |
+
+
+
+<a name="ondewo.vtsi.WarmIntroDecision"></a>
+
+### WarmIntroDecision
+The target&apos;s decision in a warm intro
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| WARM_INTRO_DECISION_UNSPECIFIED | 0 | No decision: the intro still runs, it never started, the target never answered or hung up before deciding |
+| WARM_INTRO_DECISION_ACCEPTED | 1 | The target accepted and was joined; the bot leaves the call |
+| WARM_INTRO_DECISION_DECLINED | 2 | The target declined and was hung up; the call stays with the bot, which tells the caller <code>caller_declined_message</code> |
+| WARM_INTRO_DECISION_NO_DECISION | 3 | The target answered but gave no decision: no answer within <code>decision_timeout_s</code> or <code>max_intro_duration_s</code>, two unclear answers, or no yes to the <code>ready_question</code> (also a mailbox that answered). The call stays with the bot, which tells the caller <code>caller_unreachable_message</code> |
+
+
+
+<a name="ondewo.vtsi.WarmIntroTextSource"></a>
+
+### WarmIntroTextSource
+How the briefing of a warm intro is produced
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| WARM_INTRO_TEXT_SOURCE_UNSPECIFIED | 0 | Chosen by the deployment: <code>WARM_INTRO_TEXT_SOURCE_LLM_SUMMARY</code> with phase B enabled, else <code>WARM_INTRO_TEXT_SOURCE_TEMPLATE</code> (see <code>WarmTransferConfig.intro_text_source</code>) |
+| WARM_INTRO_TEXT_SOURCE_TEMPLATE | 1 | <code>WarmTransferConfig.intro_prompt</code> as a template with placeholders, else the built-in template. Predictable wording, no LLM |
+| WARM_INTRO_TEXT_SOURCE_LLM_SUMMARY | 2 | <i>Phase B</i>: an LLM summary of the call so far, instructed by <code>WarmTransferConfig.intro_prompt</code>; the built-in template when no summary can be written (<code>WarmIntroRecord.text_fell_back</code>) |
+
+
+
+<a name="ondewo.vtsi.WarmIntroUnavailablePolicy"></a>
+
+### WarmIntroUnavailablePolicy
+What a WARM transfer does when its warm intro cannot run
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| WARM_INTRO_UNAVAILABLE_POLICY_UNSPECIFIED | 0 | Same as <code>WARM_INTRO_UNAVAILABLE_POLICY_CONNECT_WITHOUT_INTRO</code> |
+| WARM_INTRO_UNAVAILABLE_POLICY_CONNECT_WITHOUT_INTRO | 1 | Ring the target and join them directly, as a WARM transfer without an intro (<code>WarmIntroRecord.intro_started = false</code>, <code>cause</code> says why). The caller still reaches a person; the target is not briefed |
+| WARM_INTRO_UNAVAILABLE_POLICY_RETURN_TO_CALLER | 2 | Hang up the target (or ring nothing) and keep the call with the bot, which tells the caller <code>caller_unreachable_message</code> (<code>TRANSFER_OUTCOME_INTRO_UNAVAILABLE</code>) and goes on with the conversation |
 
 
  <!-- end enums -->
@@ -21524,7 +23448,7 @@ The request message for <a href="index.html#ondewo.vtsi.Calls.AddCallersToCampai
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | vtsi_project_name | [string](#string) |  | VTSI project of the callers and the campaign. The format is: <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
-| caller_requests | [StartCallerRequest](#ondewo.vtsi.StartCallerRequest) | repeated | Callers to add, at least one. The project&apos;s caller limit is checked per started call, not for the request. |
+| caller_requests | [StartCallerRequest](#ondewo.vtsi.StartCallerRequest) | repeated | Callers to add, at least one. The project&apos;s caller limit is checked per started call, not for the request. <p>Each entry is one campaign call. Its configuration is merged OVER the campaign&apos;s call defaults (<code>Campaign.campaign_common_services_config</code> / <code>campaign_sip_caller_config</code>), the entry&apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective configuration must be one a <code>StartCallerRequest</code> would be accepted with. The campaign defaults are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see <code>Campaign.campaign_sip_caller_config</code>). A field set neither by the entry nor by the campaign inherits the deployment-wide <code>ONDEWO_VTSI_*</code> setting, otherwise the built-in default. Example: set <code>voice_interaction_config</code> once in the campaign&apos;s defaults to give every call of the campaign the same turn taking, and set only <code>sip_caller_config.callee_id</code> per entry. Campaign calls are served by pooled callers like <code>StartCaller</code> requests with the same effective configuration.</p> |
 | campaign_assignment | [CampaignAssignment](#ondewo.vtsi.CampaignAssignment) |  | Required. Which campaign, and whether it starts dialling. |
 | idempotency_key | [string](#string) |  | Optional client idempotency key: at most 255 printable ASCII characters, no whitespace; empty means no deduplication. A retry carrying the same key returns the response of the first successful attempt instead of running the request a second time, whichever server replica it reaches, for as long as the server retains the key (24 hours by default). The key is scoped to the VTSI project and to this RPC. Reusing a key with a different request is refused with <code>INVALID_ARGUMENT</code>. A retry that arrives while the first attempt is still running is answered <code>ABORTED</code> and may be retried later. A first attempt that fails stores nothing, so a retry after a failure runs the request again. A replayed response carries no <code>common_services_config</code>: the server keeps no second copy of the credentials it holds. To make a single caller or listener idempotent, send it as a batch of one. |
 
@@ -21553,14 +23477,13 @@ The response message for <a href="index.html#ondewo.vtsi.Calls.AddCallersToCampa
 <a name="ondewo.vtsi.AddScheduledCallersToCampaignRequest"></a>
 
 ### AddScheduledCallersToCampaignRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign">Calls.AddScheduledCallersToCampaign</a>.
+The request message for <a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign">Calls.AddScheduledCallersToCampaign</a>.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | vtsi_project_name | [string](#string) |  | VTSI project of the scheduled callers and the campaign. The format is: <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
-| scheduled_caller_requests | [StartScheduledCallerRequest](#ondewo.vtsi.StartScheduledCallerRequest) | repeated | Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with <code>CancelScheduledCaller</code> only while its campaign call has no attempt dispatching or in progress. |
+| scheduled_caller_requests | [StartScheduledCallerRequest](#ondewo.vtsi.StartScheduledCallerRequest) | repeated | Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with <code>CancelScheduledCaller</code> only while its campaign call has no attempt dispatching or in progress. <p>Each entry&apos;s configuration (<code>request</code>) is merged over the campaign&apos;s call defaults at every dispatch, exactly as for <code>AddCallersToCampaignRequest.caller_requests</code>, and applies to that entry&apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.</p> |
 | campaign_assignment | [CampaignAssignment](#ondewo.vtsi.CampaignAssignment) |  | Required. Which campaign, and whether it starts dialling. |
 | idempotency_key | [string](#string) |  | Optional client idempotency key: at most 255 printable ASCII characters, no whitespace; empty means no deduplication. A retry carrying the same key returns the response of the first successful attempt instead of running the request a second time, whichever server replica it reaches, for as long as the server retains the key (24 hours by default). The key is scoped to the VTSI project and to this RPC. Reusing a key with a different request is refused with <code>INVALID_ARGUMENT</code>. A retry that arrives while the first attempt is still running is answered <code>ABORTED</code> and may be retried later. A first attempt that fails stores nothing, so a retry after a failure runs the request again. A replayed response carries no <code>common_services_config</code>: the server keeps no second copy of the credentials it holds. To make a single caller or listener idempotent, send it as a batch of one. |
 
@@ -21572,8 +23495,7 @@ The request message for
 <a name="ondewo.vtsi.AddScheduledCallersToCampaignResponse"></a>
 
 ### AddScheduledCallersToCampaignResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign">Calls.AddScheduledCallersToCampaign</a>.
+The response message for <a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign">Calls.AddScheduledCallersToCampaign</a>.
 
 
 | Field | Type | Label | Description |
@@ -21610,8 +23532,7 @@ Status of ondewo-sip instance
 <a name="ondewo.vtsi.AmdVerdictCount"></a>
 
 ### AmdVerdictCount
-Number of calls with one answering machine detection verdict, an entry of
-<code>CallStatistics.amd_verdict_counts</code>.
+Number of calls with one answering machine detection verdict, an entry of <code>CallStatistics.amd_verdict_counts</code>.
 
 
 | Field | Type | Label | Description |
@@ -21642,9 +23563,7 @@ Asterisk configuration
 <a name="ondewo.vtsi.Call"></a>
 
 ### Call
-A call of a listener or caller: one record per call, kept after the call ended. Every field is output only
-except <code>labels</code> (see <code>UpdateCall</code>). The WAITING record of a persistent listener or pooled
-caller (status <code>NO_ONGOING_CALL</code>, not active, no start time) is a <code>Call</code> too.
+A call of a listener or caller: one record per call, kept after the call ended. Every field is output only except <code>labels</code> (see <code>UpdateCall</code>). The WAITING record of a persistent listener or pooled caller (status <code>NO_ONGOING_CALL</code>, not active, no start time) is a <code>Call</code> too.
 
 
 | Field | Type | Label | Description |
@@ -21675,6 +23594,10 @@ caller (status <code>NO_ONGOING_CALL</code>, not active, no start time) is a <co
 | last_transfer | [CallTransferRecord](#ondewo.vtsi.CallTransferRecord) |  | The last transfer attempt of the call; unset if there was none. Set in the SHALLOW and FULL views |
 | sip_call_id | [string](#string) |  | Identifier the call&apos;s SIP container minted for the call (<code>ondewo.sip.SipStatus.call_id</code>). Empty until the call was identified; call control requests are refused (<code>call-not-yet-identified</code>) until then. Set in the SHALLOW and FULL views |
 | labels | [Call.LabelsEntry](#ondewo.vtsi.Call.LabelsEntry) | repeated | Client-defined descriptive labels of the call, e.g. <code>{"ticket": "4711", "outcome": "callback"}</code>. Empty until a client sets them; the server never sets or interprets them. Written ONLY by <code>UpdateCall</code> / <code>UpdateCalls</code> with the <code>update_mask</code> path <code>labels</code>, which REPLACES the whole map (an empty map clears it); a path below it (e.g. <code>labels.ticket</code>) is rejected. Bounds, each refused with <code>INVALID_ARGUMENT</code> naming the label: at most 64 entries; a key of 1 to 63 characters of <pre><code>[a-z0-9_.-]</code></pre>, starting with a letter; a value of at most 256 characters. These are exactly the bounds of <code>SoftphoneAccount.labels</code>. Stored with the call record, so they survive the end of the call and are kept as long as the record. The waiting call of a persistent listener or pooled caller (status <code>NO_ONGOING_CALL</code>, not active) cannot be labelled: <code>FAILED_PRECONDITION</code> with <code>reason=call-not-started</code>. This is the only mutable field of a <code>Call</code>: it exists so that a call can be annotated without anything about the live call being changed. Set in the SHALLOW and FULL views. |
+| ivr_menu_display_name | [string](#string) |  | Output only. The display name of the IVR menu the caller came through before the bot took the call (from <code>X-ondewo-ivr-menu</code>); empty when the call did not pass an IVR menu. Set in the SHALLOW and FULL views |
+| ivr_path | [string](#string) |  | Output only. The option labels the caller took through the IVR menus, e.g. <code>main:1&gt;billing:2</code> (from <code>X-ondewo-ivr-path</code>, at most 256 characters); empty when the call did not pass an IVR menu. Set in the SHALLOW and FULL views |
+| ivr_menu_name | [string](#string) |  | Output only. Resource name of the IVR menu that handled the call&apos;s IVR leg, i.e. the menu <code>ivr_menu_display_name</code> names, so a client can find the menu by id instead of by its label. The format is: <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;</code></pre> Empty when the call did not pass an IVR menu. Set in the SHALLOW and FULL views |
+| dialed_number | [string](#string) |  | Output only. The inbound phone number the caller dialled, as the project&apos;s Asterisk received it from the carrier trunk (from <code>X-ondewo-dialed-number</code>, which the trunk&apos;s IVR entry hook sets on every inbound call), e.g. <code>+493052187211</code>: digits with an optional leading <code>+</code>, at most 32 characters. It is the company&apos;s own number, not the caller&apos;s (that is <code>phone_number</code>). Empty when the call did not come in over the carrier trunk, or the dialled number was not numeric. Set in the SHALLOW and FULL views |
 
 
 
@@ -21700,7 +23623,7 @@ caller (status <code>NO_ONGOING_CALL</code>, not active, no start time) is a <co
 <a name="ondewo.vtsi.CallAudioEnded"></a>
 
 ### CallAudioEnded
-<p>Sent once when a call audio stream ends normally</p>
+Sent once when a call audio stream ends normally
 
 
 | Field | Type | Label | Description |
@@ -21716,7 +23639,7 @@ caller (status <code>NO_ONGOING_CALL</code>, not active, no start time) is a <co
 <a name="ondewo.vtsi.CallAudioFrame"></a>
 
 ### CallAudioFrame
-<p>One 20 ms frame of call audio</p>
+One 20 ms frame of call audio
 
 
 | Field | Type | Label | Description |
@@ -21732,7 +23655,7 @@ caller (status <code>NO_ONGOING_CALL</code>, not active, no start time) is a <co
 <a name="ondewo.vtsi.CallAudioStarted"></a>
 
 ### CallAudioStarted
-<p>Sent once when a call audio stream is connected</p>
+Sent once when a call audio stream is connected
 
 
 | Field | Type | Label | Description |
@@ -21750,7 +23673,7 @@ caller (status <code>NO_ONGOING_CALL</code>, not active, no start time) is a <co
 <a name="ondewo.vtsi.CallAudioStats"></a>
 
 ### CallAudioStats
-<p>Counters of a call audio stream, sent periodically</p>
+Counters of a call audio stream, sent periodically
 
 
 | Field | Type | Label | Description |
@@ -21769,13 +23692,7 @@ caller (status <code>NO_ONGOING_CALL</code>, not active, no start time) is a <co
 <a name="ondewo.vtsi.CallFilter"></a>
 
 ### CallFilter
-Narrows a set of calls of one project: the calls <code>ListCalls</code> lists, <code>GetCallStatistics</code>
-counts and <code>StopAllCalls</code> stops. Every field is optional; an unset field, or an empty repeated field
-or map, does not filter. Fields are combined with AND, the values within one repeated field with OR (except
-<code>caller_names</code> and <code>listener_names</code>, which are OR-ed with each other), and the entries
-of <code>labels</code> with AND. The project is the enclosing request&apos;s <code>vtsi_project_name</code>.
-An invalid value is rejected with <code>INVALID_ARGUMENT</code> naming the field, before anything is read or
-stopped.
+Narrows a set of calls of one project: the calls <code>ListCalls</code> lists, <code>GetCallStatistics</code> counts and <code>StopAllCalls</code> stops. Every field is optional; an unset field, or an empty repeated field or map, does not filter. Fields are combined with AND, the values within one repeated field with OR (except <code>caller_names</code> and <code>listener_names</code>, which are OR-ed with each other), and the entries of <code>labels</code> with AND. The project is the enclosing request&apos;s <code>vtsi_project_name</code>. An invalid value is rejected with <code>INVALID_ARGUMENT</code> naming the field, before anything is read or stopped.
 
 
 | Field | Type | Label | Description |
@@ -21829,7 +23746,7 @@ stopped.
 <a name="ondewo.vtsi.CallMediaControlState"></a>
 
 ### CallMediaControlState
-<p>Effective media control state of a call</p>
+Effective media control state of a call
 
 
 | Field | Type | Label | Description |
@@ -21847,7 +23764,7 @@ stopped.
 <a name="ondewo.vtsi.CallParticipant"></a>
 
 ### CallParticipant
-<p>A participant invited into a call</p>
+A participant invited into a call
 
 
 | Field | Type | Label | Description |
@@ -21915,12 +23832,9 @@ Sorting of a <code>ListCalls</code> listing.
 <a name="ondewo.vtsi.CallStatistics"></a>
 
 ### CallStatistics
-Aggregate figures over the calls of a project that a <code>CallFilter</code> matches, as returned by
-<a href="index.html#ondewo.vtsi.Calls.GetCallStatistics">Calls.GetCallStatistics</a>.
-<p>Every figure is computed in ONE read of the call records, so the figures are consistent with each other at
-the moment of that read (e.g. the entries of <code>sip_status_type_counts</code> add up to <code>total</code>).
-Every <code>*_counts</code> list holds one entry per value that occurs at least once (a value with count 0 is
-left out), ordered by the enum number, ascending.</p>
+Aggregate figures over the calls of a project that a <code>CallFilter</code> matches, as returned by <a href="index.html#ondewo.vtsi.Calls.GetCallStatistics">Calls.GetCallStatistics</a>.
+
+Every figure is computed in ONE read of the call records, so the figures are consistent with each other at the moment of that read (e.g. the entries of <code>sip_status_type_counts</code> add up to <code>total</code>). Every <code>*_counts</code> list holds one entry per value that occurs at least once (a value with count 0 is left out), ordered by the enum number, ascending.
 
 
 | Field | Type | Label | Description |
@@ -21945,7 +23859,7 @@ left out), ordered by the enum number, ascending.</p>
 <a name="ondewo.vtsi.CallTarget"></a>
 
 ### CallTarget
-<p>Target of a transfer</p>
+Target of a transfer
 
 
 | Field | Type | Label | Description |
@@ -21954,6 +23868,7 @@ left out), ordered by the enum number, ascending.</p>
 | softphone_account_name | [string](#string) |  | A softphone account of the same project: <pre><code>projects/&lt;project_uuid&gt;/softphoneAccounts/&lt;account_uuid&gt;</code></pre>. It must be enabled, routed and registered |
 | listener_name | [string](#string) |  | A listener of the same project: <pre><code>projects/&lt;project_uuid&gt;/listeners/&lt;listener_uuid&gt;</code></pre>. The call goes to that listener&apos;s idle container; a busy listener is refused (<code>listener-busy</code>) |
 | listener_queue | [ListenerQueueTarget](#ondewo.vtsi.ListenerQueueTarget) |  | The project&apos;s listener queue: any idle listener of the project takes the call |
+| ivr_menu_name | [string](#string) |  | A PUBLISHED IVR menu of the same project: <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;</code></pre>. The caller enters the menu&apos;s published revision at its entry node. <code>TRANSFER_MODE_BLIND</code> only; with <code>TRANSFER_MODE_WARM</code> it is refused with <code>INVALID_ARGUMENT</code>. A menu that is not published is refused with <code>FAILED_PRECONDITION</code> <code>reason=menu-not-published</code>, and a deployment without IVR menus with <code>UNIMPLEMENTED</code> <code>reason=ivr-disabled</code> |
 
 
 
@@ -21963,7 +23878,7 @@ left out), ordered by the enum number, ascending.</p>
 <a name="ondewo.vtsi.CallTransferRecord"></a>
 
 ### CallTransferRecord
-<p>Record of the last transfer attempt of a call</p>
+Record of the last transfer attempt of a call
 
 
 | Field | Type | Label | Description |
@@ -21974,6 +23889,8 @@ left out), ordered by the enum number, ascending.</p>
 | outcome | [TransferOutcome](#ondewo.vtsi.TransferOutcome) |  | Outcome of the transfer |
 | sip_response_code | [int32](#int32) |  | SIP response code of the REFER where known, else <code>0</code> |
 | time | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When the outcome was recorded |
+| warm_intro | [WarmIntroRecord](#ondewo.vtsi.WarmIntroRecord) |  | The warm intro of the transfer; unset when the transfer ran no intro and tried none. A busy, unanswered or unreachable target keeps the outcome it had before 9.5.0 (<code>TRANSFER_OUTCOME_TIMEOUT</code>, ...) |
+| effective_warm_transfer_config | [WarmTransferConfig](#ondewo.vtsi.WarmTransferConfig) |  | The RESOLVED warm intro configuration the transfer ran with (every level merged, defaults filled in), for support. Holds configuration texts only, never a briefing or a decline reason. Unset when no intro was enabled |
 
 
 
@@ -22001,13 +23918,15 @@ Number of calls of one type, an entry of <code>CallStatistics.call_type_counts</
 ### Caller
 Caller represents a caller instance that initiates outbound calls
 
+Its configuration (<code>sip_caller_config</code>, <code>common_services_config</code>) is the configuration of the outbound call(s) it places. A ONE-SHOT caller is exactly one call: the configuration applies to that call and to nothing else. A POOLED caller (<code>pooled</code>, deployment setting <code>ONDEWO_VTSI_CALLER_PERSISTENT</code>, on by default) is kept warm after its call and reused for a later <code>StartCaller</code> only when that request asks for the IDENTICAL configuration: everything except <code>sip_caller_config.callee_id</code> and <code>sip_caller_config.sip_headers</code>, which are sent per call, must match, the SIP image version and the credentials included. A request that differs in any other field is served by a newly deployed caller, so a pooled caller never places a call with another request&apos;s configuration.
+
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | name | [string](#string) |  | Resource name of the caller, of the form <pre><code>projects/&lt;project_uuid&gt;/callers/&lt;caller_uuid&gt;</code></pre> Output only. Identifies the caller on <code>UpdateCaller</code>. |
 | call_name | [string](#string) |  | The call name that was assigned to the call <pre><code>projects/&lt;project_uuid&gt;/callers/&lt;caller_uuid&gt;/calls/&lt;call_uuid&gt;</code></pre> Output only. |
-| sip_caller_config | [SipCallerConfig](#ondewo.vtsi.SipCallerConfig) |  | SIP service configuration. Updatable with <code>UpdateCaller</code> (stored configuration only, see there). |
-| common_services_config | [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig) |  | Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with <code>UpdateCaller</code> (stored configuration only, see there). |
+| sip_caller_config | [SipCallerConfig](#ondewo.vtsi.SipCallerConfig) |  | SIP configuration of the caller&apos;s call: the callee it dials (<code>callee_id</code>), the SIP headers sent on the INVITE (<code>sip_headers</code>) and the ondewo-sip image version (<code>sip_base_config.sip_sim_version</code>; stored with the tag the server deployed, the deployment setting <code>ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG</code>, when the request left it empty). Populated in the <code>SHALLOW</code> and <code>FULL</code> views. Updatable with <code>UpdateCaller</code>, which changes the STORED configuration only and never a running call (see there). |
+| common_services_config | [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig) |  | Service configuration of the caller&apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in <code>voice_interaction_config</code> and <code>sip_vtsi_config</code>, how the bot listens, takes turns, lets itself be interrupted, times its answers, detects answering machines and handles the call&apos;s media. Populated in the <code>FULL</code> view only, and redacted by role like <code>Listener.common_services_config</code>. <p>A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide <code>ONDEWO_VTSI_*</code> setting where the server&apos;s operator configured one, otherwise the built-in default. A value set here wins over both.</p> <p>Updatable with <code>UpdateCaller</code> (stored configuration only, see there): no update ever changes a call that is running or was already placed.</p> |
 | vtsi_project_name | [string](#string) |  | Output only. VTSI project of the caller, the project segment of <code>name</code>, of the form <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> Set in every view. A 9.0.0 server leaves it empty. |
 | active | [bool](#bool) |  | Output only. Whether the caller&apos;s current call is active (set up or connected), i.e. <code>Call.active</code> of <code>call_name</code>; false for an idle pooled caller and for a caller whose call ended. The same value as <code>CallResourceStatus.active</code> of the status streams. Set in the SHALLOW and FULL views. |
 | sip_status_type | [ondewo.sip.SipStatus.StatusType](#ondewo.sip.SipStatus.StatusType) |  | Output only. SIP status type of the caller&apos;s current or last call (<code>Call.sip_status_type</code> of <code>call_name</code>), as <code>CallResourceStatus.sip_status_type</code>. <code>NO_SESSION</code> (the zero value) when it never had a call record. Set in the SHALLOW and FULL views. |
@@ -22058,15 +23977,9 @@ Response to cancelling a scheduled caller, and one entry of <code>CancelSchedule
 <a name="ondewo.vtsi.CancelScheduledCallersRequest"></a>
 
 ### CancelScheduledCallersRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Calls.CancelScheduledCallers">Calls.CancelScheduledCallers</a>.
-<p>Rejected as a whole, nothing being cancelled, with: <code>INVALID_ARGUMENT</code> for a malformed
-<code>vtsi_project_name</code>, no entry, more than 1000 entries, a name given twice, a name that is malformed or
-whose project segment differs from <code>vtsi_project_name</code>, or an unknown <code>field_mask</code> path
-(each naming the entry index or the path); <code>NOT_FOUND</code> for an unknown project; with authorization
-enforced <code>PERMISSION_DENIED</code> for a project the caller holds no role on or a role below the one
-<code>CancelScheduledCaller</code> requires. Every other error is reported per entry, e.g. a well-formed name of
-the right project that names no scheduled caller is that entry&apos;s <code>NOT_FOUND</code>.</p>
+The request message for <a href="index.html#ondewo.vtsi.Calls.CancelScheduledCallers">Calls.CancelScheduledCallers</a>.
+
+Rejected as a whole, nothing being cancelled, with: <code>INVALID_ARGUMENT</code> for a malformed <code>vtsi_project_name</code>, no entry, more than 1000 entries, a name given twice, a name that is malformed or whose project segment differs from <code>vtsi_project_name</code>, or an unknown <code>field_mask</code> path (each naming the entry index or the path); <code>NOT_FOUND</code> for an unknown project; with authorization enforced <code>PERMISSION_DENIED</code> for a project the caller holds no role on or a role below the one <code>CancelScheduledCaller</code> requires. Every other error is reported per entry, e.g. a well-formed name of the right project that names no scheduled caller is that entry&apos;s <code>NOT_FOUND</code>.
 
 
 | Field | Type | Label | Description |
@@ -22083,8 +23996,7 @@ the right project that names no scheduled caller is that entry&apos;s <code>NOT_
 <a name="ondewo.vtsi.CancelScheduledCallersResponse"></a>
 
 ### CancelScheduledCallersResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Calls.CancelScheduledCallers">Calls.CancelScheduledCallers</a>.
+The response message for <a href="index.html#ondewo.vtsi.Calls.CancelScheduledCallers">Calls.CancelScheduledCallers</a>.
 
 
 | Field | Type | Label | Description |
@@ -22319,7 +24231,7 @@ Represents a request to get a specific scheduled caller.
 <a name="ondewo.vtsi.InviteToCallRequest"></a>
 
 ### InviteToCallRequest
-<p>Request to invite a softphone account into a call</p>
+Request to invite a softphone account into a call
 
 
 | Field | Type | Label | Description |
@@ -22341,7 +24253,7 @@ Represents a request to get a specific scheduled caller.
 <a name="ondewo.vtsi.InviteToCallResponse"></a>
 
 ### InviteToCallResponse
-<p>Response of <code>InviteToCall</code></p>
+Response of <code>InviteToCall</code>
 
 
 | Field | Type | Label | Description |
@@ -22515,7 +24427,7 @@ Represents the response for listing scheduled callers.
 <a name="ondewo.vtsi.ListenCallAudioRequest"></a>
 
 ### ListenCallAudioRequest
-<p>Request of <code>ListenCallAudio</code></p>
+Request of <code>ListenCallAudio</code>
 
 
 | Field | Type | Label | Description |
@@ -22531,17 +24443,18 @@ Represents the response for listing scheduled callers.
 
 ### Listener
 Listener represents a listener instance that waits for incoming calls.
-<p>A listener is persistent: its container takes one call after the other, and <code>call_name</code> names
-the current call (or the record that waits for the next one). Listeners are never pooled, so a
-<code>Listener</code> has no <code>pooled</code> field.</p>
+
+A listener is persistent: its container takes one call after the other, and <code>call_name</code> names the current call (or the record that waits for the next one). Listeners are never pooled, so a <code>Listener</code> has no <code>pooled</code> field.
+
+Its configuration (<code>sip_base_config</code>, <code>common_services_config</code>) is applied ONCE, when the listener&apos;s container is deployed, and then governs EVERY inbound call that container answers: the same agent, voices, turn taking, interruption handling and timing for the first call and for the hundredth. Each call still starts clean (its own NLU session, nothing carried over from the previous call); only the configuration is shared.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | name | [string](#string) |  | Resource name of the listener, of the form <pre><code>projects/&lt;project_uuid&gt;/listeners/&lt;listener_uuid&gt;</code></pre> Output only. Identifies the listener on <code>UpdateListener</code>. |
 | call_name | [string](#string) |  | The call name that was assigned to the call <pre><code>projects/&lt;project_uuid&gt;/listeners/&lt;listener_uuid&gt;/calls/&lt;call_uuid&gt;</code></pre> Output only. |
-| sip_base_config | [SipBaseConfig](#ondewo.vtsi.SipBaseConfig) |  | SIP service configuration. Updatable with <code>UpdateListener</code> (stored configuration only, see there). |
-| common_services_config | [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig) |  | Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with <code>UpdateListener</code> (stored configuration only, see there). |
+| sip_base_config | [SipBaseConfig](#ondewo.vtsi.SipBaseConfig) |  | SIP service configuration of the listener&apos;s container, i.e. which ondewo-sip image version (<code>sip_sim_version</code>) answers the listener&apos;s calls. As stored: a request that left <code>sip_sim_version</code> empty is stored (and returned) with the image tag the server deployed, the deployment setting <code>ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG</code>. Applies to every call of the listener. Updatable with <code>UpdateListener</code>, which changes the STORED configuration only: the running container and every call it answers keep the configuration they were deployed with until the server recreates the listener (see <code>UpdateListener</code>). |
+| common_services_config | [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig) |  | Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and, in <code>voice_interaction_config</code> and <code>sip_vtsi_config</code>, how the bot listens, takes turns, lets itself be interrupted, times its answers and handles the call&apos;s media. Populated in the <code>FULL</code> view only, and redacted by role: the whole configuration, credentials included, is returned only to a caller who may see the whole project; every other caller receives only the identity and routing fields (agent, language, service hosts and ports, ...) and <code>voice_interaction_config</code>, everything else left empty. <p>A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide <code>ONDEWO_VTSI_*</code> setting where the server&apos;s operator configured one, otherwise the built-in default. A value set here wins over both. The returned configuration is what was requested, not the resolved values.</p> <p>Updatable with <code>UpdateListener</code> (stored configuration only, see there): a change reaches the listener&apos;s calls only once the server recreates the listener from it. To apply a new configuration to the calls right away, stop the listener (which hangs up its current call) and start a new one with it.</p> |
 | vtsi_project_name | [string](#string) |  | Output only. VTSI project of the listener, the project segment of <code>name</code>, of the form <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> Set in every view. A 9.0.0 server leaves it empty. |
 | active | [bool](#bool) |  | Output only. Whether the listener&apos;s current call is active (set up or connected), i.e. <code>Call.active</code> of <code>call_name</code>; false while the listener waits for a call. The same value as <code>CallResourceStatus.active</code> of the status streams. Set in the SHALLOW and FULL views. |
 | sip_status_type | [ondewo.sip.SipStatus.StatusType](#ondewo.sip.SipStatus.StatusType) |  | Output only. SIP status type of the listener&apos;s current or last call (<code>Call.sip_status_type</code> of <code>call_name</code>), as <code>CallResourceStatus.sip_status_type</code>. <code>NO_SESSION</code> (the zero value) when it never had a call record. Set in the SHALLOW and FULL views. |
@@ -22555,7 +24468,7 @@ the current call (or the record that waits for the next one). Listeners are neve
 <a name="ondewo.vtsi.ListenerQueueTarget"></a>
 
 ### ListenerQueueTarget
-<p>The project&apos;s listener queue as a transfer target. Carries no fields</p>
+The project&apos;s listener queue as a transfer target. Carries no fields
 
 
 
@@ -22565,7 +24478,7 @@ the current call (or the record that waits for the next one). Listeners are neve
 <a name="ondewo.vtsi.RemoveCallParticipantRequest"></a>
 
 ### RemoveCallParticipantRequest
-<p>Request to hang up a participant of a call</p>
+Request to hang up a participant of a call
 
 
 | Field | Type | Label | Description |
@@ -22582,7 +24495,7 @@ the current call (or the record that waits for the next one). Listeners are neve
 <a name="ondewo.vtsi.RemoveCallParticipantResponse"></a>
 
 ### RemoveCallParticipantResponse
-<p>Response of <code>RemoveCallParticipant</code></p>
+Response of <code>RemoveCallParticipant</code>
 
 
 | Field | Type | Label | Description |
@@ -22600,8 +24513,7 @@ the current call (or the record that waits for the next one). Listeners are neve
 <a name="ondewo.vtsi.RetryScheduledCallerRequest"></a>
 
 ### RetryScheduledCallerRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Calls.RetryScheduledCaller">Calls.RetryScheduledCaller</a>.
+The request message for <a href="index.html#ondewo.vtsi.Calls.RetryScheduledCaller">Calls.RetryScheduledCaller</a>.
 
 
 | Field | Type | Label | Description |
@@ -22627,9 +24539,9 @@ ScheduledCaller message - a Caller with a schedule when to start calling
 | name | [string](#string) |  | Resource name of the scheduled caller <pre><code>projects/&lt;project_uuid&gt;/scheduled_callers/&lt;scheduled_caller_uuid&gt;</code></pre> |
 | call_name | [string](#string) |  | The call name that was assigned to the call For listener this is <pre><code>projects/&lt;project_uuid&gt;/listeners/&lt;listener_uuid&gt;/calls/&lt;call_uuid&gt;</code></pre> For callers this is <pre><code>projects/&lt;project_uuid&gt;/callers/&lt;caller_uuid&gt;/calls/&lt;call_uuid&gt;</code></pre> |
 | sip_config | [SipBaseConfig](#ondewo.vtsi.SipBaseConfig) |  | SIP service configuration. This is the sip_base_config half of sip_caller_config below and is kept for wire compatibility with clients built before field 6 existed |
-| common_services_config | [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig) |  | Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI |
+| common_services_config | [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig) |  | Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent, text-to-speech, CSI, voice interaction and the call&apos;s media), as stored from <code>StartScheduledCallerRequest.request</code>. Fields left unset inherit, when the call is placed, the deployment-wide <code>ONDEWO_VTSI_*</code> setting, otherwise the built-in default; of a campaign&apos;s scheduled caller the campaign&apos;s call defaults are merged under it at every dispatch. Not updatable: cancel the scheduled caller and create a new one to change it. Redacted by role like <code>Caller.common_services_config</code>. |
 | scheduled_time | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Time at or after which the call is started, in UTC (see <code>StartScheduledCallerRequest.scheduled_time</code>). Updatable with <code>UpdateScheduledCaller</code> while the status is <code>SCHEDULED_CALLER_STATUS_PENDING</code>. |
-| sip_caller_config | [SipCallerConfig](#ondewo.vtsi.SipCallerConfig) |  | Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers that will be sent. sip_config (field 3) carries only the sip_base_config half of this message |
+| sip_caller_config | [SipCallerConfig](#ondewo.vtsi.SipCallerConfig) |  | Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers that will be sent. sip_config (field 3) carries only the sip_base_config half of this message. Applies to the one call placed when the scheduled caller fires. Only <code>sip_headers</code> is updatable (<code>UpdateScheduledCaller</code>, while the status is <code>SCHEDULED_CALLER_STATUS_PENDING</code>); a header change is used by the call placed after it, never by a call already placed. |
 | status | [ScheduledCallerStatus](#ondewo.vtsi.ScheduledCallerStatus) |  | Lifecycle state of this scheduled caller |
 | vtsi_project_name | [string](#string) |  | VTSI project name that owns this scheduled caller of the form <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
 | created_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Time the scheduled caller was created |
@@ -22638,6 +24550,40 @@ ScheduledCaller message - a Caller with a schedule when to start calling
 | campaign_name | [string](#string) |  | Resource name of the campaign this scheduled caller belongs to. Empty when it belongs to none. A campaign&apos;s scheduled caller mirrors its campaign call: <code>status</code> is <code>PENDING</code> while the call is not started or waits for a retry, <code>FIRING</code> while an attempt is being started or running, and <code>DONE</code> / <code>FAILED</code> / <code>CANCELLED</code> when the call is completed / failed / cancelled; <code>call_name</code> and <code>error_message</code> are those of the latest attempt. Its own retry settings are not used; the campaign&apos;s apply. |
 | retry_of_scheduled_caller_name | [string](#string) |  | Output only. Set on a scheduled caller that <code>RetryScheduledCaller</code> created: the FAILED scheduled caller it retries, of the form <pre><code>projects/&lt;project_uuid&gt;/scheduled_callers/&lt;scheduled_caller_uuid&gt;</code></pre> Empty for a scheduled caller created by <code>StartScheduledCaller(s)</code> or <code>AddScheduledCallersToCampaign</code>. Kept when the retried scheduled caller is deleted. |
 | retried_by_scheduled_caller_name | [string](#string) |  | Output only. Set on a FAILED scheduled caller once <code>RetryScheduledCaller</code> retried it: the scheduled caller the retry created. A FAILED scheduled caller is retried at most once; retry the newest one of a chain. Empty otherwise. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.SendCallDtmfRequest"></a>
+
+### SendCallDtmfRequest
+Request of <code>SendCallDtmf</code>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| vtsi_project_name | [string](#string) |  | VTSI project name of the form <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
+| call_name | [string](#string) |  | Name of the connected call |
+| digits | [string](#string) |  | The keys to press, in order: 1 to 64 of <code>0-9</code>, <code>*</code>, <code>#</code> and <code>A-D</code>. Never logged; treat it like a password (it may be a PIN). |
+
+
+
+
+
+
+<a name="ondewo.vtsi.SendCallDtmfResponse"></a>
+
+### SendCallDtmfResponse
+Response of <code>SendCallDtmf</code>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| vtsi_project_name | [string](#string) |  | VTSI project name of the form <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
+| call_name | [string](#string) |  | Name of the call |
+| queued_keys | [int32](#int32) |  | Number of keys queued: the length of <code>digits</code> |
 
 
 
@@ -22663,7 +24609,7 @@ Status of service
 <a name="ondewo.vtsi.SetCallMediaControlRequest"></a>
 
 ### SetCallMediaControlRequest
-<p>Request to mute the bot of a call and/or stop it listening</p>
+Request to mute the bot of a call and/or stop it listening
 
 
 | Field | Type | Label | Description |
@@ -22681,7 +24627,7 @@ Status of service
 <a name="ondewo.vtsi.SetCallMediaControlResponse"></a>
 
 ### SetCallMediaControlResponse
-<p>Response of <code>SetCallMediaControl</code></p>
+Response of <code>SetCallMediaControl</code>
 
 
 | Field | Type | Label | Description |
@@ -22718,12 +24664,16 @@ Number of calls with one SIP status type, an entry of <code>CallStatistics.sip_s
 ### StartCallerRequest
 Request for starting a caller
 
+One request is one outbound call, and its configuration applies to that call only. Example: to place a call whose bot the callee may interrupt, set <code>common_services_config.voice_interaction_config.interruption_handling_config.enabled = true</code> (the other fields of <code>interruption_handling_config</code> then tune when speech counts as an interruption); the next request without that block places its call with the default, in which the callee&apos;s speech does not interrupt the bot.
+
+The same message is the entry of <code>StartCallersRequest</code>, of a scheduled caller (<code>StartScheduledCallerRequest.request</code>) and of a campaign (<code>AddCallersToCampaignRequest</code>), with the differences described at those fields.
+
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | vtsi_project_name | [string](#string) |  | VTSI project name which to perform the call of the form <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
-| sip_caller_config | [SipCallerConfig](#ondewo.vtsi.SipCallerConfig) |  | SIP service configuration |
-| common_services_config | [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig) |  | Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI |
+| sip_caller_config | [SipCallerConfig](#ondewo.vtsi.SipCallerConfig) |  | SIP configuration of the call: <code>callee_id</code> (required: whom to dial), <code>sip_headers</code> (sent on the INVITE, at most 64) and <code>sip_base_config.sip_sim_version</code> (the ondewo-sip image version; empty uses the server&apos;s default, deployment setting <code>ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG</code>). A missing <code>callee_id</code> or too many headers is <code>INVALID_ARGUMENT</code>. On a pooled caller the callee and the headers are sent per call, so two requests that differ only there can be served by the same warm caller. |
+| common_services_config | [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig) |  | Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction (<code>voice_interaction_config</code>: turn detection, interruptions, response timing, answering machine detection, transfers, DTMF) and the call&apos;s media (<code>sip_vtsi_config</code>). <p>Validated as a whole before anything is started, including live checks against the configured NLU, S2T and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered with <code>INVALID_ARGUMENT</code>, an unreachable service with <code>UNAVAILABLE</code>. A value outside a field&apos;s documented range is refused with <code>INVALID_ARGUMENT</code>.</p> <p>Inheritance: every field left unset inherits the deployment-wide <code>ONDEWO_VTSI_*</code> setting where the server&apos;s operator configured one, otherwise the built-in default; a value set here wins over both for this call.</p> <p>Pooled callers: the call is served by a warm pooled caller only when one runs exactly this configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to connect but behaves the same. Answering machine detection (<code>voice_interaction_config.answering_machine_detection_config</code>) runs only on a pooled caller: while the deployment setting <code>ONDEWO_VTSI_CALLER_PERSISTENT</code> is off, and on every scheduled caller, a request carrying it is refused with <code>INVALID_ARGUMENT</code> (<code>reason=amd-requires-persistent-caller</code>).</p> |
 | field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in <code>StartCallerResponse.caller</code>, relative to the <code>Caller</code> message (no <code>caller.</code> prefix), e.g. <code>call_name</code>, <code>sip_caller_config.callee_id</code>. Nested paths through singular message fields are allowed; a path below a repeated or map field is not. <code>caller.name</code> and the other fields of the response are always populated. Unset or empty returns every field. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it, before anything is started. Applied after the server&apos;s role-based redaction of <code>common_services_config</code>, so it can only narrow the response. It shapes only the response: the caller is started regardless. <p>Read only by the RPC this message is the request of. Where it is an entry of another request (<code>StartCallersRequest.caller_requests</code>, <code>StartScheduledCallerRequest.request</code>, <code>AddCallersToCampaignRequest.caller_requests</code>) it must be unset, otherwise that whole request is rejected with <code>INVALID_ARGUMENT</code> naming the entry and nothing is started; use the enclosing request&apos;s own <code>field_mask</code> where it has one.</p> |
 | validate_only | [bool](#bool) |  | Optional. Dry run: when true, the request runs every validation <code>StartCaller</code> runs, including the live validation of the configuration against the upstream services (NLU, S2T, T2S, RabbitMQ) and the project&apos;s caller limit, but starts, deploys and stores NOTHING and emits no event. It answers with the same error a real request would answer, or with the response a real request would return, except that the returned <code>caller</code> was never created: its <code>name</code>, <code>call_name</code> and every other output-only field are empty. A request that passes a dry run can still fail for real, e.g. when the project reached its limit in between. Default false. A server older than 9.1.0 ignores this field and runs the request for real; check the server version before relying on it. <p>Where this message is an entry of another request (<code>StartCallersRequest.caller_requests</code>, <code>StartScheduledCallerRequest.request</code>, <code>AddCallersToCampaignRequest.caller_requests</code>) it must be unset, otherwise that whole request is rejected with <code>INVALID_ARGUMENT</code> naming the entry; use the enclosing request&apos;s own <code>validate_only</code> where it has one.</p> |
 
@@ -22758,7 +24708,7 @@ Request to start multiple callers
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | vtsi_project_name | [string](#string) |  | VTSI project name which to perform the call of the form <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
-| caller_requests | [StartCallerRequest](#ondewo.vtsi.StartCallerRequest) | repeated | Callers that should be started |
+| caller_requests | [StartCallerRequest](#ondewo.vtsi.StartCallerRequest) | repeated | Callers that should be started, one outbound call each, each with its OWN configuration (<code>sip_caller_config</code>, <code>common_services_config</code>) that applies to its own call only. Entries may differ in any field; entries that share one <code>common_services_config</code> are validated against the upstream services once. Pooled callers are matched per entry (see <code>StartCallerRequest.common_services_config</code>). |
 | idempotency_key | [string](#string) |  | Optional client idempotency key: at most 255 printable ASCII characters, no whitespace; empty means no deduplication. A retry carrying the same key returns the response of the first successful attempt instead of running the request a second time, whichever server replica it reaches, for as long as the server retains the key (24 hours by default). The key is scoped to the VTSI project and to this RPC. Reusing a key with a different request is refused with <code>INVALID_ARGUMENT</code>. A retry that arrives while the first attempt is still running is answered <code>ABORTED</code> and may be retried later. A first attempt that fails stores nothing, so a retry after a failure runs the request again. A replayed response carries no <code>common_services_config</code>: the server keeps no second copy of the credentials it holds. To make a single caller or listener idempotent, send it as a batch of one. |
 | field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in the <code>caller</code> of EVERY entry of <code>StartCallersResponse.caller_responses</code>, relative to the <code>Caller</code> message (no prefix), e.g. <code>call_name</code>, <code>sip_caller_config.callee_id</code>. Nested paths through singular message fields are allowed; a path below a repeated or map field is not. <code>caller.name</code> and every other field of the response and of its entries are always populated. Unset or empty returns every field. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it, before anything is started. Applied after the server&apos;s role-based redaction of <code>common_services_config</code>, so it can only narrow the response. It shapes only the response: the callers are started regardless. The entries&apos; own <code>field_mask</code> must be unset. Not part of the <code>idempotency_key</code> comparison: a retry with the same key and another mask replays the first response shaped by the retry&apos;s mask. |
 | validate_only | [bool](#bool) |  | Optional. Dry run of the whole batch: every entry is validated like <code>StartCaller</code> with <code>validate_only</code> (see <code>StartCallerRequest.validate_only</code>), the project&apos;s caller limit is checked for the batch as a whole, nothing is started, deployed or stored and no event is emitted. The The response is shaped like a real one: one entry per caller that would have been started, and the entries that would have failed accounted for in <code>error_message</code>. The <code>idempotency_key</code> is neither read nor stored by a dry run. The entries&apos; own <code>validate_only</code> must be unset. Default false. A server older than 9.1.0 ignores this field and runs the request for real; check the server version before relying on it. |
@@ -22790,12 +24740,14 @@ Response to the start callers request
 ### StartListenerRequest
 Request for starting a listener
 
+The listener&apos;s configuration is fixed when its container is deployed and then applies to EVERY inbound call the listener answers, one after the other, until the listener is stopped or the server recreates it (see <code>UpdateListener</code>). Example: to let callers of one hotline interrupt the bot, start its listeners with <code>common_services_config.voice_interaction_config.interruption_handling_config.enabled = true</code>; every call those listeners take then allows barge-in, while a listener started without the block keeps the default.
+
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | vtsi_project_name | [string](#string) |  | VTSI project name which to perform the call of the form <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
-| sip_base_config | [SipBaseConfig](#ondewo.vtsi.SipBaseConfig) |  | SIP service configuration |
-| common_services_config | [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig) |  | Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI |
+| sip_base_config | [SipBaseConfig](#ondewo.vtsi.SipBaseConfig) |  | SIP service configuration of the listener&apos;s container. <code>sip_sim_version</code> picks the ondewo-sip image version; empty uses the server&apos;s default (deployment setting <code>ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG</code>), and the tag actually deployed is what the listener stores and returns. |
+| common_services_config | [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig) |  | Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction (<code>voice_interaction_config</code>: turn detection, interruptions, response timing, transfers, DTMF) and the call&apos;s media (<code>sip_vtsi_config</code>). <p>Validated as a whole before anything is started, including live checks against the configured NLU, S2T and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered with <code>INVALID_ARGUMENT</code>, an unreachable service with <code>UNAVAILABLE</code>. A value outside a field&apos;s documented range is refused with <code>INVALID_ARGUMENT</code>. <code>voice_interaction_config.answering_machine_detection_config</code> is refused on a listener (<code>INVALID_ARGUMENT</code>, <code>reason=amd-requires-persistent-caller</code>): a listener never dials out.</p> <p>Inheritance: every field left unset inherits the deployment-wide <code>ONDEWO_VTSI_*</code> setting where the server&apos;s operator configured one, otherwise the built-in default; a value set here wins over both for this listener&apos;s calls. A deployment setting is read when the listener&apos;s container is deployed, so a later change of it reaches a running listener only when the listener is recreated.</p> |
 | field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in <code>StartListenerResponse.listener</code>, relative to the <code>Listener</code> message (no <code>listener.</code> prefix), e.g. <code>call_name</code>, <code>common_services_config.nlu_vtsi_config.agent_name</code>. Nested paths through singular message fields are allowed; a path below a repeated or map field is not. <code>listener.name</code> and the other fields of the response are always populated. Unset or empty returns every field. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it, before anything is started. Applied after the server&apos;s role-based redaction of <code>common_services_config</code>, so it can only narrow the response. It shapes only the response: the listener is started regardless. <p>Read only by the RPC this message is the request of. Where it is an entry of another request (<code>StartListenersRequest.listener_requests</code>) it must be unset, otherwise that whole request is rejected with <code>INVALID_ARGUMENT</code> naming the entry and nothing is started; use the enclosing request&apos;s own <code>field_mask</code> where it has one.</p> |
 | validate_only | [bool](#bool) |  | Optional. Dry run: when true, the request runs every validation <code>StartListener</code> runs, including the live validation of the configuration against the upstream services (NLU, S2T, T2S, RabbitMQ) and the project&apos;s listener limit, but starts, deploys and stores NOTHING and emits no event. It answers with the same error a real request would answer, or with the response a real request would return, except that the returned <code>listener</code> was never created: its <code>name</code>, <code>call_name</code> and every other output-only field are empty. A request that passes a dry run can still fail for real, e.g. when the project reached its limit in between. Default false. A server older than 9.1.0 ignores this field and runs the request for real; check the server version before relying on it. <p>Where this message is an entry of another request (<code>StartListenersRequest.listener_requests</code>) it must be unset, otherwise that whole request is rejected with <code>INVALID_ARGUMENT</code> naming the entry; use the enclosing request&apos;s own <code>validate_only</code> where it has one.</p> |
 
@@ -22830,7 +24782,7 @@ Request to start multiple listeners
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | vtsi_project_name | [string](#string) |  | VTSI project name which to perform the call of the form <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
-| listener_requests | [StartListenerRequest](#ondewo.vtsi.StartListenerRequest) | repeated | Listeners that should be started |
+| listener_requests | [StartListenerRequest](#ondewo.vtsi.StartListenerRequest) | repeated | Listeners that should be started, each with its OWN configuration (<code>sip_base_config</code>, <code>common_services_config</code>), which applies to every inbound call that listener answers. Entries may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group without; nothing is shared between the entries. |
 | idempotency_key | [string](#string) |  | Optional client idempotency key: at most 255 printable ASCII characters, no whitespace; empty means no deduplication. A retry carrying the same key returns the response of the first successful attempt instead of running the request a second time, whichever server replica it reaches, for as long as the server retains the key (24 hours by default). The key is scoped to the VTSI project and to this RPC. Reusing a key with a different request is refused with <code>INVALID_ARGUMENT</code>. A retry that arrives while the first attempt is still running is answered <code>ABORTED</code> and may be retried later. A first attempt that fails stores nothing, so a retry after a failure runs the request again. A replayed response carries no <code>common_services_config</code>: the server keeps no second copy of the credentials it holds. To make a single caller or listener idempotent, send it as a batch of one. |
 | field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in the <code>listener</code> of EVERY entry of <code>StartListenersResponse.listener_responses</code>, relative to the <code>Listener</code> message (no prefix), e.g. <code>call_name</code>. Nested paths through singular message fields are allowed; a path below a repeated or map field is not. <code>listener.name</code> and every other field of the response and of its entries are always populated. Unset or empty returns every field. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it, before anything is started. Applied after the server&apos;s role-based redaction of <code>common_services_config</code>, so it can only narrow the response. It shapes only the response: the listeners are started regardless. The entries&apos; own <code>field_mask</code> must be unset. Not part of the <code>idempotency_key</code> comparison: a retry with the same key and another mask replays the first response shaped by the retry&apos;s mask. |
 | validate_only | [bool](#bool) |  | Optional. Dry run of the whole batch: every entry is validated like <code>StartListener</code> with <code>validate_only</code> (see <code>StartListenerRequest.validate_only</code>), the project&apos;s listener limit is checked for the batch as a whole, nothing is started, deployed or stored and no event is emitted. The response is shaped like a real one: one entry per listener that would have been started, and the entries that would have failed accounted for in <code>error_message</code>. The <code>idempotency_key</code> is neither read nor stored by a dry run. The entries&apos; own <code>validate_only</code> must be unset. Default false. A server older than 9.1.0 ignores this field and runs the request for real; check the server version before relying on it. |
@@ -22866,7 +24818,7 @@ Request for starting a scheduled call
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | vtsi_project_name | [string](#string) |  | VTSI project name which to perform the call of the form <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
-| request | [StartCallerRequest](#ondewo.vtsi.StartCallerRequest) |  | The caller to start at <code>scheduled_time</code>, validated like a <code>StartCallerRequest</code> of <code>StartCaller</code> (the live checks of the configuration run when the call is started, not when it is scheduled). Its own <code>field_mask</code> and <code>validate_only</code> must be unset, otherwise the request is refused with <code>INVALID_ARGUMENT</code>. |
+| request | [StartCallerRequest](#ondewo.vtsi.StartCallerRequest) |  | The caller to start at <code>scheduled_time</code>, validated like a <code>StartCallerRequest</code> of <code>StartCaller</code> (the live checks of the configuration run when the call is started, not when it is scheduled). Its own <code>field_mask</code> and <code>validate_only</code> must be unset, otherwise the request is refused with <code>INVALID_ARGUMENT</code>. <p>Its <code>sip_caller_config</code> and <code>common_services_config</code> are stored now and are the configuration of the one call placed when the scheduled caller fires, with the same inheritance as <code>StartCallerRequest.common_services_config</code> (unset fields take the deployment-wide <code>ONDEWO_VTSI_*</code> setting in force at that time, otherwise the built-in default). After creation only <code>scheduled_time</code> and <code>sip_caller_config.sip_headers</code> can be changed (<code>UpdateScheduledCaller</code>); for any other change cancel it and create a new one. A scheduled caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering machine detection (<code>voice_interaction_config.answering_machine_detection_config</code>) is refused with <code>INVALID_ARGUMENT</code> (<code>reason=amd-requires-persistent-caller</code>).</p> |
 | scheduled_time | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Time at or after which the call is started, in UTC. The scheduler checks for due scheduled callers periodically, so the call starts at the first check at or after this time (typically within a few seconds), never before it. A time in the past is due at once. |
 | field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in <code>StartScheduledCallerResponse.scheduled_caller</code>, relative to the <code>ScheduledCaller</code> message (no <code>scheduled_caller.</code> prefix), e.g. <code>status</code>, <code>scheduled_time</code>, <code>sip_caller_config.callee_id</code>. Nested paths through singular message fields are allowed; a path below a repeated or map field is not. <code>scheduled_caller.name</code> and the other fields of the response are always populated. Unset or empty returns every field. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it, before anything is created. Applied after the server&apos;s role-based redaction of <code>common_services_config</code>, so it can only narrow the response. It shapes only the response: the scheduled caller is created regardless. <p>Read only by the RPC this message is the request of. Where it is an entry of another request (<code>StartScheduledCallersRequest.scheduled_caller_requests</code>, <code>AddScheduledCallersToCampaignRequest.scheduled_caller_requests</code>) it must be unset, otherwise that whole request is rejected with <code>INVALID_ARGUMENT</code> naming the entry and nothing is created; use the enclosing request&apos;s own <code>field_mask</code> where it has one.</p> |
 
@@ -22901,7 +24853,7 @@ Request to start scheduled callers
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | vtsi_project_name | [string](#string) |  | VTSI project name which to perform the call of the form <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
-| scheduled_caller_requests | [StartScheduledCallerRequest](#ondewo.vtsi.StartScheduledCallerRequest) | repeated | The scheduled callers to create, 1 to 1000, each like <code>StartScheduledCaller</code> and on its own (not atomic: an entry that fails is reported in its <code>StartScheduledCallerResponse.error_message</code> and does not stop the others). Each entry&apos;s <code>vtsi_project_name</code> is overwritten with this request&apos;s; its <code>field_mask</code> must be unset. |
+| scheduled_caller_requests | [StartScheduledCallerRequest](#ondewo.vtsi.StartScheduledCallerRequest) | repeated | The scheduled callers to create, 1 to 1000, each like <code>StartScheduledCaller</code> and on its own (not atomic: an entry that fails is reported in its <code>StartScheduledCallerResponse.error_message</code> and does not stop the others). Each entry&apos;s <code>vtsi_project_name</code> is overwritten with this request&apos;s; its <code>field_mask</code> must be unset. Every entry carries its own configuration, which applies to its own call only (see <code>StartScheduledCallerRequest.request</code>). |
 | idempotency_key | [string](#string) |  | Optional client idempotency key: at most 255 printable ASCII characters, no whitespace; empty means no deduplication. A retry carrying the same key returns the response of the first successful attempt instead of running the request a second time, whichever server replica it reaches, for as long as the server retains the key (24 hours by default). The key is scoped to the VTSI project and to this RPC. Reusing a key with a different request is refused with <code>INVALID_ARGUMENT</code>. A retry that arrives while the first attempt is still running is answered <code>ABORTED</code> and may be retried later. A first attempt that fails stores nothing, so a retry after a failure runs the request again. A replayed response carries no <code>common_services_config</code>: the server keeps no second copy of the credentials it holds. To make a single caller or listener idempotent, send it as a batch of one. |
 | field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in the <code>scheduled_caller</code> of EVERY entry of <code>StartScheduledCallersResponse.scheduled_caller_responses</code>, relative to the <code>ScheduledCaller</code> message (no prefix), as in <code>StartScheduledCallerRequest.field_mask</code>. <code>scheduled_caller.name</code> and every other field of the response and of its entries are always populated. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it, before anything is created. The entries&apos; own <code>field_mask</code> must be unset. Not part of the <code>idempotency_key</code> comparison: a retry with the same key and another mask replays the first response shaped by the retry&apos;s mask. |
 
@@ -22929,8 +24881,7 @@ Response to start multiple scheduled callers
 <a name="ondewo.vtsi.StopAllCallsRequest"></a>
 
 ### StopAllCallsRequest
-Request to stop all calls of a VTSI project (hang them up and release their listeners and callers), or, with
-<code>call_filter</code>, those of them the filter matches.
+Request to stop all calls of a VTSI project (hang them up and release their listeners and callers), or, with <code>call_filter</code>, those of them the filter matches.
 
 
 | Field | Type | Label | Description |
@@ -23144,7 +25095,7 @@ Response to stop multiple listeners
 <a name="ondewo.vtsi.StreamCallAudioConfig"></a>
 
 ### StreamCallAudioConfig
-<p>Configuration of a call audio stream. The first request of <code>StreamCallAudio</code></p>
+Configuration of a call audio stream. The first request of <code>StreamCallAudio</code>
 
 
 | Field | Type | Label | Description |
@@ -23164,7 +25115,7 @@ Response to stop multiple listeners
 <a name="ondewo.vtsi.StreamCallAudioRequest"></a>
 
 ### StreamCallAudioRequest
-<p>Request of <code>StreamCallAudio</code></p>
+Request of <code>StreamCallAudio</code>
 
 
 | Field | Type | Label | Description |
@@ -23181,7 +25132,7 @@ Response to stop multiple listeners
 <a name="ondewo.vtsi.StreamCallAudioResponse"></a>
 
 ### StreamCallAudioResponse
-<p>Response of <code>StreamCallAudio</code> and <code>ListenCallAudio</code></p>
+Response of <code>StreamCallAudio</code> and <code>ListenCallAudio</code>
 
 
 | Field | Type | Label | Description |
@@ -23272,17 +25223,22 @@ The request message for <code>Calls.StreamScheduledCallerStatus</code>.
 ### TransferCallRequest
 Request to transfer calls
 
+An operator-initiated transfer of ONE live call, the one <code>call_name</code> names. It configures this transfer only: nothing here changes the call&apos;s configuration, a later transfer, or the transfers the bot itself starts from the NLU agent (those follow the call&apos;s <code>VoiceInteractionConfig.bot_transfer_config</code>). The call must be connected. The project&apos;s <code>VtsiProject.transfer_phone_number_allowlist</code> applies to every phone-number target, typed or raw.
+
+Example, a warm handover (Asterisk 22 projects) to a human agent that first rings their phone for up to 45 seconds: <code>target.phone_number = &quot;+4312345678&quot;</code>, <code>mode = TRANSFER_MODE_WARM</code>, <code>ring_timeout_s = 45</code>. If the agent does not answer, the caller stays with the bot.
+
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | vtsi_project_name | [string](#string) |  | VTSI project name with which to perform the call of the form <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
 | call_name | [string](#string) |  | call name to transfer For listener this is <pre><code>projects/&lt;project_uuid&gt;/listeners/&lt;listener_uuid&gt;/calls/&lt;call_uuid&gt;</code></pre> For callers this is <pre><code>projects/&lt;project_uuid&gt;/callers/&lt;caller_uuid&gt;/calls/&lt;call_uuid&gt;</code></pre> |
-| transfer_id | [string](#string) |  | LEGACY raw target: the dialplan extension, voip number or phone number to transfer the call to. Validated against <code>^\+?[A-Za-z0-9._-]{1,64}$</code>. Mutually exclusive with <code>target</code>: setting both is <code>INVALID_ARGUMENT</code> |
-| target | [CallTarget](#ondewo.vtsi.CallTarget) |  | Typed target of the transfer, resolved and validated by the server. Mutually exclusive with <code>transfer_id</code> |
-| mode | [TransferMode](#ondewo.vtsi.TransferMode) |  | How to transfer. Unspecified means <code>TRANSFER_MODE_BLIND</code> |
-| headers | [TransferCallRequest.HeadersEntry](#ondewo.vtsi.TransferCallRequest.HeadersEntry) | repeated | Optional headers handed to the transfer target. Keys must match <code>X-ondewo-[A-Za-z0-9-]{1,64}</code>, at most 16 entries, values at most 256 bytes. Merged over the call&apos;s own headers. They are delivered through the dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone number target |
-| ring_timeout_s | [int32](#int32) |  | WARM only: how long the target may ring, in seconds, <code>5</code> to <code>120</code>. <code>0</code> means <code>30</code> |
-| request_id | [string](#string) |  | Optional idempotency key, with the semantics of <code>InviteToCallRequest.request_id</code>: 1 to 255 visible ASCII characters, scoped to <code>call_name</code>. A repeated request with the same <code>call_name</code> and <code>request_id</code> returns the <code>TransferCallResponse</code> of the first request instead of transferring again, for as long as the call record exists; the same key with a different target, mode, headers or ring timeout is refused with <code>INVALID_ARGUMENT</code> and <code>reason=request-id-conflict</code>. A first request that was refused with a gRPC status stored nothing, so its retry runs again; a first request that answered an outcome (also a telephony failure such as <code>TRANSFER_OUTCOME_TIMEOUT</code>) is replayed. A replay writes no second audit record and emits no event. Empty means no deduplication. In a <code>TransferCallsRequest</code> each entry carries its own key. |
+| transfer_id | [string](#string) |  | LEGACY raw target: the dialplan extension, voip number or phone number to transfer the call to. Validated against <code>^\+?[A-Za-z0-9._-]{1,64}$</code>. Mutually exclusive with <code>target</code>: setting both is <code>INVALID_ARGUMENT</code>. Always a BLIND transfer: with <code>TRANSFER_MODE_WARM</code> it is refused with <code>INVALID_ARGUMENT</code> (<code>reason=warm-requires-typed-target</code>). A phone number spelled here is checked against the project&apos;s transfer allowlist like a typed one. A request that sets ONLY this field (no <code>mode</code>, <code>headers</code> or <code>ring_timeout_s</code>) is answered as before 9.0.0: a failure after the call was found is reported in <code>TransferCallResponse.error_message</code> rather than as a gRPC status. |
+| target | [CallTarget](#ondewo.vtsi.CallTarget) |  | Typed target of the transfer, resolved and validated by the server. Mutually exclusive with <code>transfer_id</code>. Exactly one of the two must be set; neither is <code>INVALID_ARGUMENT</code>. Required for a WARM transfer. |
+| mode | [TransferMode](#ondewo.vtsi.TransferMode) |  | How to transfer. Unspecified means <code>TRANSFER_MODE_BLIND</code>: the call is handed to the dialplan, and a target that is busy or does not answer after the REFER was accepted loses the caller. <code>TRANSFER_MODE_WARM</code> rings the target first and keeps the caller with the bot when the target does not join; it needs a typed <code>target</code> other than an IVR menu. An unknown value is <code>INVALID_ARGUMENT</code> (<code>reason=invalid-mode</code>) |
+| headers | [TransferCallRequest.HeadersEntry](#ondewo.vtsi.TransferCallRequest.HeadersEntry) | repeated | Optional headers handed to the transfer target. Keys must match <code>X-ondewo-[A-Za-z0-9-]{1,64}</code>, at most 16 entries, values at most 256 bytes. Merged over the call&apos;s own headers. They are delivered through the dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone number target. <p>The call&apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named here replacing the call&apos;s header of the same name, and the same name given twice in different case is refused. A key, count or value outside the limits, or a value with a control character, is refused before anything is sent (<code>error_reason</code> <code>invalid-header</code> / <code>too-many-headers</code>), and the call is untouched. Example: <code>{&quot;X-ondewo-customer-id&quot;: &quot;4711&quot;}</code> lets the receiving agent&apos;s softphone or listener see which customer is coming.</p> |
+| ring_timeout_s | [int32](#int32) |  | WARM only: how long the target may ring, in seconds, <code>5</code> to <code>120</code>. <code>0</code> means <code>30</code>. When the target has not answered by then, the transfer ends with its no-answer outcome and the caller stays with the bot. Checked also on a BLIND transfer, where it has no effect: any other value is <code>INVALID_ARGUMENT</code> (<code>reason=invalid-ring-timeout</code>) |
+| request_id | [string](#string) |  | Optional idempotency key, with the semantics of <code>InviteToCallRequest.request_id</code>: 1 to 255 visible ASCII characters, scoped to <code>call_name</code>. A repeated request with the same <code>call_name</code> and <code>request_id</code> returns the <code>TransferCallResponse</code> of the first request instead of transferring again, for as long as the call record exists; the same key with a different target, mode, headers, ring timeout or <code>warm_transfer_config</code> is refused with <code>INVALID_ARGUMENT</code> and <code>reason=request-id-conflict</code>. A first request that was refused with a gRPC status stored nothing, so its retry runs again; a first request that answered an outcome (also a telephony failure such as <code>TRANSFER_OUTCOME_TIMEOUT</code>) is replayed. A replay writes no second audit record and emits no event. Empty means no deduplication. In a <code>TransferCallsRequest</code> each entry carries its own key. |
+| warm_transfer_config | [WarmTransferConfig](#ondewo.vtsi.WarmTransferConfig) |  | WARM only: the warm intro of this transfer, merged field by field over the call&apos;s <code>VoiceInteractionConfig.warm_transfer_config</code> and the project&apos;s <code>VtsiProject.warm_transfer_defaults</code> (see <code>WarmTransferConfig</code>): a field set here wins for this transfer only, a field left unset takes the call&apos;s value, then the project&apos;s, then the built-in default documented at the field (for <code>ready_question</code>, <code>accept_question</code>, <code>decline_reason_question</code>, <code>caller_declined_message</code> and <code>caller_unreachable_message</code>, the NLU agent&apos;s warm transfer text comes before the built-in one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels alone decide whether the intro runs. Set with <code>TRANSFER_MODE_BLIND</code> it is refused with <code>INVALID_ARGUMENT</code>. When the effective config enables the intro, the target must be a human (<code>phone_number</code> or <code>softphone_account_name</code>; a listener, the listener queue or an IVR menu is refused with <code>INVALID_ARGUMENT</code> <code>reason=warm-intro-target-not-human</code>), and these preconditions are checked before anything rings, each refused with <code>FAILED_PRECONDITION</code> and the reason: <code>warm-intro-disabled</code> (the deployment switch is off), <code>asterisk-not-local</code> / <code>asterisk-version-unsupported</code>, <code>no-nlu-session</code> (the call has no live NLU session), <code>warm-intro-needs-listener</code> (the project has no listener to run the intro), <code>warm-intro-cross-project</code> (the listeners use another NLU project than the call), <code>warm-intro-notice-unsupported</code> (the call&apos;s SIP container cannot deliver the outcome to the caller), <code>call-control-disabled</code> and <code>phase-b-not-enabled</code>. The response is then <code>TRANSFER_OUTCOME_PENDING</code>; the outcome arrives in <code>Call.last_transfer</code> and the events <code>VTSI_EVENT_CALL_WARM_INTRO_*</code> |
 
 
 
@@ -23317,7 +25273,7 @@ Response to transfer a call to a phone number or voip number
 | call_name | [string](#string) |  | call name to transfer For listener this is <pre><code>projects/&lt;project_uuid&gt;/listeners/&lt;listener_uuid&gt;/calls/&lt;call_uuid&gt;</code></pre> For callers this is <pre><code>projects/&lt;project_uuid&gt;/callers/&lt;caller_uuid&gt;/calls/&lt;call_uuid&gt;</code></pre> |
 | transfer_id | [string](#string) |  | The legacy raw target of the request (<code>TransferCallRequest.transfer_id</code>), echoed; empty for a typed <code>target</code> (see <code>resolved_target</code>) |
 | error_message | [string](#string) |  | Empty unless the transfer failed. <code>TransferCall</code> reports a refusal before any side effect as a gRPC status and a telephony outcome in <code>outcome</code> / <code>error_reason</code>, so it is empty there. In an entry of <code>TransferCallsResponse</code> it is the error of an entry <code>TransferCall</code> would have refused with a gRPC status, prefixed with the name of that status code, e.g. <code>FAILED_PRECONDITION: reason=call-not-connected</code>. |
-| outcome | [TransferOutcome](#ondewo.vtsi.TransferOutcome) |  | Outcome of the transfer |
+| outcome | [TransferOutcome](#ondewo.vtsi.TransferOutcome) |  | Outcome of the transfer. A WARM transfer with a warm intro answers <code>TRANSFER_OUTCOME_PENDING</code>; its final outcome arrives in <code>Call.last_transfer</code> and the events |
 | resolved_target | [string](#string) |  | The dialplan extension the target resolved to, e.g. <code>ondewo0007</code>, a softphone user name, <code>ondewoqueue</code> or the E.164 number |
 | sip_response_code | [int32](#int32) |  | SIP response code of the REFER where known (<code>202</code> accepted, the refusal code otherwise), else <code>0</code> |
 | error_reason | [string](#string) |  | Stable reason token of a refusal or failure, e.g. <code>target-not-registered</code>, <code>listener-busy</code>, <code>queue-empty</code>, <code>self-transfer</code>, <code>number-not-allowed</code>; empty on success |
@@ -23363,8 +25319,7 @@ Response to transfer a call to a phone number or voip number
 <a name="ondewo.vtsi.TransferOutcomeCount"></a>
 
 ### TransferOutcomeCount
-Number of calls whose last transfer attempt had one outcome, an entry of
-<code>CallStatistics.transfer_outcome_counts</code>.
+Number of calls whose last transfer attempt had one outcome, an entry of <code>CallStatistics.transfer_outcome_counts</code>.
 
 
 | Field | Type | Label | Description |
@@ -23397,8 +25352,7 @@ The request message for <a href="index.html#ondewo.vtsi.Calls.UpdateCall">Calls.
 <a name="ondewo.vtsi.UpdateCallResponse"></a>
 
 ### UpdateCallResponse
-The response message for <a href="index.html#ondewo.vtsi.Calls.UpdateCall">Calls.UpdateCall</a>, and one entry
-of <code>UpdateCallsResponse</code>.
+The response message for <a href="index.html#ondewo.vtsi.Calls.UpdateCall">Calls.UpdateCall</a>, and one entry of <code>UpdateCallsResponse</code>.
 
 
 | Field | Type | Label | Description |
@@ -23420,8 +25374,8 @@ The request message for <a href="index.html#ondewo.vtsi.Calls.UpdateCaller">Call
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| caller | [Caller](#ondewo.vtsi.Caller) |  | The caller to update, identified by <code>caller.name</code> (<pre><code>projects/&lt;project_uuid&gt;/callers/&lt;caller_uuid&gt;</code></pre>), carrying the new values of the fields named in <code>update_mask</code>. Its fields that no path names are ignored. |
-| update_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Required. Paths relative to <code>Caller</code>, WITHOUT a <code>caller.</code> prefix. Updatable paths: <code>sip_caller_config</code> and <code>common_services_config</code>, each also as any nested sub-path (e.g. <code>sip_caller_config.callee_id</code>, <code>sip_caller_config.sip_headers</code>, <code>sip_caller_config.sip_base_config.sip_sim_version</code>, <code>common_services_config.nlu_vtsi_config.agent_name</code>). An empty mask, or an unknown, output-only or immutable path (<code>name</code>, <code>call_name</code>, <code>vtsi_project_name</code>, <code>active</code>, <code>sip_status_type</code>, <code>created_at</code>, <code>pooled</code>, <code>campaign_name</code>; a nested path is checked against the message type it names), is rejected with <code>INVALID_ARGUMENT</code> naming the path, and nothing is written. <p>The semantics are those of <code>UpdateCampaignRequest.update_mask</code> for the campaign call defaults:</p> <ul> <li>a path naming a message field REPLACES that whole message with the one sent; an unset one clears it (the create default of a message field is unset);</li> <li>a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is replaced as a whole, never appended to; a named scalar left at its zero value writes what <code>StartCaller</code> stores for that value (the create default);</li> <li>a field that no path names is left untouched;</li> <li>a path naming a member of a <code>oneof</code> (e.g. <code>common_services_config.nlu_vtsi_config.auth_token</code>) SETS that member, clearing the other members, when the request&apos;s <code>caller</code> has that member set; when it does not, the path CLEARS the member if it is the stored active one and changes nothing otherwise;</li> <li>a path BELOW a repeated or map field (e.g. <code>sip_caller_config.sip_headers.X-Foo</code>) is rejected with <code>INVALID_ARGUMENT</code> naming it: name the repeated or map field itself;</li> <li>a path and a sub-path of it in the same mask act as the shorter path alone.</li> </ul> <p>The resulting stored configuration must be one a <code>StartCallerRequest</code> carrying it would be accepted with; otherwise the request is rejected with <code>INVALID_ARGUMENT</code> and nothing is written.</p> <p>Credentials: values written to credential-bearing fields are stored like those of <code>StartCaller</code> and never logged. A caller that is returned the redacted <code>common_services_config</code> (see <code>GetCaller</code>) and writes it back whole with the path <code>common_services_config</code> overwrites the stored credentials with the withheld (empty) ones; update a sub-path instead.</p> |
+| caller | [Caller](#ondewo.vtsi.Caller) |  | The caller to update, identified by <code>caller.name</code> (<pre><code>projects/&lt;project_uuid&gt;/callers/&lt;caller_uuid&gt;</code></pre>), carrying the new values of the fields named in <code>update_mask</code>. Its fields that no path names are ignored. <p>What the new values change: the caller&apos;s STORED configuration, never a call. A call that is running or was already placed keeps the configuration its container was deployed with. A one-shot caller places no further call, so for it the update changes only what is stored and returned. A pooled caller is deployed from the stored configuration only when the server recycles the project&apos;s pooled callers (see <code>Calls.UpdateCaller</code>); until then it keeps running, and being matched by, the configuration it was deployed with. To place a call with a new configuration, start a new caller with it.</p> |
+| update_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Required. Paths relative to <code>Caller</code>, WITHOUT a <code>caller.</code> prefix. Updatable paths: <code>sip_caller_config</code> and <code>common_services_config</code>, each also as any nested sub-path (e.g. <code>sip_caller_config.callee_id</code>, <code>sip_caller_config.sip_headers</code>, <code>sip_caller_config.sip_base_config.sip_sim_version</code>, <code>common_services_config.nlu_vtsi_config.agent_name</code>). An empty mask, or an unknown, output-only or immutable path (<code>name</code>, <code>call_name</code>, <code>vtsi_project_name</code>, <code>active</code>, <code>sip_status_type</code>, <code>created_at</code>, <code>pooled</code>, <code>campaign_name</code>; a nested path is checked against the message type it names), is rejected with <code>INVALID_ARGUMENT</code> naming the path, and nothing is written. <p>The semantics are those of <code>UpdateCampaignRequest.update_mask</code> for the campaign call defaults:</p> <ul> <li>a path naming a message field REPLACES that whole message with the one sent; an unset one clears it (the create default of a message field is unset);</li> <li>a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is replaced as a whole, never appended to; a named scalar left at its zero value writes what <code>StartCaller</code> stores for that value (the create default);</li> <li>a path naming an <code>optional</code> field (e.g. <code>common_services_config.voice_interaction_config.interruption_handling_config.enabled</code>) writes the value sent when the request&apos;s <code>caller</code> sets it, <code>false</code> and <code>0</code> included, and CLEARS it when it does not, so that the configuration inherits that setting again (the deployment-wide <code>ONDEWO_VTSI_*</code> setting, otherwise the built-in default);</li> <li>a field that no path names is left untouched;</li> <li>a path naming a member of a <code>oneof</code> (e.g. <code>common_services_config.nlu_vtsi_config.auth_token</code>) SETS that member, clearing the other members, when the request&apos;s <code>caller</code> has that member set; when it does not, the path CLEARS the member if it is the stored active one and changes nothing otherwise;</li> <li>a path BELOW a repeated or map field (e.g. <code>sip_caller_config.sip_headers.X-Foo</code>) is rejected with <code>INVALID_ARGUMENT</code> naming it: name the repeated or map field itself;</li> <li>a path and a sub-path of it in the same mask act as the shorter path alone.</li> </ul> <p>The resulting stored configuration must be one a <code>StartCallerRequest</code> carrying it would be accepted with; otherwise the request is rejected with <code>INVALID_ARGUMENT</code> and nothing is written.</p> <p>Credentials: values written to credential-bearing fields are stored like those of <code>StartCaller</code> and never logged. A caller that is returned the redacted <code>common_services_config</code> (see <code>GetCaller</code>) and writes it back whole with the path <code>common_services_config</code> overwrites the stored credentials with the withheld (empty) ones; update a sub-path instead.</p> |
 | field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in <code>UpdateCallerResponse.caller</code>, relative to the <code>Caller</code> message (no <code>caller.</code> prefix), e.g. <code>sip_caller_config.callee_id</code>. Nested paths through singular message fields are allowed; a path below a repeated or map field is not. <code>caller.name</code> and the other fields of the response are always populated. Unset or empty returns every field. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it, before anything is written. The returned caller is the one <code>GetCaller</code> with <code>call_view = FULL</code> would return after the update, including the server&apos;s role-based redaction of <code>common_services_config</code>, and the mask is applied after that redaction, so it can only narrow the response. In an entry of <code>UpdateCallersRequest</code> it must be unset (use <code>UpdateCallersRequest.field_mask</code>). |
 | validate_only | [bool](#bool) |  | Optional. Dry run: when true, the request runs every validation <code>UpdateCaller</code> runs (the <code>update_mask</code> rules, the credential rule and the validation of the resulting configuration as a <code>StartCallerRequest</code>, the live checks against the upstream services included) but writes NOTHING and emits no event. It answers with the same error a real request would answer, or with the response a real request would return: the caller as it would be after the update. It does not wait for a running update, deploy or undeploy of the project. Default false. A server older than 9.1.0 ignores this field and runs the request for real; check the server version before relying on it. In an entry of <code>UpdateCallersRequest</code> it must be unset (use <code>UpdateCallersRequest.validate_only</code>). |
 
@@ -23433,8 +25387,7 @@ The request message for <a href="index.html#ondewo.vtsi.Calls.UpdateCaller">Call
 <a name="ondewo.vtsi.UpdateCallerResponse"></a>
 
 ### UpdateCallerResponse
-The response message for <a href="index.html#ondewo.vtsi.Calls.UpdateCaller">Calls.UpdateCaller</a>, and one
-entry of <code>UpdateCallersResponse</code>.
+The response message for <a href="index.html#ondewo.vtsi.Calls.UpdateCaller">Calls.UpdateCaller</a>, and one entry of <code>UpdateCallersResponse</code>.
 
 
 | Field | Type | Label | Description |
@@ -23452,21 +25405,14 @@ entry of <code>UpdateCallersResponse</code>.
 
 ### UpdateCallersRequest
 The request message for <a href="index.html#ondewo.vtsi.Calls.UpdateCallers">Calls.UpdateCallers</a>.
-<p>Rejected as a whole, nothing being written, with: <code>INVALID_ARGUMENT</code> for a malformed
-<code>vtsi_project_name</code>, no entry, more than 1000 entries, two entries naming the same caller, an entry
-whose <code>caller.name</code> is malformed or whose project segment differs from
-<code>vtsi_project_name</code>, an entry with its own <code>field_mask</code> or <code>validate_only</code> set, or an unknown
-<code>field_mask</code> path (each naming the entry index or the path); <code>NOT_FOUND</code> for an unknown
-project; with authorization enforced <code>PERMISSION_DENIED</code> for a project the caller holds no role on
-or a role below the one <code>UpdateCaller</code> requires. Every other error is reported per entry, e.g. a
-well-formed name of the right project that names no caller is that entry&apos;s
-<code>NOT_FOUND</code>.</p>
+
+Rejected as a whole, nothing being written, with: <code>INVALID_ARGUMENT</code> for a malformed <code>vtsi_project_name</code>, no entry, more than 1000 entries, two entries naming the same caller, an entry whose <code>caller.name</code> is malformed or whose project segment differs from <code>vtsi_project_name</code>, an entry with its own <code>field_mask</code> or <code>validate_only</code> set, or an unknown <code>field_mask</code> path (each naming the entry index or the path); <code>NOT_FOUND</code> for an unknown project; with authorization enforced <code>PERMISSION_DENIED</code> for a project the caller holds no role on or a role below the one <code>UpdateCaller</code> requires. Every other error is reported per entry, e.g. a well-formed name of the right project that names no caller is that entry&apos;s <code>NOT_FOUND</code>.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | vtsi_project_name | [string](#string) |  | VTSI project of every caller of the request. The format is: <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
-| update_caller_requests | [UpdateCallerRequest](#ondewo.vtsi.UpdateCallerRequest) | repeated | The updates, applied one by one and each like <code>UpdateCaller</code>. |
+| update_caller_requests | [UpdateCallerRequest](#ondewo.vtsi.UpdateCallerRequest) | repeated | The updates, applied one by one and each like <code>UpdateCaller</code>: each changes the stored configuration of its caller only, and no running or placed call (see <code>UpdateCallerRequest.caller</code>). |
 | field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in the <code>caller</code> of EVERY entry of <code>UpdateCallersResponse.update_caller_responses</code>, relative to the <code>Caller</code> message (no prefix), as in <code>UpdateCallerRequest.field_mask</code>. <code>caller.name</code>, <code>name</code> and <code>error_message</code> of each entry and the response&apos;s own fields are always populated. |
 | validate_only | [bool](#bool) |  | Optional. Dry run of every entry, each like <code>UpdateCallerRequest.validate_only</code>: the request-level checks and every entry are validated and reported as for a real request, and nothing is written. The entries&apos; own <code>validate_only</code> must be unset. Default false. A server older than 9.1.0 ignores this field and runs the request for real; check the server version before relying on it. |
 
@@ -23496,14 +25442,8 @@ The response message for <a href="index.html#ondewo.vtsi.Calls.UpdateCallers">Ca
 
 ### UpdateCallsRequest
 The request message for <a href="index.html#ondewo.vtsi.Calls.UpdateCalls">Calls.UpdateCalls</a>.
-<p>Rejected as a whole exactly like <code>UpdateCallersRequest</code>, with calls instead of callers and
-<code>UpdateCall</code> as the role reference (<code>INVALID_ARGUMENT</code> for a malformed
-<code>vtsi_project_name</code>, no entry, more than 1000 entries, two entries naming the same call, an entry
-whose <code>call.name</code> is malformed or whose project segment differs from
-<code>vtsi_project_name</code>, an entry with its own <code>field_mask</code>, an unknown
-<code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project; <code>PERMISSION_DENIED</code>);
-every other error is reported per entry, e.g. a well-formed name of the right project that names no call is
-that entry&apos;s <code>NOT_FOUND</code>.</p>
+
+Rejected as a whole exactly like <code>UpdateCallersRequest</code>, with calls instead of callers and <code>UpdateCall</code> as the role reference (<code>INVALID_ARGUMENT</code> for a malformed <code>vtsi_project_name</code>, no entry, more than 1000 entries, two entries naming the same call, an entry whose <code>call.name</code> is malformed or whose project segment differs from <code>vtsi_project_name</code>, an entry with its own <code>field_mask</code>, an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project; <code>PERMISSION_DENIED</code>); every other error is reported per entry, e.g. a well-formed name of the right project that names no call is that entry&apos;s <code>NOT_FOUND</code>.
 
 
 | Field | Type | Label | Description |
@@ -23542,7 +25482,7 @@ The request message for <a href="index.html#ondewo.vtsi.Calls.UpdateListener">Ca
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| listener | [Listener](#ondewo.vtsi.Listener) |  | The listener to update, identified by <code>listener.name</code> (<pre><code>projects/&lt;project_uuid&gt;/listeners/&lt;listener_uuid&gt;</code></pre>), carrying the new values of the fields named in <code>update_mask</code>. Its fields that no path names are ignored. |
+| listener | [Listener](#ondewo.vtsi.Listener) |  | The listener to update, identified by <code>listener.name</code> (<pre><code>projects/&lt;project_uuid&gt;/listeners/&lt;listener_uuid&gt;</code></pre>), carrying the new values of the fields named in <code>update_mask</code>. Its fields that no path names are ignored. <p>What the new values change: the listener&apos;s STORED configuration. <code>UpdateListener</code> does NOT redeploy the listener: its running container answers its current call and every following inbound call with the configuration it was deployed with. The stored configuration takes effect only when the server recreates the listener from it, i.e. when it recycles the project&apos;s listeners onto its Asterisk (an <code>UpdateVtsiProject</code> of a deployed project, the recovery after the project&apos;s Asterisk restarted, a change of the project&apos;s TLS trust anchor); a restart of the same container keeps the old configuration. To make every following call use the new configuration at once, stop the listener and start a new one with it.</p> |
 | update_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Required. Paths relative to <code>Listener</code>, WITHOUT a <code>listener.</code> prefix. Updatable paths: <code>sip_base_config</code> and <code>common_services_config</code>, each also as any nested sub-path (e.g. <code>sip_base_config.sip_sim_version</code>, <code>common_services_config.nlu_vtsi_config.agent_name</code>). <code>name</code>, <code>call_name</code>, <code>vtsi_project_name</code>, <code>active</code>, <code>sip_status_type</code> and <code>created_at</code> are output only. Rejections, path semantics, validation (against a <code>StartListenerRequest</code> carrying the result) and the credential note are exactly those of <code>UpdateCallerRequest.update_mask</code>. |
 | field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in <code>UpdateListenerResponse.listener</code>, relative to the <code>Listener</code> message (no <code>listener.</code> prefix), with the rules of <code>UpdateCallerRequest.field_mask</code> (<code>GetListener</code> with <code>call_view = FULL</code> after the update, redacted, then masked). In an entry of <code>UpdateListenersRequest</code> it must be unset (use <code>UpdateListenersRequest.field_mask</code>). |
 | validate_only | [bool](#bool) |  | Optional. Dry run, as <code>UpdateCallerRequest.validate_only</code> with <code>UpdateListener</code> and a <code>StartListenerRequest</code> as the validation of the result: nothing is written, the response is the listener as it would be after the update. Default false. A server older than 9.1.0 ignores this field and runs the request for real; check the server version before relying on it. In an entry of <code>UpdateListenersRequest</code> it must be unset (use <code>UpdateListenersRequest.validate_only</code>). |
@@ -23555,8 +25495,7 @@ The request message for <a href="index.html#ondewo.vtsi.Calls.UpdateListener">Ca
 <a name="ondewo.vtsi.UpdateListenerResponse"></a>
 
 ### UpdateListenerResponse
-The response message for <a href="index.html#ondewo.vtsi.Calls.UpdateListener">Calls.UpdateListener</a>, and
-one entry of <code>UpdateListenersResponse</code>.
+The response message for <a href="index.html#ondewo.vtsi.Calls.UpdateListener">Calls.UpdateListener</a>, and one entry of <code>UpdateListenersResponse</code>.
 
 
 | Field | Type | Label | Description |
@@ -23574,15 +25513,14 @@ one entry of <code>UpdateListenersResponse</code>.
 
 ### UpdateListenersRequest
 The request message for <a href="index.html#ondewo.vtsi.Calls.UpdateListeners">Calls.UpdateListeners</a>.
-<p>Rejected as a whole exactly like <code>UpdateCallersRequest</code>, with listeners instead of callers and
-<code>UpdateListener</code> as the role reference; every other error is reported per entry, e.g. a
-well-formed name of the right project that names no listener is that entry&apos;s <code>NOT_FOUND</code>.</p>
+
+Rejected as a whole exactly like <code>UpdateCallersRequest</code>, with listeners instead of callers and <code>UpdateListener</code> as the role reference; every other error is reported per entry, e.g. a well-formed name of the right project that names no listener is that entry&apos;s <code>NOT_FOUND</code>.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | vtsi_project_name | [string](#string) |  | VTSI project of every listener of the request. The format is: <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
-| update_listener_requests | [UpdateListenerRequest](#ondewo.vtsi.UpdateListenerRequest) | repeated | The updates, applied one by one and each like <code>UpdateListener</code>. |
+| update_listener_requests | [UpdateListenerRequest](#ondewo.vtsi.UpdateListenerRequest) | repeated | The updates, applied one by one and each like <code>UpdateListener</code>: each changes the stored configuration of its listener only, which its calls use once the server recreates the listener, never before (see <code>UpdateListenerRequest.listener</code>). |
 | field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in the <code>listener</code> of EVERY entry of <code>UpdateListenersResponse.update_listener_responses</code>, relative to the <code>Listener</code> message (no prefix), as in <code>UpdateListenerRequest.field_mask</code>. <code>listener.name</code>, <code>name</code> and <code>error_message</code> of each entry and the response&apos;s own fields are always populated. |
 | validate_only | [bool](#bool) |  | Optional. Dry run of every entry, each like <code>UpdateListenerRequest.validate_only</code>; nothing is written. The entries&apos; own <code>validate_only</code> must be unset. Default false. A server older than 9.1.0 ignores this field and runs the request for real; check the server version before relying on it. |
 
@@ -23611,8 +25549,7 @@ The response message for <a href="index.html#ondewo.vtsi.Calls.UpdateListeners">
 <a name="ondewo.vtsi.UpdateScheduledCallerRequest"></a>
 
 ### UpdateScheduledCallerRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Calls.UpdateScheduledCaller">Calls.UpdateScheduledCaller</a>.
+The request message for <a href="index.html#ondewo.vtsi.Calls.UpdateScheduledCaller">Calls.UpdateScheduledCaller</a>.
 
 
 | Field | Type | Label | Description |
@@ -23631,7 +25568,7 @@ The request message for
 <a name="ondewo.vtsi.BotPolicyOnJoin"></a>
 
 ### BotPolicyOnJoin
-<p>What the bot does while a CONFERENCE participant is ringing or joined</p>
+What the bot does while a CONFERENCE participant is ringing or joined
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -23645,7 +25582,7 @@ The request message for
 <a name="ondewo.vtsi.CallAudioEndReason"></a>
 
 ### CallAudioEndReason
-<p>Why a call audio stream ended</p>
+Why a call audio stream ended
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -23662,7 +25599,7 @@ The request message for
 <a name="ondewo.vtsi.CallAudioMode"></a>
 
 ### CallAudioMode
-<p>Mode of a call audio stream</p>
+Mode of a call audio stream
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -23675,7 +25612,7 @@ The request message for
 <a name="ondewo.vtsi.CallMediaSetting"></a>
 
 ### CallMediaSetting
-<p>Desired setting of one media control flag of a call</p>
+Desired setting of one media control flag of a call
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -23714,10 +25651,8 @@ Whether a call is active (set up or connected) or not, as a filter value of <cod
 
 ### CallType
 The kind of resource a call, a status or a statistics bucket belongs to.
-<p>Quirk kept for wire compatibility: the zero value is <code>BOTH</code>, not an <code>*_UNSPECIFIED</code>
-sentinel. It is never the type of a stored call: <code>Call.call_type</code> is <code>LISTENER</code>,
-<code>CALLER</code> or, for a call placed by a scheduled caller, <code>SCHEDULED_CALLER</code>. In
-<code>CallFilter.call_types</code> an empty list, or a list holding <code>BOTH</code>, matches every call.</p>
+
+Quirk kept for wire compatibility: the zero value is <code>BOTH</code>, not an <code>*_UNSPECIFIED</code> sentinel. It is never the type of a stored call: <code>Call.call_type</code> is <code>LISTENER</code>, <code>CALLER</code> or, for a call placed by a scheduled caller, <code>SCHEDULED_CALLER</code>. In <code>CallFilter.call_types</code> an empty list, or a list holding <code>BOTH</code>, matches every call.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -23731,11 +25666,7 @@ sentinel. It is never the type of a stored call: <code>Call.call_type</code> is 
 <a name="ondewo.vtsi.CallView"></a>
 
 ### CallView
-How much of a <code>Call</code>, <code>Caller</code>, <code>Listener</code> or <code>ScheduledCaller</code> a read
-RPC populates. The <code>call_view</code> fields that take it are <code>optional</code>, so an unset view can be
-told apart from <code>MINIMUM</code>; each request documents what an unset view means. Quirk kept for wire
-compatibility: the zero value is <code>MINIMUM</code>, not an <code>*_UNSPECIFIED</code> sentinel, so a client
-that SETS the field to its zero value asks for the minimum view.
+How much of a <code>Call</code>, <code>Caller</code>, <code>Listener</code> or <code>ScheduledCaller</code> a read RPC populates. The <code>call_view</code> fields that take it are <code>optional</code>, so an unset view can be told apart from <code>MINIMUM</code>; each request documents what an unset view means. Quirk kept for wire compatibility: the zero value is <code>MINIMUM</code>, not an <code>*_UNSPECIFIED</code> sentinel, so a client that SETS the field to its zero value asks for the minimum view.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -23748,9 +25679,7 @@ that SETS the field to its zero value asks for the minimum view.
 <a name="ondewo.vtsi.ParticipantEndReason"></a>
 
 ### ParticipantEndReason
-<p>Why an invited participant failed or left: the typed form of <code>CallParticipant.end_reason</code>, one value
-per string that field documents. New values may be added; a client that meets a value it does not know reads
-<code>CallParticipant.end_reason</code> instead.</p>
+Why an invited participant failed or left: the typed form of <code>CallParticipant.end_reason</code>, one value per string that field documents. New values may be added; a client that meets a value it does not know reads <code>CallParticipant.end_reason</code> instead.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -23770,7 +25699,7 @@ per string that field documents. New values may be added; a client that meets a 
 <a name="ondewo.vtsi.ParticipantMode"></a>
 
 ### ParticipantMode
-<p>How an invited participant takes part in a call</p>
+How an invited participant takes part in a call
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -23783,7 +25712,7 @@ per string that field documents. New values may be added; a client that meets a 
 <a name="ondewo.vtsi.ParticipantState"></a>
 
 ### ParticipantState
-<p>State of an invited participant</p>
+State of an invited participant
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -23814,7 +25743,7 @@ Lifecycle state of a ScheduledCaller
 <a name="ondewo.vtsi.TransferMode"></a>
 
 ### TransferMode
-<p>How a call is transferred</p>
+How a call is transferred
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -23827,19 +25756,23 @@ Lifecycle state of a ScheduledCaller
 <a name="ondewo.vtsi.TransferOutcome"></a>
 
 ### TransferOutcome
-<p>Outcome of a transfer</p>
+Outcome of a transfer
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
 | TRANSFER_OUTCOME_UNSPECIFIED | 0 | No outcome recorded |
 | TRANSFER_OUTCOME_ACCEPTED | 1 | BLIND: the REFER was accepted and the bot left the call. WARM: the target answered and was bridged, and the bot left the call |
-| TRANSFER_OUTCOME_PENDING | 2 | WARM: the target is ringing. Follow <code>VTSI_EVENT_CALL_TRANSFERRED</code> / <code>VTSI_EVENT_CALL_TRANSFER_FAILED</code> or <code>Call.last_transfer</code> |
+| TRANSFER_OUTCOME_PENDING | 2 | WARM: the target is ringing (with a warm intro: the target is ringing or being briefed). Follow <code>VTSI_EVENT_CALL_TRANSFERRED</code> / <code>VTSI_EVENT_CALL_TRANSFER_FAILED</code> (and the <code>VTSI_EVENT_CALL_WARM_INTRO_*</code> events) or <code>Call.last_transfer</code> |
 | TRANSFER_OUTCOME_TARGET_INVALID | 3 | Refused before anything was sent; the call is untouched. <code>error_reason</code> says why |
 | TRANSFER_OUTCOME_REFER_REJECTED | 4 | The SIP server refused the REFER (including an unknown target extension); the call is KEPT with the bot. <code>sip_response_code</code> carries the code where known |
 | TRANSFER_OUTCOME_TIMEOUT | 5 | No answer to the REFER in time, or (WARM) the target did not answer; the call is KEPT with the bot |
 | TRANSFER_OUTCOME_CALL_ENDED | 6 | The far end left the call during the attempt |
 | TRANSFER_OUTCOME_CALL_SCOPE_MISMATCH | 7 | The call this request names is no longer the call the container is serving (e.g. the next call of a persistent listener); nothing was sent |
 | TRANSFER_OUTCOME_SIP_UNREACHABLE | 8 | The call&apos;s SIP container could not be reached |
+| TRANSFER_OUTCOME_DECLINED | 9 | Warm intro: the target declined; the call stays with the bot, which tells the caller |
+| TRANSFER_OUTCOME_NO_DECISION | 10 | Warm intro: the target answered but gave no decision in time; the call stays with the bot |
+| TRANSFER_OUTCOME_TARGET_UNAVAILABLE | 11 | Warm intro: the target answered but is gone (hung up during the intro, a mailbox is suspected); the call stays with the bot. <code>CallTransferRecord.warm_intro.cause</code> says which |
+| TRANSFER_OUTCOME_INTRO_UNAVAILABLE | 12 | Warm intro: the intro could not run and <code>WarmTransferConfig.on_intro_unavailable</code> is <code>WARM_INTRO_UNAVAILABLE_POLICY_RETURN_TO_CALLER</code>; the target was hung up and the call stays with the bot |
 
 
  <!-- end enums -->
@@ -23850,7 +25783,7 @@ Lifecycle state of a ScheduledCaller
 <a name="ondewo.vtsi.Calls"></a>
 
 ### Calls
-<p>ONDEWO VTSI API</p>
+ONDEWO VTSI API
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
@@ -23887,7 +25820,7 @@ Lifecycle state of a ScheduledCaller
 | StopCall | [StopCallRequest](#ondewo.vtsi.StopCallRequest) | [StopCallResponse](#ondewo.vtsi.StopCallResponse) | <p>Stops a call: hangs it up if it is still active and stops (releases) the listener or caller that serves it, like <code>StopCaller</code> / <code>StopListener</code>. A call that already ended is not an error: its listener or caller is still released if it is deployed, and when there was nothing left to release the response carries <code>error_message = Call ... was not released</code>, so a repeat succeeds with that message.</p> <p>Errors are gRPC status codes: <code>INVALID_ARGUMENT</code> for a malformed request or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project or call, or a call of another project; with authorization enforced <code>PERMISSION_DENIED</code>.</p> <p>Events: <code>VTSI_EVENT_CALL_STOPPED</code>, and <code>VTSI_EVENT_CALLER_STOPPED</code> / <code>VTSI_EVENT_LISTENER_STOPPED</code> for the released resource.</p> <p>Authorization: <code>PROJECT_EXECUTOR</code> or higher on the project.</p> |
 | StopCalls | [StopCallsRequest](#ondewo.vtsi.StopCallsRequest) | [StopCallsResponse](#ondewo.vtsi.StopCallsResponse) | <p>Stops several calls of one project, each like <code>StopCall</code>, at most 1000 distinct names. Not atomic: every call is stopped on its own and reported in its own entry, in request order; a failed entry carries an <code>error_message</code> prefixed with the gRPC status code name <code>StopCall</code> would have answered and does not stop the others. No entry, more than 1000 names or a malformed <code>vtsi_project_name</code> is <code>INVALID_ARGUMENT</code>, an unknown project <code>NOT_FOUND</code>, and then nothing is stopped.</p> <p>Authorization: as <code>StopCall</code>.</p> |
 | StopAllCalls | [StopAllCallsRequest](#ondewo.vtsi.StopAllCallsRequest) | [StopCallsResponse](#ondewo.vtsi.StopCallsResponse) | <p>Stops every call of a VTSI project (listener and caller calls alike), or, with <code>call_filter</code>, those it matches, each like <code>StopCall</code>. Not atomic and not bounded in size; a project with nothing to stop answers an empty response, so the RPC is idempotent. If a stop fails part-way, the remaining calls are still stopped one by one and every call gets its own entry.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for a malformed request, an invalid <code>call_filter</code> or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project or campaign; with authorization enforced <code>PERMISSION_DENIED</code>.</p> <p>Authorization: <code>PROJECT_EXECUTOR</code> or higher on the project.</p> |
-| TransferCall | [TransferCallRequest](#ondewo.vtsi.TransferCallRequest) | [TransferCallResponse](#ondewo.vtsi.TransferCallResponse) | <p>Transfer a call to a phone number, a softphone account, another listener or the listener queue.</p> <p>The target is either the typed <code>target</code> or the legacy raw <code>transfer_id</code>, never both. It is resolved and validated before anything is sent; an invalid target is answered with <code>TRANSFER_OUTCOME_TARGET_INVALID</code> and an <code>error_reason</code>, and the call is untouched.</p> <p><code>TRANSFER_MODE_BLIND</code> (default) sends a SIP REFER and reports its outcome: a refused REFER keeps the call with the bot. <code>TRANSFER_MODE_WARM</code> rings the target into the call first, and the bot leaves only after the target joined (Asterisk 22 only).</p> <p>Telephony outcomes (busy, no answer, REFER rejected) are successful RPCs carrying an <code>outcome</code>. Refusals before any side effect also return a gRPC status with <code>reason=&lt;token&gt;</code> in its details: <code>INVALID_ARGUMENT</code> (both targets set, malformed target), <code>NOT_FOUND</code> (call or target not found, including another project&apos;s), <code>FAILED_PRECONDITION</code> (<code>call-not-connected</code>, <code>amd-in-progress</code>, <code>call-not-yet-identified</code>, <code>participants-present</code>, <code>asterisk-version-unsupported</code>, <code>sip-image-too-old</code>), <code>ABORTED</code> (<code>transfer-in-progress</code>), <code>UNAVAILABLE</code> (<code>sip-unreachable</code>).</p> <p>Authorization: requires the role <code>PROJECT_DEVELOPER</code> or higher on the project, and the server&apos;s Keycloak auth mode <code>ENFORCE</code>; otherwise <code>PERMISSION_DENIED</code>, or <code>FAILED_PRECONDITION</code> with <code>reason=call-supervision-requires-auth</code> when auth is not enforced. Every action writes an audit record (who, call, when, mode, target). No announcement is played to the caller.</p> |
+| TransferCall | [TransferCallRequest](#ondewo.vtsi.TransferCallRequest) | [TransferCallResponse](#ondewo.vtsi.TransferCallResponse) | <p>Transfer a call to a phone number, a softphone account, another listener, the listener queue or a published IVR menu.</p> <p>The target is either the typed <code>target</code> or the legacy raw <code>transfer_id</code>, never both. It is resolved and validated before anything is sent; an invalid target is answered with <code>TRANSFER_OUTCOME_TARGET_INVALID</code> and an <code>error_reason</code>, and the call is untouched.</p> <p><code>TRANSFER_MODE_BLIND</code> (default) sends a SIP REFER and reports its outcome: a refused REFER keeps the call with the bot. <code>TRANSFER_MODE_WARM</code> rings the target into the call first, and the bot leaves only after the target joined (Asterisk 22 only).</p> <p>A WARM transfer whose effective <code>WarmTransferConfig</code> is enabled runs a WARM INTRO: once the human target answers, an ONDEWO bot asks whether a person is on the line, briefs them and asks whether they accept; only an accepting target is joined. It answers <code>TRANSFER_OUTCOME_PENDING</code>, and the final outcome (<code>TRANSFER_OUTCOME_ACCEPTED</code>, <code>_DECLINED</code>, <code>_NO_DECISION</code>, <code>_TARGET_UNAVAILABLE</code>, <code>_INTRO_UNAVAILABLE</code>, or a busy / unanswered target&apos;s usual outcome) arrives in <code>Call.last_transfer</code> and the events. See <code>TransferCallRequest.warm_transfer_config</code> for its refusals.</p> <p>Telephony outcomes (busy, no answer, REFER rejected) are successful RPCs carrying an <code>outcome</code>. Refusals before any side effect also return a gRPC status with <code>reason=&lt;token&gt;</code> in its details: <code>INVALID_ARGUMENT</code> (both targets set, malformed target), <code>NOT_FOUND</code> (call or target not found, including another project&apos;s), <code>FAILED_PRECONDITION</code> (<code>call-not-connected</code>, <code>amd-in-progress</code>, <code>call-not-yet-identified</code>, <code>participants-present</code>, <code>asterisk-version-unsupported</code>, <code>sip-image-too-old</code>), <code>ABORTED</code> (<code>transfer-in-progress</code>), <code>UNAVAILABLE</code> (<code>sip-unreachable</code>).</p> <p>Authorization: requires the role <code>PROJECT_DEVELOPER</code> or higher on the project, and the server&apos;s Keycloak auth mode <code>ENFORCE</code>; otherwise <code>PERMISSION_DENIED</code>, or <code>FAILED_PRECONDITION</code> with <code>reason=call-supervision-requires-auth</code> when auth is not enforced. Every action writes an audit record (who, call, when, mode, target). No announcement is played to the caller.</p> |
 | TransferCalls | [TransferCallsRequest](#ondewo.vtsi.TransferCallsRequest) | [TransferCallsResponse](#ondewo.vtsi.TransferCallsResponse) | <p>Transfer several calls, each like <code>TransferCall</code>, at most 1000. Not atomic: every transfer is run on its own and reported in its own entry, in request order; an entry <code>TransferCall</code> would have refused with a gRPC status carries that refusal in its <code>error_message</code> (prefixed with the status code name) and does not stop the others. Idempotent per entry <code>request_id</code>.</p> <p>Authorization: requires the role <code>PROJECT_DEVELOPER</code> or higher on the project, and the server&apos;s Keycloak auth mode <code>ENFORCE</code>; otherwise <code>PERMISSION_DENIED</code>, or <code>FAILED_PRECONDITION</code> with <code>reason=call-supervision-requires-auth</code> when auth is not enforced. Every action writes an audit record (who, call, when, mode, target). No announcement is played to the caller.</p> |
 | GetCall | [GetCallRequest](#ondewo.vtsi.GetCallRequest) | [Call](#ondewo.vtsi.Call) | <p>Gets a call, populated according to <code>call_view</code> and <code>field_mask</code> (the call&apos;s log lines are read with <code>Logs.ListCallLogs</code>). <code>FULL</code> also returns every participant ever invited into the call (see <code>Call.participants</code>).</p> <p>Errors: <code>INVALID_ARGUMENT</code> for a malformed name or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project or call, or a call of another project; with authorization enforced <code>PERMISSION_DENIED</code>.</p> <p>Authorization: <code>PROJECT_EXECUTOR</code> or higher on the project.</p> |
 | ListCalls | [ListCallsRequest](#ondewo.vtsi.ListCallsRequest) | [ListCallsResponse](#ondewo.vtsi.ListCallsResponse) | <p>Lists the calls of a VTSI project, ended ones included, narrowed by <code>call_filter</code>, ordered by <code>call_sorting</code> (default: by <code>start_time</code>, oldest first) and paged with <code>page_size</code> / <code>page_token</code>; <code>total_size</code> counts every match.</p> <p>With <code>call_filter.campaign_name</code> or <code>call_filter.campaign_display_name</code> set, lists only the calls of that campaign: the calls placed by the attempts of its campaign calls.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for a malformed request, an invalid filter, a negative <code>page_size</code>, a <code>page_token</code> of another listing or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project or campaign; with authorization enforced <code>PERMISSION_DENIED</code>.</p> <p>Authorization: <code>PROJECT_EXECUTOR</code> or higher on the project.</p> |
@@ -23900,6 +25833,7 @@ Lifecycle state of a ScheduledCaller
 | InviteToCall | [InviteToCallRequest](#ondewo.vtsi.InviteToCallRequest) | [InviteToCallResponse](#ondewo.vtsi.InviteToCallResponse) | <p>Invite a registered softphone account of the project into a connected call. Returns the participant in <code>PARTICIPANT_STATE_RINGING</code>; follow <code>Call.participants</code> or the events <code>VTSI_EVENT_CALL_PARTICIPANT_*</code> for JOINED, FAILED and LEFT.</p> <p><code>PARTICIPANT_MODE_CONFERENCE</code> (default) joins the softphone into the call: Asterisk mixes the caller, the bot and the participant, and by default the bot keeps talking and listening (<code>BOT_POLICY_ON_JOIN_KEEP</code>). <code>PARTICIPANT_MODE_MONITOR</code> lets the participant listen only. When the bot&apos;s leg ends, every participant is hung up; the caller is handed over only by a WARM <code>TransferCall</code>. Idempotent per <code>request_id</code>.</p> <p>Errors: <code>INVALID_ARGUMENT</code>, <code>NOT_FOUND</code> (call or softphone account, including another project&apos;s), <code>FAILED_PRECONDITION</code> (<code>call-not-connected</code>, <code>amd-in-progress</code>, <code>softphone-not-registered</code>, <code>softphone-disabled</code>, <code>softphone-unrouted</code>, <code>call-not-yet-identified</code>, <code>bot-channel-ambiguous</code>, <code>asterisk-not-local</code>, <code>asterisk-version-unsupported</code>), <code>ALREADY_EXISTS</code> (the softphone is already ringing or joined), <code>ABORTED</code> (<code>transfer-in-progress</code>), <code>RESOURCE_EXHAUSTED</code> (participant cap), <code>UNAVAILABLE</code> (<code>asterisk-unreachable</code>).</p> <p>Authorization: requires the role <code>PROJECT_DEVELOPER</code> or higher on the project, and the server&apos;s Keycloak auth mode <code>ENFORCE</code>; otherwise <code>PERMISSION_DENIED</code>, or <code>FAILED_PRECONDITION</code> with <code>reason=call-supervision-requires-auth</code> when auth is not enforced. Every action writes an audit record (who, call, when, mode, target). No announcement is played to the caller.</p> |
 | RemoveCallParticipant | [RemoveCallParticipantRequest](#ondewo.vtsi.RemoveCallParticipantRequest) | [RemoveCallParticipantResponse](#ondewo.vtsi.RemoveCallParticipantResponse) | <p>Hang up a participant of a call (ringing or joined). The participant ends as <code>PARTICIPANT_STATE_LEFT</code> with <code>end_reason = REMOVED</code>; the call and the bot are not affected. Returns the participant after the request.</p> <p>Idempotent: a participant that already FAILED or LEFT (for whatever reason) is returned unchanged with OK, and nothing is sent.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for a malformed request; <code>NOT_FOUND</code> with <code>reason=call-not-found</code> for an unknown call or a call of another project, and with <code>reason=participant-not-found</code> for an unknown <code>participant_id</code> or a participant of another call; <code>ABORTED</code> with <code>reason=call-control-busy</code> while another call-control request for the call runs (retry); <code>UNAVAILABLE</code> with <code>reason=asterisk-unreachable</code> when the hang-up could not be sent; with authorization enforced <code>PERMISSION_DENIED</code>.</p> <p>Events: <code>VTSI_EVENT_CALL_PARTICIPANT_LEFT</code> (or <code>VTSI_EVENT_CALL_PARTICIPANT_FAILED</code> for a participant that was still ringing).</p> <p>Authorization: <code>PROJECT_EXECUTOR</code> or higher. Audited like <code>InviteToCall</code>.</p> |
 | SetCallMediaControl | [SetCallMediaControlRequest](#ondewo.vtsi.SetCallMediaControlRequest) | [SetCallMediaControlResponse](#ondewo.vtsi.SetCallMediaControlResponse) | <p>Mute the bot of a connected call and/or stop it listening to the caller, or undo either. Every request sets a desired level and never toggles: a repeat answers <code>changed = false</code>. The bot stays muted while anything else (a TALK take-over of <code>StreamCallAudio</code>, a participant bot policy) also holds it muted.</p> <p>Both settings <code>CALL_MEDIA_SETTING_UNCHANGED</code> is a valid read of the current state: it answers the effective <code>state</code> with <code>changed = false</code>, changes nothing, and writes no audit record and no event (see <code>SetCallMediaControlRequest.bot_voice</code>).</p> <p>Events: <code>VTSI_EVENT_CALL_BOT_MUTED</code> / <code>VTSI_EVENT_CALL_BOT_UNMUTED</code> / <code>VTSI_EVENT_CALL_LISTENING_PAUSED</code> / <code>VTSI_EVENT_CALL_LISTENING_RESUMED</code> when the effective state changed.</p> <p>Errors as for <code>InviteToCall</code>, plus <code>FAILED_PRECONDITION</code> <code>reason=sip-image-too-old</code>, <code>ABORTED</code> <code>reason=call-control-busy</code> (another call-control request for the call is running) and <code>UNAVAILABLE</code> <code>reason=sip-unreachable</code> or <code>reason=csi-media-control-failed</code> (the bot did not apply the level: a requested pause is rolled back, a requested mute is kept).</p> <p>Authorization: requires the role <code>PROJECT_DEVELOPER</code> or higher on the project, and the server&apos;s Keycloak auth mode <code>ENFORCE</code>; otherwise <code>PERMISSION_DENIED</code>, or <code>FAILED_PRECONDITION</code> with <code>reason=call-supervision-requires-auth</code> when auth is not enforced. Every action writes an audit record (who, call, when, mode, target). No announcement is played to the caller.</p> |
+| SendCallDtmf | [SendCallDtmfRequest](#ondewo.vtsi.SendCallDtmfRequest) | [SendCallDtmfResponse](#ondewo.vtsi.SendCallDtmfResponse) | <p>Press DTMF keys on a connected call, e.g. to navigate the IVR an outbound call reached or to enter a code on the caller&apos;s behalf. The keys go out as RFC 4733 telephone events from the bot&apos;s leg, one every 250 ms, in order; a later request for the same call follows the earlier one and never interleaves with it. No tone is played into the call audio, so the bot does not hear the keys. The response means the keys were queued: if the call ends meanwhile, the remaining keys are dropped. A peer that did not negotiate <code>telephone-event</code> receives no key.</p> <p>Events: <code>VTSI_EVENT_CALL_DTMF_SENT</code>. The keys are never written to a log, an event or an audit record: only their number is.</p> <p>Errors: <code>INVALID_ARGUMENT</code> (<code>reason=invalid-digits</code>: <code>digits</code> empty, longer than 64 or outside <code>0-9 * # A-D</code>), <code>NOT_FOUND</code> (<code>reason=call-not-found</code>), <code>FAILED_PRECONDITION</code> (<code>call-not-connected</code>, <code>amd-in-progress</code>, <code>call-not-yet-identified</code>, <code>sip-image-too-old</code>, <code>no-audio-stream</code>), <code>ABORTED</code> (<code>call-control-busy</code>), <code>UNAVAILABLE</code> (<code>sip-unreachable</code>).</p> <p>Authorization: requires the role <code>PROJECT_DEVELOPER</code> or higher on the project, and the server&apos;s Keycloak auth mode <code>ENFORCE</code>; otherwise <code>PERMISSION_DENIED</code>, or <code>FAILED_PRECONDITION</code> with <code>reason=call-supervision-requires-auth</code> when auth is not enforced. Every action writes an audit record (who, call, when, number of keys). No announcement is played to the caller.</p> |
 | StreamCallAudio | [StreamCallAudioRequest](#ondewo.vtsi.StreamCallAudioRequest) stream | [StreamCallAudioResponse](#ondewo.vtsi.StreamCallAudioResponse) stream | <p>Live audio of a connected call, both ways. The first request MUST be <code>config</code> (within 2 seconds). LISTEN receives the caller mixed with the bot. TALK sends the agent&apos;s audio to the caller and REQUIRES <code>take_over</code>: the bot is muted and does not listen while the stream is connected, and resumes when it ends; in TALK the agent hears the caller only. Audio is LINEAR16 little-endian mono in 20 ms frames.</p> <p>Bidirectional streaming: available to native gRPC clients (python, nodejs) only. Browser (grpc-web) clients use <code>ListenCallAudio</code>, plus a softphone (<code>InviteToCall</code>) to talk.</p> <p>Errors: <code>INVALID_ARGUMENT</code> (no or invalid <code>config</code>, TALK without <code>take_over</code>, wrong frame size), <code>NOT_FOUND</code>, <code>FAILED_PRECONDITION</code> (<code>call-not-connected</code>, <code>amd-in-progress</code>, <code>call-not-yet-identified</code>, <code>bot-still-speaking</code>, <code>sip-image-too-old</code>), <code>RESOURCE_EXHAUSTED</code> (stream cap, a second TALK). A normal end sends one <code>ended</code> message, then OK. A second <code>config</code> or audio sent in LISTEN mode ends the stream with <code>INVALID_ARGUMENT</code>. A client half-close ends the stream (<code>CALL_AUDIO_END_REASON_CLIENT_CLOSED</code>), so a listening client keeps its request stream open.</p> <p>Authorization: requires the role <code>PROJECT_DEVELOPER</code> or higher on the project, and the server&apos;s Keycloak auth mode <code>ENFORCE</code>; otherwise <code>PERMISSION_DENIED</code>, or <code>FAILED_PRECONDITION</code> with <code>reason=call-supervision-requires-auth</code> when auth is not enforced. Every action writes an audit record (who, call, when, mode, target). No announcement is played to the caller.</p> |
 | ListenCallAudio | [ListenCallAudioRequest](#ondewo.vtsi.ListenCallAudioRequest) | [StreamCallAudioResponse](#ondewo.vtsi.StreamCallAudioResponse) stream | <p>Listen-only live audio of a connected call, like <code>StreamCallAudio</code> in LISTEN mode, as a server stream that grpc-web (browser) clients can consume. <code>config.mode</code> must be LISTEN or unspecified and <code>config.take_over</code> must be false, otherwise <code>INVALID_ARGUMENT</code> <code>reason=listen-only</code>.</p> <p>Authorization: requires the role <code>PROJECT_DEVELOPER</code> or higher on the project, and the server&apos;s Keycloak auth mode <code>ENFORCE</code>; otherwise <code>PERMISSION_DENIED</code>, or <code>FAILED_PRECONDITION</code> with <code>reason=call-supervision-requires-auth</code> when auth is not enforced. Every action writes an audit record (who, call, when, mode, target). No announcement is played to the caller.</p> |
 
@@ -23917,10 +25851,7 @@ Lifecycle state of a ScheduledCaller
 <a name="ondewo.vtsi.CallingWindowSlot"></a>
 
 ### CallingWindowSlot
-One weekly slot of a <code>CampaignCallingWindow</code>: on <code>day_of_week</code>, from
-<code>start_minute</code> (inclusive) to <code>end_minute</code> (exclusive), counted in minutes after local
-midnight of <code>CampaignCallingWindow.time_zone</code>. Example: Monday 09:00 to 17:30 is
-<code>{day_of_week: CALLING_WINDOW_DAY_OF_WEEK_MONDAY, start_minute: 540, end_minute: 1050}</code>.
+One weekly slot of a <code>CampaignCallingWindow</code>: on <code>day_of_week</code>, from <code>start_minute</code> (inclusive) to <code>end_minute</code> (exclusive), counted in minutes after local midnight of <code>CampaignCallingWindow.time_zone</code>. Example: Monday 09:00 to 17:30 is <code>{day_of_week: CALLING_WINDOW_DAY_OF_WEEK_MONDAY, start_minute: 540, end_minute: 1050}</code>.
 
 
 | Field | Type | Label | Description |
@@ -23938,6 +25869,8 @@ midnight of <code>CampaignCallingWindow.time_zone</code>. Example: Monday 09:00 
 
 ### Campaign
 A campaign: a set of outbound calls started with a limit on how many run at the same time.
+
+Besides when and how often calls are placed (<code>max_parallel_calls</code>, <code>max_attempts</code>, <code>retry_delay</code>, <code>calling_window</code>), a campaign can carry call defaults (<code>campaign_common_services_config</code>, <code>campaign_sip_caller_config</code>) that decide how each of its calls behaves: which agent answers, which voice, whether the callee may interrupt the bot, and so on. Every call takes them unless it sets its own value.
 
 
 | Field | Type | Label | Description |
@@ -23959,12 +25892,13 @@ A campaign: a set of outbound calls started with a limit on how many run at the 
 | started_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Output only. When the campaign was first started. |
 | stopped_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Output only. When the campaign last reached <code>STOPPED</code> or <code>HARD_STOPPED</code>. |
 | completed_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Output only. When the campaign reached <code>COMPLETED</code>. |
-| campaign_common_services_config | [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig) |  | Optional. Default <code>CommonServicesConfig</code> of EVERY call of the campaign (speech-to-text, NLU, text-to-speech, CSI and voice interaction). Settable on <code>CreateCampaign</code> and on <code>CampaignAssignment.new_campaign</code>; updatable with the <code>update_mask</code> path <code>campaign_common_services_config</code> or a nested sub-path of it (e.g. <code>campaign_common_services_config.nlu_vtsi_config.agent_name</code>). Unset (the default) changes nothing: every call runs exactly with its own <code>StartCallerRequest</code> config, as before 9.1.0. <p>Read LIVE, never snapshotted per call: whenever a campaign call is dispatched (its first attempt and every retry) the server reads the campaign&apos;s CURRENT value. The effective <code>common_services_config</code> of that call is:</p> <pre><code>effective = copy(campaign.campaign_common_services_config) effective.MergeFrom(caller_request.common_services_config)</code></pre> <p>i.e. protobuf <code>MergeFrom</code> semantics, the call&apos;s own value WINNING:</p> <ul> <li>a singular scalar, enum or string the call sets to a non-default value (or, for an <code>optional</code> field, sets at all) replaces the campaign&apos;s value; one the call leaves at its default keeps the campaign&apos;s value. A plain (non-<code>optional</code>) scalar therefore cannot be reset to its zero value by the call;</li> <li>a message field is merged recursively by the same rules;</li> <li>a repeated field is CONCATENATED, the campaign&apos;s entries first (e.g. <code>nlu_vtsi_config.contexts</code>, the lists of the <code>csi_vtsi_config</code> callbacks, <code>voice_interaction_config.response_timing_config.soft_timeout_config.messages</code>);</li> <li>a map field is merged by key, the call&apos;s entry winning on a shared key;</li> <li>a oneof member the call sets replaces whichever member the campaign set (e.g. <code>nlu_vtsi_config.credentials</code> versus <code>nlu_vtsi_config.auth_token</code>).</li> </ul> <p>The effective configuration is validated exactly as a <code>StartCallerRequest</code> carrying it, so an entry of <code>AddCallersToCampaign</code> / <code>AddScheduledCallersToCampaign</code> may leave out what the campaign supplies. Because the default is read live, an update that makes the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that cannot succeed by repetition (it is not retried).</p> <p>Returned by <code>CreateCampaign</code>, <code>GetCampaign</code>, <code>UpdateCampaign</code>, <code>ListCampaigns</code>, <code>StartCampaign</code>, <code>StopCampaign</code>, <code>HardStopCampaign</code> and <code>ResumeCampaign</code>. Left UNSET (whatever is stored) in <code>StreamCampaignStatusResponse.campaigns</code> and in the <code>campaign</code> of <code>AddCallersToCampaignResponse</code> / <code>AddScheduledCallersToCampaignResponse</code>; read it with <code>GetCampaign</code>.</p> <p>Credentials: the credential-bearing fields (NLU credentials and tokens, gRPC certificates, message broker and object store settings, callbacks, transcribe and synthesize request configs) are stored like the <code>common_services_config</code> of a started caller; the server never logs them. They are RETURNED only to a caller whose role on the project was resolved with authorization enforced and who may see the whole project (<code>SERVER_ADMIN</code>, <code>PROJECT_ADMIN</code>, <code>PROJECT_DEVELOPER</code>). Every other caller receives only the identity and routing fields (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice interaction config): a <code>PROJECT_EXECUTOR</code>, and also every caller when authorization is disabled or only monitored, because a <code>Campaign</code> has no view that could leave the config out by default. A client that reads such a campaign and writes the whole config back with <code>update_mask</code> path <code>campaign_common_services_config</code> overwrites the stored credentials with the withheld (empty) ones; update a sub-path instead.</p> |
-| campaign_sip_caller_config | [SipCallerConfig](#ondewo.vtsi.SipCallerConfig) |  | Optional. Default <code>SipCallerConfig</code> of EVERY call of the campaign (SIP image version, callee and SIP headers). Settable on <code>CreateCampaign</code> and on <code>CampaignAssignment.new_campaign</code>; updatable with the <code>update_mask</code> path <code>campaign_sip_caller_config</code> or a nested sub-path of it (e.g. <code>campaign_sip_caller_config.sip_headers</code>). Unset (the default) changes nothing. <p>Read LIVE at every dispatch and merged exactly like <code>campaign_common_services_config</code>: the effective <code>sip_caller_config</code> of a call is a copy of this value with the call&apos;s own <code>StartCallerRequest.sip_caller_config</code> merged over it (<code>MergeFrom</code>, the call winning); <code>sip_headers</code> are merged by key with the call&apos;s header winning on a shared name.</p> <p>EXCEPT <code>callee_id</code>, which is resolved ONCE, when the call is added to the campaign: the call&apos;s own <code>callee_id</code> or, when that is empty, this value&apos;s <code>callee_id</code> at that moment. The result is stored as <code>CampaignCall.phone_number</code> and is the <code>callee_id</code> of every attempt of that call, retries included. A later update of <code>campaign_sip_caller_config.callee_id</code> (or of the whole config) therefore changes the callee only of calls added after it, never of calls already in the campaign, so the number a campaign call reports (and that <code>ListCampaignCallsRequest.phone_number</code> filters on) is always the number it dials. An <code>AddCallersToCampaign</code> / <code>AddScheduledCallersToCampaign</code> request of which an entry takes the default callee is refused with <code>ABORTED</code> (nothing is added; retry it) when an update of the default callee commits while the request runs, so no call added after an update dials the previous default.</p> <p>Returned by the same RPCs as <code>campaign_common_services_config</code> and left unset in the same responses.</p> |
+| campaign_common_services_config | [CommonServicesConfig](#ondewo.vtsi.CommonServicesConfig) |  | Optional. Default <code>CommonServicesConfig</code> of EVERY call of the campaign (speech-to-text, NLU, text-to-speech, CSI and voice interaction). Settable on <code>CreateCampaign</code> and on <code>CampaignAssignment.new_campaign</code>; updatable with the <code>update_mask</code> path <code>campaign_common_services_config</code> or a nested sub-path of it (e.g. <code>campaign_common_services_config.nlu_vtsi_config.agent_name</code>). Unset (the default) changes nothing: every call runs exactly with its own <code>StartCallerRequest</code> config, as before 9.1.0. <p>Read LIVE, never snapshotted per call: whenever a campaign call is dispatched (its first attempt and every retry) the server reads the campaign&apos;s CURRENT value. The effective <code>common_services_config</code> of that call is:</p> <pre><code>effective = copy(campaign.campaign_common_services_config) effective.MergeFrom(caller_request.common_services_config)</code></pre> <p>i.e. protobuf <code>MergeFrom</code> semantics, the call&apos;s own value WINNING:</p> <ul> <li>a singular scalar, enum or string the call sets to a non-default value (or, for an <code>optional</code> field, sets at all) replaces the campaign&apos;s value; one the call leaves at its default keeps the campaign&apos;s value. A plain (non-<code>optional</code>) scalar therefore cannot be reset to its zero value by the call;</li> <li>a message field is merged recursively by the same rules;</li> <li>a repeated field is CONCATENATED, the campaign&apos;s entries first (e.g. <code>nlu_vtsi_config.contexts</code>, the lists of the <code>csi_vtsi_config</code> callbacks, <code>voice_interaction_config.response_timing_config.soft_timeout_config.messages</code>);</li> <li>a map field is merged by key, the call&apos;s entry winning on a shared key;</li> <li>a oneof member the call sets replaces whichever member the campaign set (e.g. <code>nlu_vtsi_config.credentials</code> versus <code>nlu_vtsi_config.auth_token</code>).</li> </ul> <p>What this means for the call-behaviour settings: almost every one of them (turn detection, interruptions, response timing, DTMF, dictation, bot transfers, <code>sip_vtsi_config</code>, ...) is an <code>optional</code> scalar, where unset means &quot;inherit&quot;. A setting the campaign leaves unset falls through to the deployment-wide <code>ONDEWO_VTSI_*</code> setting, if the operator set one, and otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign and wins over the deployment-wide setting. A call can override it in either direction, because an <code>optional</code> field the call sets wins also when it is <code>false</code> or <code>0</code>; but a call cannot take a campaign value back to &quot;inherit&quot;: to let the calls inherit again, clear the field in the campaign (see <code>UpdateCampaignRequest.update_mask</code>).</p> <p>Example: with</p> <pre><code>campaign_common_services_config { voice_interaction_config { interruption_handling_config { enabled: true } response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &quot;i.still.there&quot; } } }</code></pre> <p>every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the answer of the intent <code>i.still.there</code>, while every other interruption and timing setting the campaign leaves unset keeps the deployment&apos;s value. A call whose entry carries <code>interruption_handling_config { enabled: false }</code> is not interruptible and still uses 8 s; a call whose entry carries <code>response_timing_config { turn_timeout_seconds: 5 }</code> uses 5 s (the intent still comes from the campaign) and is interruptible.</p> <p>Validation: the default itself is NOT checked when it is created or updated (it may be partial; the calls may supply the rest). The effective configuration of each call is validated exactly as a <code>StartCallerRequest</code> carrying it, so an entry of <code>AddCallersToCampaign</code> / <code>AddScheduledCallersToCampaign</code> may leave out what the campaign supplies, and a value out of its range, set by the campaign or by the entry, refuses that request with <code>INVALID_ARGUMENT</code> naming the entry&apos;s index; nothing is added. Because the default is read live, an update that makes the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that cannot succeed by repetition (it is not retried).</p> <p>Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a call reuses an idle pooled caller only when its effective configuration is the same as the one that caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not set their own call-behaviour values can therefore share warm callers; a call with values of its own, and every call dispatched after an update that changed its effective configuration, cannot reuse a warm caller of another configuration and is placed by a caller of its own.</p> <p>Returned by <code>CreateCampaign</code>, <code>GetCampaign</code>, <code>UpdateCampaign</code>, <code>ListCampaigns</code>, <code>StartCampaign</code>, <code>StopCampaign</code>, <code>HardStopCampaign</code> and <code>ResumeCampaign</code>. Left UNSET (whatever is stored) in <code>StreamCampaignStatusResponse.campaigns</code> and in the <code>campaign</code> of <code>AddCallersToCampaignResponse</code> / <code>AddScheduledCallersToCampaignResponse</code>; read it with <code>GetCampaign</code>.</p> <p>Credentials: the credential-bearing fields (NLU credentials and tokens, gRPC certificates, message broker and object store settings, callbacks, transcribe and synthesize request configs) are stored like the <code>common_services_config</code> of a started caller; the server never logs them. They are RETURNED only to a caller whose role on the project was resolved with authorization enforced and who may see the whole project (<code>SERVER_ADMIN</code>, <code>PROJECT_ADMIN</code>, <code>PROJECT_DEVELOPER</code>). Every other caller receives only the identity and routing fields (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice interaction config): a <code>PROJECT_EXECUTOR</code>, and also every caller when authorization is disabled or only monitored, because a <code>Campaign</code> has no view that could leave the config out by default. Every field outside that list reads back unset for them, also when the campaign sets it, so such a reader cannot tell from the response whether the calls inherit a setting there. A client that reads such a campaign and writes the whole config back with <code>update_mask</code> path <code>campaign_common_services_config</code> overwrites the stored credentials with the withheld (empty) ones; update a sub-path instead.</p> |
+| campaign_sip_caller_config | [SipCallerConfig](#ondewo.vtsi.SipCallerConfig) |  | Optional. Default <code>SipCallerConfig</code> of EVERY call of the campaign (SIP image version, callee and SIP headers). Settable on <code>CreateCampaign</code> and on <code>CampaignAssignment.new_campaign</code>; updatable with the <code>update_mask</code> path <code>campaign_sip_caller_config</code> or a nested sub-path of it (e.g. <code>campaign_sip_caller_config.sip_headers</code>). Unset (the default) changes nothing. <p>Read LIVE at every dispatch and merged exactly like <code>campaign_common_services_config</code>: the effective <code>sip_caller_config</code> of a call is a copy of this value with the call&apos;s own <code>StartCallerRequest.sip_caller_config</code> merged over it (<code>MergeFrom</code>, the call winning); <code>sip_headers</code> are merged by key with the call&apos;s header winning on a shared name, so every call sends the campaign&apos;s headers plus its own. Example: a campaign default <code>sip_headers { key: &quot;X-Campaign&quot; value: &quot;spring&quot; }</code> and an entry with <code>sip_headers { key: &quot;X-Customer&quot; value: &quot;42&quot; }</code> dial with both headers.</p> <p>Validation: what this default sets is checked when it is created or updated (<code>INVALID_ARGUMENT</code> naming the field): <code>sip_base_config.sip_sim_version</code> must be a valid image tag, <code>callee_id</code> at most 2048 characters and, when it holds no letter and no <code>@</code>, a valid phone number, and at most 64 <code>sip_headers</code>. The complete effective configuration is validated when a call is added and again at dispatch, as for <code>campaign_common_services_config</code>. The callee and the SIP headers never keep a call from reusing an idle pooled caller; the image version does.</p> <p>EXCEPT <code>callee_id</code>, which is resolved ONCE, when the call is added to the campaign: the call&apos;s own <code>callee_id</code> or, when that is empty, this value&apos;s <code>callee_id</code> at that moment. The result is stored as <code>CampaignCall.phone_number</code> and is the <code>callee_id</code> of every attempt of that call, retries included. A later update of <code>campaign_sip_caller_config.callee_id</code> (or of the whole config) therefore changes the callee only of calls added after it, never of calls already in the campaign, so the number a campaign call reports (and that <code>ListCampaignCallsRequest.phone_number</code> filters on) is always the number it dials. An <code>AddCallersToCampaign</code> / <code>AddScheduledCallersToCampaign</code> request of which an entry takes the default callee is refused with <code>ABORTED</code> (nothing is added; retry it) when an update of the default callee commits while the request runs, so no call added after an update dials the previous default.</p> <p>Returned by the same RPCs as <code>campaign_common_services_config</code> and left unset in the same responses.</p> |
 | campaign_callers | [string](#string) | repeated | Output only. Resource names (<pre><code>projects/&lt;project_uuid&gt;/callers/&lt;caller_uuid&gt;</code></pre>) of the callers of the campaign: the callers that placed at least one attempt of one of its campaign calls (<code>CampaignCallAttempt.caller_name</code>), whichever way the call was added. A scheduled campaign call is placed by a caller too and counts; its <code>ScheduledCaller</code> is not a <code>Caller</code> and is in <code>CampaignCall.scheduled_caller_name</code> instead. A caller that was deleted is not listed (its name stays in the attempt history), and a caller that placed attempts of several campaigns (a pooled caller can) is listed in each of them. Exactly the set <code>Calls.ListCallers</code> returns with <code>ListCallersRequest.campaign_name</code>. <p>Order: by the start of the first attempt each caller placed for the campaign, oldest first, each name once. Bounded: at most the first 1000 names; <code>campaign_callers_truncated</code> says whether there are more. Bounded in work too: the server reads only the campaign&apos;s earliest 10000 attempts, by start, to compute it, so a campaign with 10000 or more attempts reports <code>campaign_callers_truncated</code>, also with fewer than 1000 names. The complete, paginated list is <code>Calls.ListCallers</code> with the campaign selector, and the calls they placed are <code>Calls.ListCalls</code> with <code>CallFilter.campaign_name</code>.</p> <p>On <code>UpdateCampaign</code> and the four lifecycle RPCs the change has already been applied when the callers are read; when that read fails, the RPC still succeeds and returns the campaign with <code>campaign_callers</code> empty and <code>campaign_callers_truncated</code> true (read them with <code>GetCampaign</code>).</p> <p>Populated by <code>CreateCampaign</code> (always empty: a new campaign has placed no call), <code>GetCampaign</code>, <code>UpdateCampaign</code>, <code>StartCampaign</code>, <code>StopCampaign</code>, <code>HardStopCampaign</code> and <code>ResumeCampaign</code>; subject to their <code>field_mask</code> like any other path (path <code>campaign_callers</code>; a path below it is rejected). <code>ListCampaigns</code> populates it ONLY when its <code>field_mask</code> names it explicitly, and an unset or empty mask, which returns every other field, leaves it empty: at up to 1000 names (~90 bytes each) per campaign, a default page would otherwise exceed gRPC&apos;s default 4 MiB message limit. Left empty in <code>StreamCampaignStatusResponse.campaigns</code> and in the <code>campaign</code> of <code>AddCallersToCampaignResponse</code> / <code>AddScheduledCallersToCampaignResponse</code>. Setting it on create is an output-only field set (<code>INVALID_ARGUMENT</code>), naming it in an <code>update_mask</code> is rejected as output only.</p> |
 | campaign_callers_truncated | [bool](#bool) |  | Output only. True when <code>campaign_callers</code> may be incomplete: it was cut at its bound of 1000 names and the campaign has more callers, the campaign has 10000 or more attempts (the most the server reads for it), or (on <code>UpdateCampaign</code> and the lifecycle RPCs only) the callers could not be read after the change was applied. Read them all with <code>Calls.ListCallers</code> and the campaign selector. Populated and left unset by the same RPCs as <code>campaign_callers</code>, and in <code>ListCampaigns</code> also only when the <code>field_mask</code> names it explicitly; a <code>field_mask</code> names it like any other path (name both to read the names and whether they are complete). |
 | calling_window | [CampaignCallingWindow](#ondewo.vtsi.CampaignCallingWindow) |  | Optional. When calls of the campaign may be started: weekly slots in an IANA time zone, see <a href="index.html#ondewo.vtsi.CampaignCallingWindow">CampaignCallingWindow</a>. Unset (the default) means at any time, as before this field existed. Settable on <code>CreateCampaign</code>, <code>CampaignAssignment.new_campaign</code> and copied by <code>CloneCampaign</code>; updatable with the <code>update_mask</code> path <code>calling_window</code> (replaces the whole window; unset removes it) or the sub-paths <code>calling_window.time_zone</code> and <code>calling_window.slots</code> (the repeated field is replaced whole). Its output-only fields must be unset on create and are rejected in an <code>update_mask</code>. An invalid window is rejected with <code>INVALID_ARGUMENT</code> naming the problem (see <code>CampaignCallingWindow</code>). Returned by every RPC that returns a <code>Campaign</code>, <code>StreamCampaignStatusResponse.campaigns</code> and the <code>campaign</code> of the <code>Add*ToCampaign</code> responses included. |
 | outside_calling_window | [bool](#bool) |  | Output only. True while the campaign is <code>RUNNING</code>, has a <code>calling_window</code> and the current time is outside every slot of it, i.e. it starts no call until <code>calling_window.next_window_start</code>. False in every other case (no window, inside a slot, or another state). Evaluated when the campaign is read, so it is exact for the moment of the response; <code>VTSI_EVENT_CAMPAIGN_CALLING_WINDOW_OPENED</code> / <code>..._CLOSED</code> report the edges of a running campaign. Returned like <code>calling_window</code>. |
+| outcome_configurations | [CampaignOutcomeConfiguration](#ondewo.vtsi.CampaignOutcomeConfiguration) | repeated | Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the callee was interested, see <a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration">CampaignOutcomeConfiguration</a>. The server stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the default) means none. At most 50 outcomes, each <code>display_name</code> unique in the campaign; an invalid list is rejected with <code>INVALID_ARGUMENT</code> naming the problem, e.g. <code>outcome_configurations[2].display_name</code>. Settable on <code>CreateCampaign</code>, <code>CampaignAssignment.new_campaign</code> and copied by <code>CloneCampaign</code>; updatable with the <code>update_mask</code> path <code>outcome_configurations</code>, which replaces the whole list (an empty list removes every outcome); a path below it is rejected. Returned by every RPC that returns a <code>Campaign</code>, except: <code>ListCampaigns</code> returns it ONLY when its <code>field_mask</code> names it, and it is left empty in <code>StreamCampaignStatusResponse.campaigns</code> and in the <code>campaign</code> of the <code>Add*ToCampaign</code> responses (read it with <code>GetCampaign</code>). |
 
 
 
@@ -23974,40 +25908,23 @@ A campaign: a set of outbound calls started with a limit on how many run at the 
 <a name="ondewo.vtsi.CampaignAssignment"></a>
 
 ### CampaignAssignment
-Assigns the callers of an <code>AddCallersToCampaign</code> / <code>AddScheduledCallersToCampaign</code>
-request to a campaign. The calls are NOT started by the request itself but added to the
-campaign, which starts them under its <code>max_parallel_calls</code> limit.
-<p>The whole request is applied atomically: either the campaign (when new), every campaign call
-and every scheduled caller of the request are stored, or nothing is.</p>
-<p>Effect per state of an EXISTING campaign: <code>CREATED</code>, <code>RUNNING</code>,
-<code>STOPPING</code>, <code>STOPPED</code>, <code>HARD_STOPPING</code> and
-<code>HARD_STOPPED</code> accept the calls as <code>NOT_STARTED</code> and keep their state (a
-stopped campaign runs them after <code>ResumeCampaign</code>; see <code>start_mode</code> for
-<code>CREATED</code>); <code>COMPLETED</code> accepts them and becomes <code>RUNNING</code>.</p>
-<p>Errors, as gRPC status codes of the <code>AddCallersToCampaign</code> /
-<code>AddScheduledCallersToCampaign</code> RPC: <code>NOT_FOUND</code> for an unknown
-<code>campaign_name</code> / <code>display_name</code>
-or a campaign deleted while the request ran; <code>INVALID_ARGUMENT</code> for a campaign of
-another project, an invalid <code>new_campaign</code> (an output-only field set, a value out of
-range) or an invalid caller entry (the message names its index); <code>ALREADY_EXISTS</code> for a
-<code>new_campaign.display_name</code> used in the project; <code>FAILED_PRECONDITION</code> when
-the campaign would exceed the server&apos;s maximum number of calls per campaign.</p>
-<p>The project of the campaign is the project of the enclosing request:
-<code>AddCallersToCampaignRequest.vtsi_project_name</code> /
-<code>AddScheduledCallersToCampaignRequest.vtsi_project_name</code>. It is where a new campaign is
-created, where <code>display_name</code> is resolved, and the project a <code>campaign_name</code>
-must belong to.</p>
-<p>Every caller entry of the request is validated against its EFFECTIVE configuration, i.e. the
-campaign&apos;s <code>campaign_common_services_config</code> / <code>campaign_sip_caller_config</code>
-with the entry&apos;s own config merged over it (see
-<a href="index.html#ondewo.vtsi.Campaign">Campaign</a>), so an entry may leave out what the campaign
-supplies.</p>
+Assigns the callers of an <code>AddCallersToCampaign</code> / <code>AddScheduledCallersToCampaign</code> request to a campaign. The calls are NOT started by the request itself but added to the campaign, which starts them under its <code>max_parallel_calls</code> limit.
+
+The whole request is applied atomically: either the campaign (when new), every campaign call and every scheduled caller of the request are stored, or nothing is.
+
+Effect per state of an EXISTING campaign: <code>CREATED</code>, <code>RUNNING</code>, <code>STOPPING</code>, <code>STOPPED</code>, <code>HARD_STOPPING</code> and <code>HARD_STOPPED</code> accept the calls as <code>NOT_STARTED</code> and keep their state (a stopped campaign runs them after <code>ResumeCampaign</code>; see <code>start_mode</code> for <code>CREATED</code>); <code>COMPLETED</code> accepts them and becomes <code>RUNNING</code>.
+
+Errors, as gRPC status codes of the <code>AddCallersToCampaign</code> / <code>AddScheduledCallersToCampaign</code> RPC: <code>NOT_FOUND</code> for an unknown <code>campaign_name</code> / <code>display_name</code> or a campaign deleted while the request ran; <code>INVALID_ARGUMENT</code> for a campaign of another project, an invalid <code>new_campaign</code> (an output-only field set, a value out of range) or an invalid caller entry (the message names its index); <code>ALREADY_EXISTS</code> for a <code>new_campaign.display_name</code> used in the project; <code>FAILED_PRECONDITION</code> when the campaign would exceed the server&apos;s maximum number of calls per campaign.
+
+The project of the campaign is the project of the enclosing request: <code>AddCallersToCampaignRequest.vtsi_project_name</code> / <code>AddScheduledCallersToCampaignRequest.vtsi_project_name</code>. It is where a new campaign is created, where <code>display_name</code> is resolved, and the project a <code>campaign_name</code> must belong to.
+
+Every caller entry of the request is validated against its EFFECTIVE configuration, i.e. the campaign&apos;s <code>campaign_common_services_config</code> / <code>campaign_sip_caller_config</code> with the entry&apos;s own config merged over it (see <a href="index.html#ondewo.vtsi.Campaign">Campaign</a>), so an entry may leave out what the campaign supplies.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | campaign_name | [string](#string) |  | Add the calls to this existing campaign. The format is: <pre><code>projects/&lt;project_uuid&gt;/campaigns/&lt;campaign_uuid&gt;</code></pre> |
-| new_campaign | [Campaign](#ondewo.vtsi.Campaign) |  | Create a new campaign with these settings, in the enclosing request&apos;s project, and add the calls to it. Only <code>display_name</code>, <code>max_parallel_calls</code>, <code>max_attempts</code>, <code>retry_delay</code>, <code>campaign_common_services_config</code>, <code>campaign_sip_caller_config</code> and <code>calling_window</code> are read; output-only fields (<code>calling_window.next_window_start</code> included) must be unset. |
+| new_campaign | [Campaign](#ondewo.vtsi.Campaign) |  | Create a new campaign with these settings, in the enclosing request&apos;s project, and add the calls to it. Only <code>display_name</code>, <code>max_parallel_calls</code>, <code>max_attempts</code>, <code>retry_delay</code>, <code>campaign_common_services_config</code>, <code>campaign_sip_caller_config</code>, <code>calling_window</code> and <code>outcome_configurations</code> are read; output-only fields (<code>calling_window.next_window_start</code> included) must be unset. Its call defaults are checked as on <code>CreateCampaign</code> and then apply to the calls of this request and to every later call of the campaign exactly as described at <a href="index.html#ondewo.vtsi.Campaign">Campaign</a>; the entries of this request are validated with them merged in. |
 | display_name | [string](#string) |  | Add the calls to the existing campaign with this exact, case-sensitive display name, resolved within the enclosing request&apos;s project (<code>AddCallersToCampaignRequest.vtsi_project_name</code> / <code>AddScheduledCallersToCampaignRequest.vtsi_project_name</code>). Replaces the 9.0.0 <code>CampaignDisplayName campaign_display_name = 4</code>. |
 | start_mode | [CampaignStartMode](#ondewo.vtsi.CampaignStartMode) |  | Whether the campaign starts dialling; see <code>CampaignStartMode</code>. The default starts a new campaign and leaves an existing one in its state. |
 
@@ -24078,8 +25995,7 @@ One attempt of a campaign call.
 <a name="ondewo.vtsi.CampaignCallRefusal"></a>
 
 ### CampaignCallRefusal
-One campaign call a <code>CancelCampaignCalls</code> / <code>RetryCampaignCalls</code> request did not act on,
-and why. A refusal is a result, not an error.
+One campaign call a <code>CancelCampaignCalls</code> / <code>RetryCampaignCalls</code> request did not act on, and why. A refusal is a result, not an error.
 
 
 | Field | Type | Label | Description |
@@ -24096,28 +26012,13 @@ and why. A refusal is a result, not an error.
 <a name="ondewo.vtsi.CampaignCallingWindow"></a>
 
 ### CampaignCallingWindow
-When the calls of a campaign may be started: a set of weekly slots, each a day of the week and a range
-of minutes of that day, in one time zone.
-<p>Effect: the campaign engine starts an attempt (a first attempt, a retry, or a due scheduled call) only
-while the current time, converted to <code>time_zone</code>, lies inside a slot. Outside every slot a
-<code>RUNNING</code> campaign stays <code>RUNNING</code>, reports
-<code>Campaign.outside_calling_window = true</code> and starts nothing; calls keep their state
-(<code>NOT_STARTED</code> / <code>RETRY_PENDING</code>) and are started from the next slot on, under
-<code>max_parallel_calls</code>, in their usual order. A call already started when a slot ends is NEVER
-ended by it and may run past the slot; its retry, if any, waits for the next slot. Statistics and the
-campaign&apos;s state machine are otherwise unaffected; stop, hard stop and resume work as without a
-window.</p>
-<p>Validation (<code>INVALID_ARGUMENT</code> naming the problem, on <code>CreateCampaign</code>,
-<code>UpdateCampaign</code>, <code>CampaignAssignment.new_campaign</code>): <code>time_zone</code> must be a
-name of the IANA time zone database known to the server (e.g. <code>Europe/Vienna</code>, <code>UTC</code>;
-not an offset such as <code>+02:00</code>); at least one and at most 50 slots; each slot with a day other
-than <code>CALLING_WINDOW_DAY_OF_WEEK_UNSPECIFIED</code>, <code>0 &lt;= start_minute &lt; end_minute
-&lt;= 1440</code>. A slot cannot span midnight: split it into two slots on consecutive days. Slots may overlap
-or touch; the window is their union.</p>
-<p>Local time: slot boundaries are wall-clock times in <code>time_zone</code>, so they follow daylight saving
-changes. A boundary that does not exist on a given day (the hour skipped when clocks go forward) takes effect
-at the first instant after it that exists; a boundary that occurs twice (the hour repeated when clocks go
-back) takes effect at its first occurrence.</p>
+When the calls of a campaign may be started: a set of weekly slots, each a day of the week and a range of minutes of that day, in one time zone.
+
+Effect: the campaign engine starts an attempt (a first attempt, a retry, or a due scheduled call) only while the current time, converted to <code>time_zone</code>, lies inside a slot. Outside every slot a <code>RUNNING</code> campaign stays <code>RUNNING</code>, reports <code>Campaign.outside_calling_window = true</code> and starts nothing; calls keep their state (<code>NOT_STARTED</code> / <code>RETRY_PENDING</code>) and are started from the next slot on, under <code>max_parallel_calls</code>, in their usual order. A call already started when a slot ends is NEVER ended by it and may run past the slot; its retry, if any, waits for the next slot. Statistics and the campaign&apos;s state machine are otherwise unaffected; stop, hard stop and resume work as without a window.
+
+Validation (<code>INVALID_ARGUMENT</code> naming the problem, on <code>CreateCampaign</code>, <code>UpdateCampaign</code>, <code>CampaignAssignment.new_campaign</code>): <code>time_zone</code> must be a name of the IANA time zone database known to the server (e.g. <code>Europe/Vienna</code>, <code>UTC</code>; not an offset such as <code>+02:00</code>); at least one and at most 50 slots; each slot with a day other than <code>CALLING_WINDOW_DAY_OF_WEEK_UNSPECIFIED</code>, <code>0 &lt;= start_minute &lt; end_minute &lt;= 1440</code>. A slot cannot span midnight: split it into two slots on consecutive days. Slots may overlap or touch; the window is their union.
+
+Local time: slot boundaries are wall-clock times in <code>time_zone</code>, so they follow daylight saving changes. A boundary that does not exist on a given day (the hour skipped when clocks go forward) takes effect at the first instant after it that exists; a boundary that occurs twice (the hour repeated when clocks go back) takes effect at its first occurrence.
 
 
 | Field | Type | Label | Description |
@@ -24152,31 +26053,120 @@ Filter of a campaign listing.
 
 
 
+<a name="ondewo.vtsi.CampaignOutcomeConfiguration"></a>
+
+### CampaignOutcomeConfiguration
+One conversation outcome of a campaign (<code>Campaign.outcome_configurations</code>): a named value a client calculates for each call from the call&apos;s NLU conversation, and how the values of the calls are summed up. The rule is the member set in <code>rule</code>; exactly one must be set.
+
+Example: an outcome "Interested", counted over the calls, that is 1 for a call whose conversation matched the intent <code>projects/&lt;agent_uuid&gt;/agent/intents/&lt;intent_uuid&gt;</code> and 0 otherwise: <code>{display_name: "Interested", aggregation: CAMPAIGN_OUTCOME_AGGREGATION_SUM, specific_intents: {intents: [{name: "projects/.../intents/...", display_name: "i_interested_yes"}]}}</code>.
+
+Validation (<code>INVALID_ARGUMENT</code> naming the field, on <code>CreateCampaign</code>, <code>UpdateCampaign</code> and <code>CampaignAssignment.new_campaign</code>): <code>display_name</code> 1 to 128 characters after trimming, unique in the campaign; <code>aggregation</code> set; exactly one <code>rule</code>; 1 to 50 intents, each with <code>name</code> and <code>display_name</code>; a non-empty regex <code>pattern</code> of at most 2000 characters (ECMAScript syntax, a <code>/pattern/flags</code> literal included; the server does not compile it); <code>context_name</code>, <code>parameter_name</code> and <code>parameter_value</code> non-empty, at most 256 characters each; <code>ccai_service_name</code> non-empty and <code>llm_prompt</code> 1 to 16000 characters. The whole list is at most 256 KiB.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| display_name | [string](#string) |  | Required. The name the outcome is shown under, 1 to 128 characters, unique in the campaign. |
+| aggregation | [CampaignOutcomeAggregation](#ondewo.vtsi.CampaignOutcomeAggregation) |  | Required. How the values of the calls are summed up. |
+| specific_intents | [CampaignOutcomeIntents](#ondewo.vtsi.CampaignOutcomeIntents) |  | 1 when the conversation matched every one of these intents, 0 otherwise. |
+| regex_user_input | [CampaignOutcomeRegex](#ondewo.vtsi.CampaignOutcomeRegex) |  | 1 when the pattern matches what the callee said in any turn, 0 otherwise. |
+| regex_bot_answer | [CampaignOutcomeRegex](#ondewo.vtsi.CampaignOutcomeRegex) |  | 1 when the pattern matches what the bot answered in any turn, 0 otherwise. |
+| matched_parameter_value | [CampaignOutcomeParameterValue](#ondewo.vtsi.CampaignOutcomeParameterValue) |  | 1 when the context parameter held the value in any turn, 0 otherwise. |
+| llm_analysis | [CampaignOutcomeLlmAnalysis](#ondewo.vtsi.CampaignOutcomeLlmAnalysis) |  | A text: the answer of an LLM to the prompt about the conversation, for a finished call. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.CampaignOutcomeIntent"></a>
+
+### CampaignOutcomeIntent
+One intent of a <code>CampaignOutcomeIntents</code> rule.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | Required. Resource name of the intent; the conversation is compared by it. The format is: <pre><code>projects/&lt;project_uuid&gt;/agent/intents/&lt;intent_uuid&gt;</code></pre> |
+| display_name | [string](#string) |  | Required. Display name of the intent, shown to the operator. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.CampaignOutcomeIntents"></a>
+
+### CampaignOutcomeIntents
+The intents of a <code>CampaignOutcomeConfiguration.specific_intents</code> rule.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| intents | [CampaignOutcomeIntent](#ondewo.vtsi.CampaignOutcomeIntent) | repeated | Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.CampaignOutcomeLlmAnalysis"></a>
+
+### CampaignOutcomeLlmAnalysis
+The prompt of a <code>CampaignOutcomeConfiguration.llm_analysis</code> rule.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| ccai_service_name | [string](#string) |  | Required. Resource name of the CCAI service whose LLM answers the prompt. A name, never a credential. |
+| llm_prompt | [string](#string) |  | Required. The question asked about the conversation, 1 to 16000 characters. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.CampaignOutcomeParameterValue"></a>
+
+### CampaignOutcomeParameterValue
+The parameter of a <code>CampaignOutcomeConfiguration.matched_parameter_value</code> rule.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| context_name | [string](#string) |  | Required. Name of the context, as its last segment (<code>c-input</code>) or as the full context resource name; compared by its last segment. At most 256 characters. |
+| parameter_name | [string](#string) |  | Required. Name or display name of the parameter. At most 256 characters. |
+| parameter_value | [string](#string) |  | Required. The value the parameter must hold (its value or its original value). At most 256 characters. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.CampaignOutcomeRegex"></a>
+
+### CampaignOutcomeRegex
+The pattern of a <code>CampaignOutcomeConfiguration.regex_user_input</code> or <code>regex_bot_answer</code> rule.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| pattern | [string](#string) |  | Required. ECMAScript regular expression, at most 2000 characters, either plain (<code>yes|ja</code>) or as a <code>/pattern/flags</code> literal (<code>/yes|ja/i</code>). Not compiled by the server. |
+
+
+
+
+
+
 <a name="ondewo.vtsi.CampaignStatistics"></a>
 
 ### CampaignStatistics
-Progress of a campaign. Every call of the campaign is counted in exactly one of
-<code>not_started</code>, <code>in_progress</code>, <code>retry_pending</code>,
-<code>completed</code>, <code>failed</code> and <code>cancelled</code>; their sum is
-<code>total</code>.
-<p>Read as the four buckets "completed / failed / in progress / not started" (e.g. 100 calls:
-20 completed, 30 failed, 10 in progress, 40 not started):</p>
-<ul>
-<li>completed = <code>completed</code></li>
-<li>failed = <code>failed</code> + <code>cancelled</code> (finished without completing; a hard
-stop or a cancelled schedule is reported separately in <code>cancelled</code>)</li>
-<li>in progress = <code>in_progress</code> + <code>retry_pending</code> (started at least once and
-not finished: a call waiting for its next attempt is still being worked on)</li>
-<li>not started = <code>not_started</code></li>
-</ul>
-<p>Bounds: every call counter is at most the campaign&apos;s number of calls, itself at most
-<code>ONDEWO_VTSI_CAMPAIGN_MAX_CALLS</code> (100000 by default); <code>total_attempts</code> and
-<code>answering_machine_detected</code> are at most that times the attempt limit (10 by default, plus the
-budgets added by <code>RetryCampaignCalls</code>), far below the <code>int32</code> range.
-<code>total_attempts</code>, <code>calls_retried</code> and <code>answering_machine_detected</code> never
-decrease; the state buckets move as calls change state (<code>RetryCampaignCalls</code> moves calls out of
-<code>failed</code> / <code>cancelled</code>). The statistics are computed when read, from one consistent
-snapshot.</p>
+Progress of a campaign. Every call of the campaign is counted in exactly one of <code>not_started</code>, <code>in_progress</code>, <code>retry_pending</code>, <code>completed</code>, <code>failed</code> and <code>cancelled</code>; their sum is <code>total</code>.
+
+Read as the four buckets "completed / failed / in progress / not started" (e.g. 100 calls: 20 completed, 30 failed, 10 in progress, 40 not started):
+
+<ul> <li>completed = <code>completed</code></li> <li>failed = <code>failed</code> + <code>cancelled</code> (finished without completing; a hard stop or a cancelled schedule is reported separately in <code>cancelled</code>)</li> <li>in progress = <code>in_progress</code> + <code>retry_pending</code> (started at least once and not finished: a call waiting for its next attempt is still being worked on)</li> <li>not started = <code>not_started</code></li> </ul>
+
+Bounds: every call counter is at most the campaign&apos;s number of calls, itself at most <code>ONDEWO_VTSI_CAMPAIGN_MAX_CALLS</code> (100000 by default); <code>total_attempts</code> and <code>answering_machine_detected</code> are at most that times the attempt limit (10 by default, plus the budgets added by <code>RetryCampaignCalls</code>), far below the <code>int32</code> range. <code>total_attempts</code>, <code>calls_retried</code> and <code>answering_machine_detected</code> never decrease; the state buckets move as calls change state (<code>RetryCampaignCalls</code> moves calls out of <code>failed</code> / <code>cancelled</code>). The statistics are computed when read, from one consistent snapshot.
 
 
 | Field | Type | Label | Description |
@@ -24204,8 +26194,7 @@ snapshot.</p>
 <a name="ondewo.vtsi.CancelCampaignCallsRequest"></a>
 
 ### CancelCampaignCallsRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.CancelCampaignCalls">Campaigns.CancelCampaignCalls</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.CancelCampaignCalls">Campaigns.CancelCampaignCalls</a>.
 
 
 | Field | Type | Label | Description |
@@ -24224,8 +26213,7 @@ The request message for
 <a name="ondewo.vtsi.CancelCampaignCallsResponse"></a>
 
 ### CancelCampaignCallsResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Campaigns.CancelCampaignCalls">Campaigns.CancelCampaignCalls</a>.
+The response message for <a href="index.html#ondewo.vtsi.Campaigns.CancelCampaignCalls">Campaigns.CancelCampaignCalls</a>.
 
 
 | Field | Type | Label | Description |
@@ -24243,8 +26231,9 @@ The response message for
 <a name="ondewo.vtsi.CloneCampaignRequest"></a>
 
 ### CloneCampaignRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.CloneCampaign">Campaigns.CloneCampaign</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.CloneCampaign">Campaigns.CloneCampaign</a>.
+
+The clone gets the source&apos;s <code>campaign_common_services_config</code> and <code>campaign_sip_caller_config</code> as they are stored, credentials included, so its calls behave as the source&apos;s calls would; change a setting of the clone afterwards with <code>UpdateCampaign</code>. A copied call keeps its own stored entry, whose own settings still win over the clone&apos;s defaults.
 
 
 | Field | Type | Label | Description |
@@ -24266,14 +26255,13 @@ The request message for
 <a name="ondewo.vtsi.CreateCampaignRequest"></a>
 
 ### CreateCampaignRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.CreateCampaign">Campaigns.CreateCampaign</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.CreateCampaign">Campaigns.CreateCampaign</a>.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | vtsi_project_name | [string](#string) |  | VTSI project in which to create the campaign. The format is: <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
-| campaign | [Campaign](#ondewo.vtsi.Campaign) |  | The campaign to create. Output-only fields must be unset. <code>campaign_common_services_config</code> and <code>campaign_sip_caller_config</code> may be set: they become the defaults of every call of the campaign (see <a href="index.html#ondewo.vtsi.Campaign">Campaign</a>). |
+| campaign | [Campaign](#ondewo.vtsi.Campaign) |  | The campaign to create. Output-only fields must be unset. <code>campaign_common_services_config</code> and <code>campaign_sip_caller_config</code> may be set: they become the defaults of every call of the campaign (see <a href="index.html#ondewo.vtsi.Campaign">Campaign</a>): every call added later takes each setting from them unless its own entry sets it, and a setting neither sets inherits the deployment-wide <code>ONDEWO_VTSI_*</code> setting or the built-in default. Only what <code>campaign_sip_caller_config</code> sets is checked here (<code>INVALID_ARGUMENT</code> naming the field); <code>campaign_common_services_config</code> is checked with each call when calls are added, so an out-of-range value in it is refused by <code>AddCallersToCampaign</code> / <code>AddScheduledCallersToCampaign</code>, not by this RPC. |
 | field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the <code>Campaign</code> field paths to populate, relative to the returned <code>Campaign</code> and WITHOUT a <code>campaign.</code> prefix, e.g. <code>state</code>, <code>statistics.completed</code>, <code>campaign_common_services_config.nlu_vtsi_config.agent_name</code>. Nested paths through singular message fields are allowed; a path below a repeated or map field is not. <code>name</code> is always populated. Unset or empty returns every field. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it. The mask is applied after the server&apos;s role-based redaction, so it never reveals a redacted value. It shapes only the response: the whole campaign is created regardless. |
 | idempotency_key | [string](#string) |  | Optional client idempotency key, with the semantics of <code>AddCallersToCampaignRequest.idempotency_key</code>: at most 255 printable ASCII characters, no whitespace; empty means no deduplication. A retry carrying the same key returns the response of the first successful attempt (the same campaign, as it was returned then) instead of creating a second campaign, whichever server replica it reaches, for as long as the server retains the key (24 hours by default). The key is scoped to the VTSI project and to this RPC. Reusing a key with a different request is refused with <code>INVALID_ARGUMENT</code>; <code>field_mask</code> is not part of that comparison (a retry with another mask is the same request and its response is shaped by the retry&apos;s mask). A retry that arrives while the first attempt is still running is answered <code>ABORTED</code> and may be retried later. A first attempt that fails stores nothing, so a retry after a failure runs the request again. A replayed response carries no <code>campaign_common_services_config</code> and no <code>campaign_sip_caller_config</code>: the server keeps no second copy of the credentials it holds; read them with <code>GetCampaign</code>. |
 
@@ -24285,8 +26273,7 @@ The request message for
 <a name="ondewo.vtsi.DeleteCampaignRequest"></a>
 
 ### DeleteCampaignRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.DeleteCampaign">Campaigns.DeleteCampaign</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.DeleteCampaign">Campaigns.DeleteCampaign</a>.
 
 
 | Field | Type | Label | Description |
@@ -24305,8 +26292,7 @@ The request message for
 <a name="ondewo.vtsi.DeleteCampaignResponse"></a>
 
 ### DeleteCampaignResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Campaigns.DeleteCampaign">Campaigns.DeleteCampaign</a>.
+The response message for <a href="index.html#ondewo.vtsi.Campaigns.DeleteCampaign">Campaigns.DeleteCampaign</a>.
 
 
 | Field | Type | Label | Description |
@@ -24323,8 +26309,7 @@ The response message for
 <a name="ondewo.vtsi.GetCampaignCallRequest"></a>
 
 ### GetCampaignCallRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.GetCampaignCall">Campaigns.GetCampaignCall</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.GetCampaignCall">Campaigns.GetCampaignCall</a>.
 
 
 | Field | Type | Label | Description |
@@ -24341,8 +26326,7 @@ The request message for
 <a name="ondewo.vtsi.GetCampaignRequest"></a>
 
 ### GetCampaignRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.GetCampaign">Campaigns.GetCampaign</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.GetCampaign">Campaigns.GetCampaign</a>.
 
 
 | Field | Type | Label | Description |
@@ -24360,8 +26344,7 @@ The request message for
 <a name="ondewo.vtsi.GetCampaignStatisticsRequest"></a>
 
 ### GetCampaignStatisticsRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.GetCampaignStatistics">Campaigns.GetCampaignStatistics</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.GetCampaignStatistics">Campaigns.GetCampaignStatistics</a>.
 
 
 | Field | Type | Label | Description |
@@ -24378,8 +26361,7 @@ The request message for
 <a name="ondewo.vtsi.HardStopCampaignRequest"></a>
 
 ### HardStopCampaignRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.HardStopCampaign">Campaigns.HardStopCampaign</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.HardStopCampaign">Campaigns.HardStopCampaign</a>.
 
 
 | Field | Type | Label | Description |
@@ -24397,8 +26379,7 @@ The request message for
 <a name="ondewo.vtsi.ListCampaignCallsRequest"></a>
 
 ### ListCampaignCallsRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.ListCampaignCalls">Campaigns.ListCampaignCalls</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.ListCampaignCalls">Campaigns.ListCampaignCalls</a>.
 
 
 | Field | Type | Label | Description |
@@ -24428,8 +26409,7 @@ The request message for
 <a name="ondewo.vtsi.ListCampaignCallsResponse"></a>
 
 ### ListCampaignCallsResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Campaigns.ListCampaignCalls">Campaigns.ListCampaignCalls</a>.
+The response message for <a href="index.html#ondewo.vtsi.Campaigns.ListCampaignCalls">Campaigns.ListCampaignCalls</a>.
 
 
 | Field | Type | Label | Description |
@@ -24445,8 +26425,7 @@ The response message for
 <a name="ondewo.vtsi.ListCampaignsRequest"></a>
 
 ### ListCampaignsRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.ListCampaigns">Campaigns.ListCampaigns</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.ListCampaigns">Campaigns.ListCampaigns</a>.
 
 
 | Field | Type | Label | Description |
@@ -24455,7 +26434,7 @@ The request message for
 | filter | [CampaignFilter](#ondewo.vtsi.CampaignFilter) |  | Optional. Narrows the listing. |
 | page_size | [int32](#int32) |  | Optional. Maximum campaigns per page. <code>0</code> means 20; values above 1000 are clamped to 1000 (to 20 when <code>field_mask</code> names <code>campaign_callers</code> or <code>campaign_callers_truncated</code>); negative values are rejected with <code>INVALID_ARGUMENT</code>. |
 | page_token | [string](#string) | optional | Optional. The <code>next_page_token</code> of a previous response; valid only with the same project and filter. |
-| field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in every returned <code>Campaign</code>, relative to the <code>Campaign</code> message (no <code>campaigns.</code> prefix), as in <a href="index.html#ondewo.vtsi.GetCampaignRequest">GetCampaignRequest.field_mask</a>. <code>name</code> is always populated. Unset or empty returns every field EXCEPT <code>campaign_callers</code> and <code>campaign_callers_truncated</code>, which are populated only when the mask names them explicitly (a page of full caller lists could exceed gRPC&apos;s default 4 MiB message limit). When the mask names either of them, the page holds at most 20 campaigns: a larger <code>page_size</code> is clamped to 20 (not rejected). For the complete, paginated callers of one campaign use <code>Calls.ListCallers</code> with the campaign selector. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it. Not part of the paging contract: a <code>page_token</code> stays valid with another mask. |
+| field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the field paths to populate in every returned <code>Campaign</code>, relative to the <code>Campaign</code> message (no <code>campaigns.</code> prefix), as in <a href="index.html#ondewo.vtsi.GetCampaignRequest">GetCampaignRequest.field_mask</a>. <code>name</code> is always populated. Unset or empty returns every field EXCEPT <code>campaign_callers</code>, <code>campaign_callers_truncated</code> and <code>outcome_configurations</code>, which are populated only when the mask names them explicitly (a page of full caller lists or outcome lists could exceed gRPC&apos;s default 4 MiB message limit). When the mask names either of the caller fields, the page holds at most 20 campaigns: a larger <code>page_size</code> is clamped to 20 (not rejected). For the complete, paginated callers of one campaign use <code>Calls.ListCallers</code> with the campaign selector. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it. Not part of the paging contract: a <code>page_token</code> stays valid with another mask. |
 | order_by | [CampaignOrderBy](#ondewo.vtsi.CampaignOrderBy) |  | Optional. Order of the listing; unset means newest first (<code>CAMPAIGN_ORDER_BY_CREATED_AT_DESC</code>), as before this field existed. Part of the paging contract: a <code>page_token</code> is valid only with the <code>order_by</code> it was issued for (<code>INVALID_ARGUMENT</code> otherwise). An unknown value is rejected with <code>INVALID_ARGUMENT</code>. |
 
 
@@ -24466,8 +26445,7 @@ The request message for
 <a name="ondewo.vtsi.ListCampaignsResponse"></a>
 
 ### ListCampaignsResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Campaigns.ListCampaigns">Campaigns.ListCampaigns</a>.
+The response message for <a href="index.html#ondewo.vtsi.Campaigns.ListCampaigns">Campaigns.ListCampaigns</a>.
 
 
 | Field | Type | Label | Description |
@@ -24483,8 +26461,7 @@ The response message for
 <a name="ondewo.vtsi.ResumeCampaignRequest"></a>
 
 ### ResumeCampaignRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.ResumeCampaign">Campaigns.ResumeCampaign</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.ResumeCampaign">Campaigns.ResumeCampaign</a>.
 
 
 | Field | Type | Label | Description |
@@ -24502,8 +26479,7 @@ The request message for
 <a name="ondewo.vtsi.RetryCampaignCallsRequest"></a>
 
 ### RetryCampaignCallsRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.RetryCampaignCalls">Campaigns.RetryCampaignCalls</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.RetryCampaignCalls">Campaigns.RetryCampaignCalls</a>.
 
 
 | Field | Type | Label | Description |
@@ -24524,8 +26500,7 @@ The request message for
 <a name="ondewo.vtsi.RetryCampaignCallsResponse"></a>
 
 ### RetryCampaignCallsResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Campaigns.RetryCampaignCalls">Campaigns.RetryCampaignCalls</a>.
+The response message for <a href="index.html#ondewo.vtsi.Campaigns.RetryCampaignCalls">Campaigns.RetryCampaignCalls</a>.
 
 
 | Field | Type | Label | Description |
@@ -24544,8 +26519,7 @@ The response message for
 <a name="ondewo.vtsi.StartCampaignRequest"></a>
 
 ### StartCampaignRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.StartCampaign">Campaigns.StartCampaign</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.StartCampaign">Campaigns.StartCampaign</a>.
 
 
 | Field | Type | Label | Description |
@@ -24563,8 +26537,7 @@ The request message for
 <a name="ondewo.vtsi.StopCampaignRequest"></a>
 
 ### StopCampaignRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.StopCampaign">Campaigns.StopCampaign</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.StopCampaign">Campaigns.StopCampaign</a>.
 
 
 | Field | Type | Label | Description |
@@ -24582,8 +26555,7 @@ The request message for
 <a name="ondewo.vtsi.StreamCampaignStatusRequest"></a>
 
 ### StreamCampaignStatusRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.StreamCampaignStatus">Campaigns.StreamCampaignStatus</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.StreamCampaignStatus">Campaigns.StreamCampaignStatus</a>.
 
 
 | Field | Type | Label | Description |
@@ -24602,13 +26574,12 @@ The request message for
 <a name="ondewo.vtsi.StreamCampaignStatusResponse"></a>
 
 ### StreamCampaignStatusResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Campaigns.StreamCampaignStatus">Campaigns.StreamCampaignStatus</a>.
+The response message for <a href="index.html#ondewo.vtsi.Campaigns.StreamCampaignStatus">Campaigns.StreamCampaignStatus</a>.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| campaigns | [Campaign](#ondewo.vtsi.Campaign) | repeated | Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call defaults <code>campaign_common_services_config</code> and <code>campaign_sip_caller_config</code> are always left unset here; read them with <code>GetCampaign</code>. |
+| campaigns | [Campaign](#ondewo.vtsi.Campaign) | repeated | Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call defaults <code>campaign_common_services_config</code> and <code>campaign_sip_caller_config</code> and <code>outcome_configurations</code> are always left unset here; read them with <code>GetCampaign</code>. |
 | campaign_calls | [CampaignCall](#ondewo.vtsi.CampaignCall) | repeated | Campaign calls that changed, when <code>include_calls</code> is set. |
 | deleted_campaign_names | [string](#string) | repeated | Campaigns deleted since the previous message. |
 | snapshot | [bool](#bool) |  | True on the first message, which carries every matching campaign. |
@@ -24623,14 +26594,13 @@ The response message for
 <a name="ondewo.vtsi.UpdateCampaignRequest"></a>
 
 ### UpdateCampaignRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Campaigns.UpdateCampaign">Campaigns.UpdateCampaign</a>.
+The request message for <a href="index.html#ondewo.vtsi.Campaigns.UpdateCampaign">Campaigns.UpdateCampaign</a>.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | campaign | [Campaign](#ondewo.vtsi.Campaign) |  | The campaign to update, identified by <code>campaign.name</code>, carrying the new values of the fields named in <code>update_mask</code>. |
-| update_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Required. Paths WITHOUT a <code>campaign.</code> prefix. Updatable paths: <code>display_name</code>, <code>max_parallel_calls</code>, <code>max_attempts</code>, <code>retry_delay</code>, <code>campaign_common_services_config</code> and <code>campaign_sip_caller_config</code>, the last two also as any nested sub-path (e.g. <code>campaign_common_services_config.nlu_vtsi_config.agent_name</code>, <code>campaign_sip_caller_config.sip_headers</code>). An empty mask, or an unknown, output-only or immutable path (a nested path is checked against the message type it names), is rejected with <code>INVALID_ARGUMENT</code> naming the path. A path in the mask with an unset value writes the create default (<code>display_name</code> empty writes <code>campaign-&lt;campaign_uuid&gt;</code>). <p>The two call-default configs follow <code>FieldMask</code> semantics:</p> <ul> <li>a path naming a message field (<code>campaign_common_services_config</code>, or a submessage below it such as <code>campaign_common_services_config.nlu_vtsi_config</code>) REPLACES that whole message with the one sent; an unset one clears it (clearing <code>campaign_common_services_config</code> or <code>campaign_sip_caller_config</code> removes the campaign default);</li> <li>a path naming a scalar, repeated or map field below them replaces exactly that field; a repeated or map field is replaced as a whole, never appended to;</li> <li>a field below them that no path names is left untouched, and is not validated either: only what the paths write must be valid;</li> <li>clearing, by sub-paths, every field of a stored default removes the default (it then reads back unset, exactly as after clearing the whole config);</li> <li>a path naming a member of a <code>oneof</code> (e.g. <code>campaign_common_services_config.nlu_vtsi_config.auth_token</code> in the <code>authentication</code> oneof) SETS that member, clearing the other members, when the request&apos;s <code>campaign</code> has that member set; when it does not, the path CLEARS the member if it is the stored active one and changes nothing otherwise (another active member is kept);</li> <li>a path BELOW a repeated or map field (e.g. <code>campaign_sip_caller_config.sip_headers.X-Foo</code>) is rejected with <code>INVALID_ARGUMENT</code> naming it: name the repeated or map field itself;</li> <li>a path and a sub-path of it in the same mask act as the shorter path alone.</li> </ul> |
+| update_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Required. Paths WITHOUT a <code>campaign.</code> prefix. Updatable paths: <code>display_name</code>, <code>max_parallel_calls</code>, <code>max_attempts</code>, <code>retry_delay</code>, <code>campaign_common_services_config</code> and <code>campaign_sip_caller_config</code>, the last two also as any nested sub-path (e.g. <code>campaign_common_services_config.nlu_vtsi_config.agent_name</code>, <code>campaign_sip_caller_config.sip_headers</code>), <code>calling_window</code> (see <code>Campaign.calling_window</code>) and <code>outcome_configurations</code>, which replaces the whole list (a path below it is rejected). An empty mask, or an unknown, output-only or immutable path (a nested path is checked against the message type it names), is rejected with <code>INVALID_ARGUMENT</code> naming the path. A path in the mask with an unset value writes the create default (<code>display_name</code> empty writes <code>campaign-&lt;campaign_uuid&gt;</code>). <p>The two call-default configs follow <code>FieldMask</code> semantics:</p> <ul> <li>a path naming a message field (<code>campaign_common_services_config</code>, or a submessage below it such as <code>campaign_common_services_config.nlu_vtsi_config</code>) REPLACES that whole message with the one sent; an unset one clears it (clearing <code>campaign_common_services_config</code> or <code>campaign_sip_caller_config</code> removes the campaign default);</li> <li>a path naming a scalar, repeated or map field below them replaces exactly that field; a repeated or map field is replaced as a whole, never appended to;</li> <li>a field below them that no path names is left untouched, and is not validated either: only what the paths write must be valid;</li> <li>clearing, by sub-paths, every field of a stored default removes the default (it then reads back unset, exactly as after clearing the whole config);</li> <li>a path naming a member of a <code>oneof</code> (e.g. <code>campaign_common_services_config.nlu_vtsi_config.auth_token</code> in the <code>authentication</code> oneof) SETS that member, clearing the other members, when the request&apos;s <code>campaign</code> has that member set; when it does not, the path CLEARS the member if it is the stored active one and changes nothing otherwise (another active member is kept);</li> <li>a path BELOW a repeated or map field (e.g. <code>campaign_sip_caller_config.sip_headers.X-Foo</code>) is rejected with <code>INVALID_ARGUMENT</code> naming it: name the repeated or map field itself;</li> <li>a path and a sub-path of it in the same mask act as the shorter path alone.</li> </ul> <p>For the <code>optional</code> call-behaviour settings this gives a precise way to change one of them for the whole campaign: a path naming the setting with a value in <code>campaign</code> SETS it for every call that does not set its own; the same path with the setting left unset in <code>campaign</code> CLEARS it, so the calls inherit the deployment-wide <code>ONDEWO_VTSI_*</code> setting or the built-in default again. Example: path <code>campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled</code> with <code>enabled: true</code> makes every later call of the campaign interruptible and leaves every other stored setting as it is; the same path with <code>enabled</code> unset removes the campaign&apos;s choice. The path <code>campaign_common_services_config.voice_interaction_config</code> instead REPLACES the whole voice interaction default with the one sent, dropping every setting the request does not carry.</p> <p>Effect on calls: a changed default applies to every campaign call dispatched after the update, its retries included; a call already running keeps the configuration it was started with, and an idle pooled caller is reused only while a call&apos;s new effective configuration is the one that caller runs. <code>campaign_common_services_config</code> is not validated here but with each call, when calls are added and again at dispatch: an update that makes a waiting call&apos;s effective configuration invalid fails that call without a retry.</p> |
 | field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the <code>Campaign</code> field paths to populate, relative to the returned <code>Campaign</code> and WITHOUT a <code>campaign.</code> prefix, e.g. <code>state</code>, <code>statistics.completed</code>, <code>campaign_common_services_config.nlu_vtsi_config.agent_name</code>. Nested paths through singular message fields are allowed; a path below a repeated or map field is not. <code>name</code> is always populated. Unset or empty returns every field. An unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it. The mask is applied after the server&apos;s role-based redaction, so it never reveals a redacted value. |
 
 
@@ -24643,9 +26613,7 @@ The request message for
 <a name="ondewo.vtsi.CallingWindowDayOfWeek"></a>
 
 ### CallingWindowDayOfWeek
-Day of the week of a <code>CallingWindowSlot</code>, in the window&apos;s time zone. Defined here rather
-than reusing <code>google.type.DayOfWeek</code> so that this file needs no further import in any
-generated client; the numbering is the same (ISO 8601, Monday = 1).
+Day of the week of a <code>CallingWindowSlot</code>, in the window&apos;s time zone. Defined here rather than reusing <code>google.type.DayOfWeek</code> so that this file needs no further import in any generated client; the numbering is the same (ISO 8601, Monday = 1).
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -24709,8 +26677,7 @@ State of one call of a campaign.
 <a name="ondewo.vtsi.CampaignOrderBy"></a>
 
 ### CampaignOrderBy
-Order of a <code>ListCampaigns</code> listing. Every order breaks ties by the campaign&apos;s resource
-<code>name</code>, ascending, so paging is stable.
+Order of a <code>ListCampaigns</code> listing. Every order breaks ties by the campaign&apos;s resource <code>name</code>, ascending, so paging is stable.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -24721,14 +26688,27 @@ Order of a <code>ListCampaigns</code> listing. Every order breaks ties by the ca
 
 
 
+<a name="ondewo.vtsi.CampaignOutcomeAggregation"></a>
+
+### CampaignOutcomeAggregation
+How the values of one conversation outcome (<code>CampaignOutcomeConfiguration</code>) are summed up over the calls of a campaign. The server stores it and never applies it: a client that calculates the values aggregates them.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| CAMPAIGN_OUTCOME_AGGREGATION_UNSPECIFIED | 0 | Not set. Refused in a stored configuration with <code>INVALID_ARGUMENT</code>. |
+| CAMPAIGN_OUTCOME_AGGREGATION_AVERAGE | 1 | The mean of the calls&apos; values. |
+| CAMPAIGN_OUTCOME_AGGREGATION_MEDIAN | 2 | The median of the calls&apos; values. |
+| CAMPAIGN_OUTCOME_AGGREGATION_SUM | 3 | The sum of the calls&apos; values; for a 0/1 outcome, the number of calls that reached it. |
+| CAMPAIGN_OUTCOME_AGGREGATION_COUNT | 4 | The number of calls with a value: a number other than 0, or a non-empty text (an LLM analysis). |
+
+
+
 <a name="ondewo.vtsi.CampaignStartMode"></a>
 
 ### CampaignStartMode
 Whether adding calls to a campaign also starts it.
-<p>Note: unlike most enums of this API, the zero value <code>CAMPAIGN_START_MODE_UNSPECIFIED</code> is not
-"no value" but a behaviour of its own (the default described below), which differs from both named
-values for an existing <code>CREATED</code> campaign. It keeps its released name for wire and source
-compatibility; send it (or leave the field unset) to get that default.</p>
+
+Note: unlike most enums of this API, the zero value <code>CAMPAIGN_START_MODE_UNSPECIFIED</code> is not "no value" but a behaviour of its own (the default described below), which differs from both named values for an existing <code>CREATED</code> campaign. It keeps its released name for wire and source compatibility; send it (or leave the field unset) to get that default.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -24759,13 +26739,7 @@ Lifecycle state of a campaign.
 <a name="ondewo.vtsi.StreamEndReason"></a>
 
 ### StreamEndReason
-Why the SERVER ended a stream. Carried, next to the free-text <code>end_reason</code>, on the last
-message of <code>Campaigns.StreamCampaignStatus</code>
-(<code>StreamCampaignStatusResponse.end_reason_type</code>) and of <code>Events.SubscribeVtsiEvents</code>
-(<code>SubscribeVtsiEventsResponse.end_reason_type</code>). A stream ended by the client, by a gRPC status
-or by a broken connection carries no last message at all. Defined in this file because
-<code>events.proto</code> imports it and not the other way round. New values may be added: treat an
-unknown value like <code>STREAM_END_REASON_UNSPECIFIED</code> (reconnect).
+Why the SERVER ended a stream. Carried, next to the free-text <code>end_reason</code>, on the last message of <code>Campaigns.StreamCampaignStatus</code> (<code>StreamCampaignStatusResponse.end_reason_type</code>) and of <code>Events.SubscribeVtsiEvents</code> (<code>SubscribeVtsiEventsResponse.end_reason_type</code>). A stream ended by the client, by a gRPC status or by a broken connection carries no last message at all. Defined in this file because <code>events.proto</code> imports it and not the other way round. New values may be added: treat an unknown value like <code>STREAM_END_REASON_UNSPECIFIED</code> (reconnect).
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -24786,107 +26760,47 @@ unknown value like <code>STREAM_END_REASON_UNSPECIFIED</code> (reconnect).
 <a name="ondewo.vtsi.Campaigns"></a>
 
 ### Campaigns
-<p>ONDEWO VTSI API</p>
-<p>Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI
-places for the client while keeping at most <code>max_parallel_calls</code> of them running at
-the same time. If 100 callers are added to a campaign with <code>max_parallel_calls = 10</code>,
-at any moment at most 10 of those calls are being set up or are connected; the next one starts
-when one ends.</p>
-<p>Calls are added to a campaign with
-<a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign">Calls.AddCallersToCampaign</a> or
-<a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign">Calls.AddScheduledCallersToCampaign</a>
-(a server that predates them answers <code>UNIMPLEMENTED</code> and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has
-a free slot.</p>
-<p>A call that fails is retried up to <code>max_attempts</code> times in total, waiting
-<code>retry_delay</code> between attempts. A call counts as failed only after its last attempt.
-A failure that cannot succeed by repetition (for example a rejected credential, an invalid
-configuration) is never retried.</p>
-<p>Lifecycle: <code>StartCampaign</code> starts a created campaign; <code>StopCampaign</code> lets
-the ongoing calls finish and starts no new ones; <code>HardStopCampaign</code> ends the ongoing
-calls immediately and starts no new ones; <code>ResumeCampaign</code> continues a stopped or hard
-stopped campaign with the calls that have not finished yet.</p>
-<p>Every RPC about ONE campaign accepts either its resource name or its display name. Display names
-are unique within a project, so a display name is resolved within the project named by the
-request&apos;s top-level <code>vtsi_project_name</code>, which is REQUIRED with a display name
-(<code>INVALID_ARGUMENT</code> when it is empty or malformed) and checked against the campaign
-when a resource name is used. (The <code>CampaignDisplayName</code> message of 9.0.0, which
-carried the project and the display name together, was removed in 9.1.0; its field numbers are
-<code>reserved</code>.)</p>
-<p>A malformed selector is <code>INVALID_ARGUMENT</code> for every authenticated caller, with or
-without authorization enforced (also when authorization could resolve no project from it): neither
-the resource name nor the display name set (also how an old 9.0.0 client&apos;s removed
-<code>CampaignDisplayName</code> arrives), a malformed resource name, a display name with an empty
-or malformed <code>vtsi_project_name</code>, and a <code>vtsi_project_name</code> that is not the
-project of the resource name. With authorization enforced, a well-formed request naming a project
-the caller holds no role on (an unknown project included) is refused with
-<code>PERMISSION_DENIED</code> before any lookup, so it is not answered <code>NOT_FOUND</code>, and
-a caller without a credential is <code>UNAUTHENTICATED</code> whatever it sent.</p>
-<p>Campaign-level call defaults: <code>campaign_common_services_config</code> and
-<code>campaign_sip_caller_config</code> of a <code>Campaign</code> are the defaults of EVERY call of
-the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries
-included): the effective configuration of the call is a copy of the campaign&apos;s config with the
-call&apos;s own <code>StartCallerRequest</code> config merged over it (protobuf
-<code>MergeFrom</code>), see <a href="index.html#ondewo.vtsi.Campaign">Campaign</a>. The one exception
-is the callee: <code>campaign_sip_caller_config.callee_id</code> is resolved and FIXED when a call is
-added (it is that call&apos;s <code>CampaignCall.phone_number</code>), so every attempt of a call dials the
-number its campaign call reports.</p>
-<p>Partial responses: <code>ListCampaigns</code>, <code>ListCampaignCalls</code>,
-<code>CreateCampaign</code>, <code>GetCampaign</code>, <code>UpdateCampaign</code>,
-<code>DeleteCampaign</code> (paths of <code>DeleteCampaignResponse</code>), the four lifecycle RPCs
-<code>StartCampaign</code>, <code>StopCampaign</code>, <code>HardStopCampaign</code> and
-<code>ResumeCampaign</code>, <code>CloneCampaign</code> and <code>GetCampaignCall</code> accept an optional
-<code>field_mask</code> naming the field paths of the returned resource (for a listing: of each listed
-element) to populate. A mask never changes what the RPC does. Unset or empty returns every
-field (one exception: <code>ListCampaigns</code> returns <code>campaign_callers</code> and
-<code>campaign_callers_truncated</code> only when its mask names them); the identifying <code>name</code> is always populated; an unknown path is rejected with
-<code>INVALID_ARGUMENT</code> naming it; nested paths through singular message fields (e.g.
-<code>statistics.completed</code>) are allowed, a path below a repeated or map field is not. The
-mask is applied after any role-based redaction, so it can only narrow what the caller may see.</p>
-<p>Callers and calls of a campaign: <code>Campaign.campaign_callers</code> names the callers that placed
-its calls (bounded); <code>Calls.ListCallers</code> with <code>ListCallersRequest.campaign_name</code> /
-<code>campaign_display_name</code> lists them paginated as <code>Caller</code> resources, and
-<code>Calls.ListCalls</code> with <code>CallFilter.campaign_name</code> /
-<code>campaign_display_name</code> lists the calls they placed as <code>Call</code> resources.</p>
-<p>Calling window: a campaign with a <code>calling_window</code> starts calls (first attempts, retries and
-due scheduled calls alike) only inside one of the window&apos;s weekly slots, in the window&apos;s time zone.
-Outside every slot it stays <code>RUNNING</code> and reports <code>outside_calling_window = true</code>; calls
-already running are never ended by a slot ending. See
-<a href="index.html#ondewo.vtsi.CampaignCallingWindow">CampaignCallingWindow</a>.</p>
-<p>Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most
-<code>ONDEWO_VTSI_CAMPAIGN_MAX_CALLS</code> (100000) calls per campaign; <code>max_parallel_calls</code>
-defaults to <code>ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS</code> (1) and is at most
-<code>ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT</code> (1000); <code>max_attempts</code> defaults to 1
-and is at most <code>ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT</code> (10); <code>retry_delay</code> defaults
-to <code>ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S</code> (60 s); one <code>AddCallersToCampaign</code> /
-<code>AddScheduledCallersToCampaign</code> request carries at most 1000 entries (a fixed server limit,
-<code>INVALID_ARGUMENT</code> above it); <code>CancelCampaignCalls</code> and <code>RetryCampaignCalls</code>
-act on at most 1000 calls per request. The status stream is bounded by
-<code>ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S</code> (3600 s), sends a keep-alive after
-<code>ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S</code> (15 s) without a change and at most
-<code>ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT</code> (16) status streams are open per server replica.</p>
-<p>Authorization (when enforced): every RPC of this service needs <code>PROJECT_EXECUTOR</code> or a
-higher role (<code>PROJECT_DEVELOPER</code>, <code>PROJECT_ADMIN</code>) on the campaign&apos;s project, or
-<code>SERVER_ADMIN</code>; credential-bearing call defaults are returned only to the roles named at
-<code>Campaign.campaign_common_services_config</code>.</p>
-<p>Errors are reported as gRPC status codes: <code>INVALID_ARGUMENT</code> for a malformed name,
-filter, field mask or value; <code>NOT_FOUND</code> for an unknown project, campaign or campaign
-call (with authorization enforced: <code>PERMISSION_DENIED</code> for a project the caller holds
-no role on, or a role below <code>PROJECT_EXECUTOR</code>); <code>UNAUTHENTICATED</code> for a request
-without a valid credential while authorization is enforced; <code>ALREADY_EXISTS</code> for a
-<code>display_name</code> already used in the project;
-<code>FAILED_PRECONDITION</code> for a state that does not allow the operation (each RPC names its
-cases); <code>ABORTED</code> when a concurrent change won, nothing was stored and the request can
-be retried; <code>DEADLINE_EXCEEDED</code> for a forced <code>DeleteCampaign</code> whose hang-ups were not
-confirmed in time (the hard stop stays in effect, retry the request); <code>RESOURCE_EXHAUSTED</code> when
-the server has no free stream slot.</p>
+ONDEWO VTSI API
+
+Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI places for the client while keeping at most <code>max_parallel_calls</code> of them running at the same time. If 100 callers are added to a campaign with <code>max_parallel_calls = 10</code>, at any moment at most 10 of those calls are being set up or are connected; the next one starts when one ends.
+
+Calls are added to a campaign with <a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign">Calls.AddCallersToCampaign</a> or <a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign">Calls.AddScheduledCallersToCampaign</a> (a server that predates them answers <code>UNIMPLEMENTED</code> and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has a free slot.
+
+A call that fails is retried up to <code>max_attempts</code> times in total, waiting <code>retry_delay</code> between attempts. A call counts as failed only after its last attempt. A failure that cannot succeed by repetition (for example a rejected credential, an invalid configuration) is never retried.
+
+Lifecycle: <code>StartCampaign</code> starts a created campaign; <code>StopCampaign</code> lets the ongoing calls finish and starts no new ones; <code>HardStopCampaign</code> ends the ongoing calls immediately and starts no new ones; <code>ResumeCampaign</code> continues a stopped or hard stopped campaign with the calls that have not finished yet.
+
+Every RPC about ONE campaign accepts either its resource name or its display name. Display names are unique within a project, so a display name is resolved within the project named by the request&apos;s top-level <code>vtsi_project_name</code>, which is REQUIRED with a display name (<code>INVALID_ARGUMENT</code> when it is empty or malformed) and checked against the campaign when a resource name is used. (The <code>CampaignDisplayName</code> message of 9.0.0, which carried the project and the display name together, was removed in 9.1.0; its field numbers are <code>reserved</code>.)
+
+A malformed selector is <code>INVALID_ARGUMENT</code> for every authenticated caller, with or without authorization enforced (also when authorization could resolve no project from it): neither the resource name nor the display name set (also how an old 9.0.0 client&apos;s removed <code>CampaignDisplayName</code> arrives), a malformed resource name, a display name with an empty or malformed <code>vtsi_project_name</code>, and a <code>vtsi_project_name</code> that is not the project of the resource name. With authorization enforced, a well-formed request naming a project the caller holds no role on (an unknown project included) is refused with <code>PERMISSION_DENIED</code> before any lookup, so it is not answered <code>NOT_FOUND</code>, and a caller without a credential is <code>UNAUTHENTICATED</code> whatever it sent.
+
+Campaign-level call defaults: <code>campaign_common_services_config</code> and <code>campaign_sip_caller_config</code> of a <code>Campaign</code> are the defaults of EVERY call of the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries included): the effective configuration of the call is a copy of the campaign&apos;s config with the call&apos;s own <code>StartCallerRequest</code> config merged over it (protobuf <code>MergeFrom</code>), see <a href="index.html#ondewo.vtsi.Campaign">Campaign</a>. The one exception is the callee: <code>campaign_sip_caller_config.callee_id</code> is resolved and FIXED when a call is added (it is that call&apos;s <code>CampaignCall.phone_number</code>), so every attempt of a call dials the number its campaign call reports.
+
+How a campaign call behaves: every setting of the effective configuration acts on that one call exactly as if a <code>StartCallerRequest</code> had carried it (the call settings are explained at <a href="index.html#ondewo.vtsi.CommonServicesConfig">CommonServicesConfig</a>). For each single-valued setting the first of these that is present decides (a list setting combines the campaign&apos;s entries and the call&apos;s, a map such as <code>sip_headers</code> merges by key, and a deployment-wide limit or master switch applies on top of any value; see <code>Campaign.campaign_common_services_config</code>):
+
+<ol> <li>the call&apos;s own value (its entry of <code>AddCallersToCampaign</code> / <code>AddScheduledCallersToCampaign</code>); for a warm transfer, the <code>TransferCall</code> request&apos;s own <code>warm_transfer_config</code> wins over all of these;</li> <li>the campaign&apos;s value (<code>campaign_common_services_config</code> / <code>campaign_sip_caller_config</code>);</li> <li>a project default where one exists (e.g. <code>VtsiProject.warm_transfer_defaults</code> for a warm transfer);</li> <li>the deployment-wide <code>ONDEWO_VTSI_*</code> setting of the server, where the operator set one;</li> <li>the built-in default of the setting.</li> </ol>
+
+So a campaign default is a per-call value for every call that does not set its own: it wins over the deployment-wide setting. Example: a campaign whose <code>campaign_common_services_config.voice_interaction_config.interruption_handling_config</code> sets <code>enabled = true</code> lets the callee interrupt the bot on every call of the campaign; an entry that sets <code>enabled = false</code> turns it off for that one call only.
+
+Partial responses: <code>ListCampaigns</code>, <code>ListCampaignCalls</code>, <code>CreateCampaign</code>, <code>GetCampaign</code>, <code>UpdateCampaign</code>, <code>DeleteCampaign</code> (paths of <code>DeleteCampaignResponse</code>), the four lifecycle RPCs <code>StartCampaign</code>, <code>StopCampaign</code>, <code>HardStopCampaign</code> and <code>ResumeCampaign</code>, <code>CloneCampaign</code> and <code>GetCampaignCall</code> accept an optional <code>field_mask</code> naming the field paths of the returned resource (for a listing: of each listed element) to populate. A mask never changes what the RPC does. Unset or empty returns every field (one exception: <code>ListCampaigns</code> returns <code>campaign_callers</code>, <code>campaign_callers_truncated</code> and <code>outcome_configurations</code> only when its mask names them); the identifying <code>name</code> is always populated; an unknown path is rejected with <code>INVALID_ARGUMENT</code> naming it; nested paths through singular message fields (e.g. <code>statistics.completed</code>) are allowed, a path below a repeated or map field is not. The mask is applied after any role-based redaction, so it can only narrow what the caller may see.
+
+Callers and calls of a campaign: <code>Campaign.campaign_callers</code> names the callers that placed its calls (bounded); <code>Calls.ListCallers</code> with <code>ListCallersRequest.campaign_name</code> / <code>campaign_display_name</code> lists them paginated as <code>Caller</code> resources, and <code>Calls.ListCalls</code> with <code>CallFilter.campaign_name</code> / <code>campaign_display_name</code> lists the calls they placed as <code>Call</code> resources.
+
+Calling window: a campaign with a <code>calling_window</code> starts calls (first attempts, retries and due scheduled calls alike) only inside one of the window&apos;s weekly slots, in the window&apos;s time zone. Outside every slot it stays <code>RUNNING</code> and reports <code>outside_calling_window = true</code>; calls already running are never ended by a slot ending. See <a href="index.html#ondewo.vtsi.CampaignCallingWindow">CampaignCallingWindow</a>.
+
+Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most <code>ONDEWO_VTSI_CAMPAIGN_MAX_CALLS</code> (100000) calls per campaign; <code>max_parallel_calls</code> defaults to <code>ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS</code> (1) and is at most <code>ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT</code> (1000); <code>max_attempts</code> defaults to 1 and is at most <code>ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT</code> (10); <code>retry_delay</code> defaults to <code>ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S</code> (60 s); one <code>AddCallersToCampaign</code> / <code>AddScheduledCallersToCampaign</code> request carries at most 1000 entries (a fixed server limit, <code>INVALID_ARGUMENT</code> above it); <code>CancelCampaignCalls</code> and <code>RetryCampaignCalls</code> act on at most 1000 calls per request. The status stream is bounded by <code>ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S</code> (3600 s), sends a keep-alive after <code>ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S</code> (15 s) without a change and at most <code>ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT</code> (16) status streams are open per server replica.
+
+Authorization (when enforced): every RPC of this service needs <code>PROJECT_EXECUTOR</code> or a higher role (<code>PROJECT_DEVELOPER</code>, <code>PROJECT_ADMIN</code>) on the campaign&apos;s project, or <code>SERVER_ADMIN</code>; credential-bearing call defaults are returned only to the roles named at <code>Campaign.campaign_common_services_config</code>.
+
+Errors are reported as gRPC status codes: <code>INVALID_ARGUMENT</code> for a malformed name, filter, field mask or value; <code>NOT_FOUND</code> for an unknown project, campaign or campaign call (with authorization enforced: <code>PERMISSION_DENIED</code> for a project the caller holds no role on, or a role below <code>PROJECT_EXECUTOR</code>); <code>UNAUTHENTICATED</code> for a request without a valid credential while authorization is enforced; <code>ALREADY_EXISTS</code> for a <code>display_name</code> already used in the project; <code>FAILED_PRECONDITION</code> for a state that does not allow the operation (each RPC names its cases); <code>ABORTED</code> when a concurrent change won, nothing was stored and the request can be retried; <code>DEADLINE_EXCEEDED</code> for a forced <code>DeleteCampaign</code> whose hang-ups were not confirmed in time (the hard stop stays in effect, retry the request); <code>RESOURCE_EXHAUSTED</code> when the server has no free stream slot.
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
-| CreateCampaign | [CreateCampaignRequest](#ondewo.vtsi.CreateCampaignRequest) | [Campaign](#ondewo.vtsi.Campaign) | <p>Creates a campaign in state <code>CAMPAIGN_STATE_CREATED</code>. Calls are added with <code>AddCallersToCampaign</code> / <code>AddScheduledCallersToCampaign</code>; nothing is dialled before <code>StartCampaign</code>.</p> <p>With an <code>idempotency_key</code>, a retry of the same request returns the first attempt&apos;s campaign instead of creating a second one (see <code>CreateCampaignRequest.idempotency_key</code>). Emits <code>VTSI_EVENT_CAMPAIGN_CREATED</code>.</p> <p>Errors: <code>NOT_FOUND</code> if the project does not exist; <code>ALREADY_EXISTS</code> if the <code>display_name</code> is used in the project; <code>INVALID_ARGUMENT</code> for a malformed <code>vtsi_project_name</code>, an output-only field that was set, an out-of-range value, an invalid <code>calling_window</code>, a malformed <code>idempotency_key</code>, an <code>idempotency_key</code> reused with a different request or an unknown <code>field_mask</code> path; <code>ABORTED</code> while a first attempt with the same <code>idempotency_key</code> is still running.</p> |
+| CreateCampaign | [CreateCampaignRequest](#ondewo.vtsi.CreateCampaignRequest) | [Campaign](#ondewo.vtsi.Campaign) | <p>Creates a campaign in state <code>CAMPAIGN_STATE_CREATED</code>. Calls are added with <code>AddCallersToCampaign</code> / <code>AddScheduledCallersToCampaign</code>; nothing is dialled before <code>StartCampaign</code>.</p> <p>With an <code>idempotency_key</code>, a retry of the same request returns the first attempt&apos;s campaign instead of creating a second one (see <code>CreateCampaignRequest.idempotency_key</code>). Emits <code>VTSI_EVENT_CAMPAIGN_CREATED</code>.</p> <p>Errors: <code>NOT_FOUND</code> if the project does not exist; <code>ALREADY_EXISTS</code> if the <code>display_name</code> is used in the project; <code>INVALID_ARGUMENT</code> for a malformed <code>vtsi_project_name</code>, an output-only field that was set, an out-of-range value, an invalid <code>calling_window</code> or <code>outcome_configurations</code>, a malformed <code>idempotency_key</code>, an <code>idempotency_key</code> reused with a different request or an unknown <code>field_mask</code> path; <code>ABORTED</code> while a first attempt with the same <code>idempotency_key</code> is still running.</p> |
 | GetCampaign | [GetCampaignRequest](#ondewo.vtsi.GetCampaignRequest) | [Campaign](#ondewo.vtsi.Campaign) | <p>Returns a campaign including its statistics, its call defaults and its callers (<code>campaign_callers</code>).</p> <p>Errors: <code>NOT_FOUND</code>; <code>INVALID_ARGUMENT</code> for a malformed name, a <code>display_name</code> without <code>vtsi_project_name</code> or an unknown <code>field_mask</code> path.</p> |
-| UpdateCampaign | [UpdateCampaignRequest](#ondewo.vtsi.UpdateCampaignRequest) | [Campaign](#ondewo.vtsi.Campaign) | <p>Updates the fields named in <code>update_mask</code>: <code>display_name</code>, <code>max_parallel_calls</code>, <code>max_attempts</code>, <code>retry_delay</code>, <code>campaign_common_services_config</code>, <code>campaign_sip_caller_config</code> and <code>calling_window</code> (each also by a nested sub-path). Allowed in every state. A changed <code>calling_window</code> applies from the next dispatch decision (within about one second); it never ends a running call. Lowering <code>max_parallel_calls</code> never ends a running call: the campaign starts no new call until fewer than the new maximum are running. A changed call default applies to every campaign call dispatched after the update, retries included; a call already dispatched keeps the configuration it was started with. The exception is <code>campaign_sip_caller_config.callee_id</code>, which is fixed per call when the call is added and therefore applies only to calls added after the update.</p> <p>Emits <code>VTSI_EVENT_CAMPAIGN_UPDATED</code> (attribute <code>updated_fields</code>) and, when <code>max_parallel_calls</code> changed, <code>VTSI_EVENT_CAMPAIGN_MAX_PARALLEL_CALLS_CHANGED</code>.</p> <p>Errors: <code>NOT_FOUND</code>; <code>INVALID_ARGUMENT</code> for an empty mask, an unknown, output-only or immutable path, an out-of-range value, an invalid <code>calling_window</code> or an unknown <code>field_mask</code> path; <code>ALREADY_EXISTS</code> for a <code>display_name</code> used by another campaign of the project; <code>ABORTED</code> when a concurrent update of the same campaign won (nothing was written; retry).</p> |
+| UpdateCampaign | [UpdateCampaignRequest](#ondewo.vtsi.UpdateCampaignRequest) | [Campaign](#ondewo.vtsi.Campaign) | <p>Updates the fields named in <code>update_mask</code>: <code>display_name</code>, <code>max_parallel_calls</code>, <code>max_attempts</code>, <code>retry_delay</code>, <code>campaign_common_services_config</code>, <code>campaign_sip_caller_config</code> and <code>calling_window</code> (each also by a nested sub-path), and <code>outcome_configurations</code> (the whole list only). Allowed in every state. A changed <code>calling_window</code> applies from the next dispatch decision (within about one second); it never ends a running call. Lowering <code>max_parallel_calls</code> never ends a running call: the campaign starts no new call until fewer than the new maximum are running. A changed call default applies to every campaign call dispatched after the update, retries included; a call already dispatched keeps the configuration it was started with. The exception is <code>campaign_sip_caller_config.callee_id</code>, which is fixed per call when the call is added and therefore applies only to calls added after the update.</p> <p>Emits <code>VTSI_EVENT_CAMPAIGN_UPDATED</code> (attribute <code>updated_fields</code>) and, when <code>max_parallel_calls</code> changed, <code>VTSI_EVENT_CAMPAIGN_MAX_PARALLEL_CALLS_CHANGED</code>.</p> <p>Errors: <code>NOT_FOUND</code>; <code>INVALID_ARGUMENT</code> for an empty mask, an unknown, output-only or immutable path, a path below <code>outcome_configurations</code>, an out-of-range value, an invalid <code>calling_window</code> or <code>outcome_configurations</code>, or an unknown <code>field_mask</code> path; <code>ALREADY_EXISTS</code> for a <code>display_name</code> used by another campaign of the project; <code>ABORTED</code> when a concurrent update of the same campaign won (nothing was written; retry).</p> |
 | DeleteCampaign | [DeleteCampaignRequest](#ondewo.vtsi.DeleteCampaignRequest) | [DeleteCampaignResponse](#ondewo.vtsi.DeleteCampaignResponse) | <p>Deletes a campaign and its campaign calls. Its scheduled callers that have not fired yet are cancelled. Calls that already ran are not touched and stay visible through <code>ListCalls</code>, but no longer as calls OF the campaign: the attempt history that linked them to it is deleted with it, so <code>ListCalls</code> with <code>CallFilter.campaign_name</code> / <code>campaign_display_name</code> of a deleted campaign answers <code>NOT_FOUND</code> (list them by caller or without the campaign selector), and <code>Calls.ListCallers</code> with the campaign selector likewise.</p> <p>With <code>force</code>, a campaign that is <code>RUNNING</code>, <code>STOPPING</code> or <code>HARD_STOPPING</code> is hard stopped first (exactly as by <code>HardStopCampaign</code>) and deleted as soon as the end of each of its calls is confirmed. The RPC waits for that, at most <code>ONDEWO_VTSI_CAMPAIGN_FORCE_DELETE_WAIT_S</code> (30 s by default) and never past the client&apos;s deadline; when the hang-ups are not confirmed by then it answers <code>DEADLINE_EXCEEDED</code>, the campaign stays <code>HARD_STOPPING</code> (then <code>HARD_STOPPED</code>) and is NOT deleted: repeat the request. Idempotent: a repeated forced delete of a campaign that is still hard stopping waits again.</p> <p>Emits <code>VTSI_EVENT_CAMPAIGN_DELETED</code> (preceded, with <code>force</code> on a running campaign, by <code>VTSI_EVENT_CAMPAIGN_HARD_STOP_REQUESTED</code> and <code>VTSI_EVENT_CAMPAIGN_HARD_STOPPED</code>).</p> <p>Errors: <code>NOT_FOUND</code>; <code>FAILED_PRECONDITION</code> without <code>force</code> while the campaign is <code>RUNNING</code>, <code>STOPPING</code> or <code>HARD_STOPPING</code> (stop or hard stop it first, or set <code>force</code>); <code>DEADLINE_EXCEEDED</code> with <code>force</code> as described above; <code>INVALID_ARGUMENT</code> for a malformed name, a <code>display_name</code> without <code>vtsi_project_name</code> or an unknown <code>field_mask</code> path.</p> |
-| ListCampaigns | [ListCampaignsRequest](#ondewo.vtsi.ListCampaignsRequest) | [ListCampaignsResponse](#ondewo.vtsi.ListCampaignsResponse) | <p>Lists the campaigns of a project, filtered, ordered by <code>ListCampaignsRequest.order_by</code> (newest first by default) and paged, each with its statistics. <code>campaign_callers</code> and <code>campaign_callers_truncated</code> are left empty unless <code>field_mask</code> names them, and a page that carries them holds at most 20 campaigns (see <code>ListCampaignsRequest.field_mask</code>).</p> <p>Errors: <code>NOT_FOUND</code> if the project does not exist; <code>INVALID_ARGUMENT</code> for a malformed <code>vtsi_project_name</code>, a negative <code>page_size</code>, a foreign <code>page_token</code> (also one issued for another filter or <code>order_by</code>), an unknown <code>order_by</code> or <code>states</code> value, <code>created_after</code> not before <code>created_before</code> or an unknown <code>field_mask</code> path.</p> |
+| ListCampaigns | [ListCampaignsRequest](#ondewo.vtsi.ListCampaignsRequest) | [ListCampaignsResponse](#ondewo.vtsi.ListCampaignsResponse) | <p>Lists the campaigns of a project, filtered, ordered by <code>ListCampaignsRequest.order_by</code> (newest first by default) and paged, each with its statistics. <code>campaign_callers</code>, <code>campaign_callers_truncated</code> and <code>outcome_configurations</code> are left empty unless <code>field_mask</code> names them, and a page that carries the callers holds at most 20 campaigns (see <code>ListCampaignsRequest.field_mask</code>).</p> <p>Errors: <code>NOT_FOUND</code> if the project does not exist; <code>INVALID_ARGUMENT</code> for a malformed <code>vtsi_project_name</code>, a negative <code>page_size</code>, a foreign <code>page_token</code> (also one issued for another filter or <code>order_by</code>), an unknown <code>order_by</code> or <code>states</code> value, <code>created_after</code> not before <code>created_before</code> or an unknown <code>field_mask</code> path.</p> |
 | GetCampaignStatistics | [GetCampaignStatisticsRequest](#ondewo.vtsi.GetCampaignStatisticsRequest) | [CampaignStatistics](#ondewo.vtsi.CampaignStatistics) | <p>Returns the progress of a campaign: how many of its calls are not started, in progress, waiting for a retry, completed, failed and cancelled, and how many attempts were made.</p> <p>Errors: <code>NOT_FOUND</code>; <code>INVALID_ARGUMENT</code> for a malformed name or a <code>display_name</code> without <code>vtsi_project_name</code>.</p> |
 | ListCampaignCalls | [ListCampaignCallsRequest](#ondewo.vtsi.ListCampaignCallsRequest) | [ListCampaignCallsResponse](#ondewo.vtsi.ListCampaignCallsResponse) | <p>Lists the calls of a campaign in the order they were added, filtered and paged, each with its current SIP status, the SIP status description and its attempts.</p> <p>The filters of <code>ListCampaignCallsRequest</code> are combined by AND; the values of one repeated filter by OR.</p> <p>Errors: <code>NOT_FOUND</code>; <code>INVALID_ARGUMENT</code> for a negative <code>page_size</code>, a foreign <code>page_token</code> (also one issued for another filter), a <code>display_name</code> without <code>vtsi_project_name</code>, a malformed campaign call name or one of another campaign in <code>campaign_call_names</code>, more than 1000 <code>phone_numbers</code> or <code>campaign_call_names</code>, a negative <code>min_attempts</code>, an unknown enum value in <code>states</code> / <code>sources</code>, <code>finish_time_min</code> not before <code>finish_time_max</code> or an unknown <code>field_mask</code> path.</p> |
 | StartCampaign | [StartCampaignRequest](#ondewo.vtsi.StartCampaignRequest) | [Campaign](#ondewo.vtsi.Campaign) | <p>Starts a <code>CAMPAIGN_STATE_CREATED</code> campaign. Idempotent on a <code>RUNNING</code> campaign.</p> <p>A campaign with a <code>calling_window</code> started outside every slot is <code>RUNNING</code> with <code>outside_calling_window = true</code> and dials from the next slot on. Emits <code>VTSI_EVENT_CAMPAIGN_STARTED</code> (nothing on the idempotent repeat).</p> <p>Errors: <code>NOT_FOUND</code>; <code>FAILED_PRECONDITION</code> in any other state (use <code>ResumeCampaign</code> for a stopped campaign); <code>INVALID_ARGUMENT</code> for a malformed name, neither selector set, a <code>display_name</code> without <code>vtsi_project_name</code> or a <code>vtsi_project_name</code> that is not the campaign&apos;s project, or an unknown <code>field_mask</code> path.</p> |
@@ -24897,7 +26811,7 @@ the server has no free stream slot.</p>
 | GetCampaignCall | [GetCampaignCallRequest](#ondewo.vtsi.GetCampaignCallRequest) | [CampaignCall](#ondewo.vtsi.CampaignCall) | <p>Returns one call of a campaign, with its current SIP status and, with <code>include_attempts</code>, its attempts. Read-only, no event.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for a malformed <code>name</code> or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project, campaign or campaign call (also one deleted with its campaign); <code>PERMISSION_DENIED</code> / <code>UNAUTHENTICATED</code> as for every RPC of this service.</p> |
 | CancelCampaignCalls | [CancelCampaignCallsRequest](#ondewo.vtsi.CancelCampaignCallsRequest) | [CancelCampaignCallsResponse](#ondewo.vtsi.CancelCampaignCallsResponse) | <p>Cancels calls of a campaign that have not started an attempt that is still running: each selected call in <code>CAMPAIGN_CALL_STATE_NOT_STARTED</code> or <code>CAMPAIGN_CALL_STATE_RETRY_PENDING</code> becomes <code>CAMPAIGN_CALL_STATE_CANCELLED</code> (its <code>finish_time</code> set, counted in <code>CampaignStatistics.cancelled</code>); the scheduled caller of a call added by <code>AddScheduledCallersToCampaign</code> is cancelled with it. Mirrors <code>Calls.CancelScheduledCaller</code>: a call whose attempt is <code>DISPATCHING</code> or <code>IN_PROGRESS</code> is NOT cancelled (and its call is not hung up; use <code>HardStopCampaign</code> or <code>Calls.StopCall</code>) and is reported in <code>refused</code>, like a call that is already finished; a refusal is not an error.</p> <p>Selection: <code>campaign_call_names</code>, <code>states</code>, or both (then a named call must also be in one of the states). At most 1000 calls are acted on per request: with <code>states</code> the first 1000 matching calls by <code>position</code>, and <code>remaining_count</code> says how many more match; repeat the request until it is 0. Each call is cancelled atomically on its own (the request as a whole is not atomic); a call that a replica starts dispatching while the request runs is refused, never cancelled half-way. Allowed in every campaign state. When it leaves a <code>RUNNING</code> campaign without an unfinished call, the campaign becomes <code>COMPLETED</code> at the next engine tick. Idempotent: a repeat refuses the calls it already cancelled with <code>reason=already-finished</code>.</p> <p>Emits <code>VTSI_EVENT_CAMPAIGN_CALL_CANCELLED</code> per cancelled call, <code>VTSI_EVENT_SCHEDULED_CALLER_CANCELLED</code> per cancelled scheduled caller, and the usual throttled <code>VTSI_EVENT_CAMPAIGN_PROGRESS</code>.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for a malformed selector (as <code>GetCampaign</code>), neither <code>campaign_call_names</code> nor <code>states</code> set, more than 1000 names, a malformed campaign call name or one of another campaign, a state other than <code>NOT_STARTED</code> / <code>RETRY_PENDING</code> in <code>states</code>; <code>NOT_FOUND</code> for an unknown project or campaign (an unknown but well-formed campaign call name of the campaign is a refusal with <code>reason=not-found</code>, not an error).</p> |
 | RetryCampaignCalls | [RetryCampaignCallsRequest](#ondewo.vtsi.RetryCampaignCallsRequest) | [RetryCampaignCallsResponse](#ondewo.vtsi.RetryCampaignCallsResponse) | <p>Puts FAILED or CANCELLED calls of a campaign back into the queue with a fresh attempt budget: each selected call gets <code>additional_attempts</code> more attempts on top of the attempts it already made, and becomes <code>CAMPAIGN_CALL_STATE_RETRY_PENDING</code> with <code>next_attempt_time</code> = the later of now and <code>not_before</code> (or <code>CAMPAIGN_CALL_STATE_NOT_STARTED</code> when it never made an attempt, e.g. a scheduled call cancelled before it fired). <code>finish_time</code> and <code>last_error</code> are cleared; <code>attempt_history</code> is kept and continues with the next <code>attempt_number</code>. The call keeps its <code>phone_number</code> and its own configuration; the campaign&apos;s call defaults are read live at the next dispatch as for every attempt.</p> <p>A call added by <code>AddScheduledCallersToCampaign</code> keeps following its scheduled caller, which returns to <code>SCHEDULED</code> with its scheduled time moved to the call&apos;s <code>next_attempt_time</code> (<code>VTSI_EVENT_SCHEDULED_CALLER_UPDATED</code>).</p> <p>Effect on the campaign: a <code>COMPLETED</code> campaign becomes <code>RUNNING</code> again (as when calls are added by a <code>CampaignAssignment</code>); every other state is kept, so a stopped campaign runs the calls after <code>ResumeCampaign</code> and a <code>CREATED</code> one after <code>StartCampaign</code>. The calls are dispatched under <code>max_parallel_calls</code> and the <code>calling_window</code> like any other.</p> <p>Selection exactly as <code>CancelCampaignCalls</code> (names, states or both; at most 1000 calls per request, <code>remaining_count</code>); a selected call that is not <code>FAILED</code> or <code>CANCELLED</code> is reported in <code>refused</code>. A failure that cannot succeed by repetition (e.g. a rejected credential) is retried too: fix its cause first, otherwise the campaign may be auto-stopped again. Not idempotent: each request adds a new budget to the calls it requeues, but a repeat finds them <code>RETRY_PENDING</code> / <code>NOT_STARTED</code> and refuses them.</p> <p>Emits <code>VTSI_EVENT_CAMPAIGN_CALL_REQUEUED</code> per requeued call (attributes <code>attempt_limit</code>, <code>next_attempt_time</code>), <code>VTSI_EVENT_CAMPAIGN_RESUMED</code> when a <code>COMPLETED</code> campaign became <code>RUNNING</code>, and the throttled <code>VTSI_EVENT_CAMPAIGN_PROGRESS</code>.</p> <p>Errors: <code>INVALID_ARGUMENT</code> as <code>CancelCampaignCalls</code>, except that <code>states</code> may only hold <code>FAILED</code> / <code>CANCELLED</code>, plus <code>additional_attempts</code> outside 0 to <code>ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT</code> (10) and <code>not_before</code> more than 7 days ahead; <code>NOT_FOUND</code> for an unknown project or campaign; <code>FAILED_PRECONDITION</code> when the campaign is <code>HARD_STOPPING</code> (wait until it is <code>HARD_STOPPED</code>).</p> |
-| CloneCampaign | [CloneCampaignRequest](#ondewo.vtsi.CloneCampaignRequest) | [Campaign](#ondewo.vtsi.Campaign) | <p>Creates a new campaign in the same project as a copy of an existing one, server side, so the stored credentials of its call defaults are preserved without ever being returned to the client (a Get-then-Create round trip would copy the REDACTED defaults). Copied: <code>max_parallel_calls</code>, <code>max_attempts</code>, <code>retry_delay</code>, <code>campaign_common_services_config</code>, <code>campaign_sip_caller_config</code> and <code>calling_window</code>. Not copied: the state (the clone is <code>CAMPAIGN_STATE_CREATED</code>), statistics, callers and every other output-only field.</p> <p>With <code>include_calls</code>, the source&apos;s calls whose state is in <code>call_states</code> (empty: every state) are copied as new <code>NOT_STARTED</code> calls in their original order (<code>position</code> renumbered from 1), each with its own stored configuration and its fixed <code>phone_number</code>, no attempt and no history. A copied call that was added by <code>AddScheduledCallersToCampaign</code> gets a new scheduled caller with the same scheduled time (a time in the past is due as soon as the clone runs). The whole clone is atomic: the campaign and every copied call (and scheduled caller) are stored, or nothing is. The source is read in one consistent snapshot and is not changed.</p> <p>With an <code>idempotency_key</code>, a retry of the same request returns the first attempt&apos;s clone (see <code>CreateCampaignRequest.idempotency_key</code>). Emits <code>VTSI_EVENT_CAMPAIGN_CREATED</code> for the clone with the attributes <code>cloned_from</code> (the source&apos;s resource name) and <code>copied_call_count</code>, and, when calls were copied, <code>VTSI_EVENT_CAMPAIGN_CALLS_ADDED</code> and one <code>VTSI_EVENT_SCHEDULED_CALLER_CREATED</code> per new scheduled caller.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for a malformed source selector (as <code>GetCampaign</code>), a <code>new_display_name</code> over 128 characters, <code>call_states</code> without <code>include_calls</code> or holding an unknown value, a malformed or reused <code>idempotency_key</code> or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project or source campaign; <code>ALREADY_EXISTS</code> when <code>new_display_name</code> is used in the project; <code>FAILED_PRECONDITION</code> when the copied calls would exceed <code>ONDEWO_VTSI_CAMPAIGN_MAX_CALLS</code>; <code>ABORTED</code> while a first attempt with the same <code>idempotency_key</code> is still running.</p> |
+| CloneCampaign | [CloneCampaignRequest](#ondewo.vtsi.CloneCampaignRequest) | [Campaign](#ondewo.vtsi.Campaign) | <p>Creates a new campaign in the same project as a copy of an existing one, server side, so the stored credentials of its call defaults are preserved without ever being returned to the client (a Get-then-Create round trip would copy the REDACTED defaults). Copied: <code>max_parallel_calls</code>, <code>max_attempts</code>, <code>retry_delay</code>, <code>campaign_common_services_config</code>, <code>campaign_sip_caller_config</code>, <code>calling_window</code> and <code>outcome_configurations</code>. Not copied: the state (the clone is <code>CAMPAIGN_STATE_CREATED</code>), statistics, callers and every other output-only field.</p> <p>With <code>include_calls</code>, the source&apos;s calls whose state is in <code>call_states</code> (empty: every state) are copied as new <code>NOT_STARTED</code> calls in their original order (<code>position</code> renumbered from 1), each with its own stored configuration and its fixed <code>phone_number</code>, no attempt and no history. A copied call that was added by <code>AddScheduledCallersToCampaign</code> gets a new scheduled caller with the same scheduled time (a time in the past is due as soon as the clone runs). The whole clone is atomic: the campaign and every copied call (and scheduled caller) are stored, or nothing is. The source is read in one consistent snapshot and is not changed.</p> <p>With an <code>idempotency_key</code>, a retry of the same request returns the first attempt&apos;s clone (see <code>CreateCampaignRequest.idempotency_key</code>). Emits <code>VTSI_EVENT_CAMPAIGN_CREATED</code> for the clone with the attributes <code>cloned_from</code> (the source&apos;s resource name) and <code>copied_call_count</code>, and, when calls were copied, <code>VTSI_EVENT_CAMPAIGN_CALLS_ADDED</code> and one <code>VTSI_EVENT_SCHEDULED_CALLER_CREATED</code> per new scheduled caller.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for a malformed source selector (as <code>GetCampaign</code>), a <code>new_display_name</code> over 128 characters, <code>call_states</code> without <code>include_calls</code> or holding an unknown value, a malformed or reused <code>idempotency_key</code> or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project or source campaign; <code>ALREADY_EXISTS</code> when <code>new_display_name</code> is used in the project; <code>FAILED_PRECONDITION</code> when the copied calls would exceed <code>ONDEWO_VTSI_CAMPAIGN_MAX_CALLS</code>; <code>ABORTED</code> while a first attempt with the same <code>idempotency_key</code> is still running.</p> |
 
  <!-- end services -->
 
@@ -25254,9 +27168,7 @@ The request message for <code>Events.UpdateWebhook</code>.
 <a name="ondewo.vtsi.VtsiEventFilter"></a>
 
 ### VtsiEventFilter
-Selects events for <code>SubscribeVtsiEvents</code> without a stored subscription, and narrows a
-<code>RedeliverWebhookEvents</code> window. Every set field narrows the selection (AND); the entries of one
-list are alternatives (OR).
+Selects events for <code>SubscribeVtsiEvents</code> without a stored subscription, and narrows a <code>RedeliverWebhookEvents</code> window. Every set field narrows the selection (AND); the entries of one list are alternatives (OR).
 
 
 | Field | Type | Label | Description |
@@ -25275,8 +27187,7 @@ list are alternatives (OR).
 <a name="ondewo.vtsi.VtsiEventMessage"></a>
 
 ### VtsiEventMessage
-One event. This is the body of a webhook request (proto3 JSON with the original field names)
-and the unit of the <code>SubscribeVtsiEvents</code> stream.
+One event. This is the body of a webhook request (proto3 JSON with the original field names) and the unit of the <code>SubscribeVtsiEvents</code> stream.
 
 
 | Field | Type | Label | Description |
@@ -25284,7 +27195,7 @@ and the unit of the <code>SubscribeVtsiEvents</code> stream.
 | event_id | [string](#string) |  | Unique id of the event (uuid). A retried webhook request carries the same id, and a call status change observed by several server replicas carries one id, so it identifies a duplicate. |
 | event | [VtsiEvent](#ondewo.vtsi.VtsiEvent) |  | The event. |
 | vtsi_project_name | [string](#string) |  | VTSI project of the event. The format is: <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
-| resource_name | [string](#string) |  | The resource the event is about (call, caller, listener, scheduled caller, campaign, campaign call, project, softphone account). |
+| resource_name | [string](#string) |  | The resource the event is about (call, caller, listener, scheduled caller, campaign, campaign call, project, softphone account, IVR menu). |
 | event_time | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When the event happened. |
 | sip_status_type | [ondewo.sip.SipStatus.StatusType](#ondewo.sip.SipStatus.StatusType) | optional | SIP status after the change, for call and campaign call events. |
 | sip_status_description | [string](#string) |  | SIP status description, where the event has one. |
@@ -25392,8 +27303,7 @@ An HTTP(S) endpoint that receives one request per event.
 <a name="ondewo.vtsi.WebhookDeliveryStatistics"></a>
 
 ### WebhookDeliveryStatistics
-Delivery counters of a webhook. Approximate: summed over every server replica and flushed every
-few seconds.
+Delivery counters of a webhook. Approximate: summed over every server replica and flushed every few seconds.
 
 
 | Field | Type | Label | Description |
@@ -25417,30 +27327,12 @@ few seconds.
 
 ### VtsiEvent
 Every event VTSI reports. Values are grouped by resource in blocks of 100; numbers are stable.
-<p><b>Attributes.</b> <code>VtsiEventMessage.attributes</code> carries the event-specific values listed at
-each value below; a key whose value is unknown is left out, and keys not listed are never sent. Formats:
-counts and numbers are base-10 integers without separators (<code>3</code>); booleans are
-<code>true</code> / <code>false</code>; times are RFC 3339 in UTC with a numeric offset
-(<code>2026-10-11T12:00:00+00:00</code>, fractional seconds possible); resource names are complete
-(<code>projects/&lt;project_uuid&gt;/callers/&lt;caller_uuid&gt;</code>); <code>updated_fields</code> is a
-comma-separated list of <code>update_mask</code> paths without spaces (<code>display_name,url</code>);
-a campaign <code>state</code> / <code>previous_state</code> is the <code>CampaignState</code> name WITHOUT
-its <code>CAMPAIGN_STATE_</code> prefix (<code>RUNNING</code>). An event carries at most 20 attributes and
-a value at most 256 characters (longer values are cut); <code>description</code> and
-<code>sip_status_description</code> at most 1024 characters.</p>
-<p><b>Call status attributes</b>, on every event derived from a change of a call&apos;s SIP status (marked
-"call status attributes" below): <code>caller_name</code>, <code>listener_name</code> or
-<code>scheduled_caller_name</code> (the resource that owns the call, the one that applies) and
-<code>phone_number</code> (the callee or caller number in clear, where recorded; treat it as personal
-data). Such an event also sets <code>call_name</code>, <code>sip_status_type</code>,
-<code>previous_sip_status_type</code> (unset for a new call record), <code>sip_status_description</code>
-and <code>resource_sequence</code> (the call&apos;s status change number), and has a deterministic
-<code>event_id</code>, so replicas observing the same change report one event.</p>
-<p><b>Campaign call attributes</b>, on the <code>VTSI_EVENT_CAMPAIGN_CALL_*</code> events:
-<code>attempt_number</code> (attempts started so far), <code>phone_number</code> (the callee in clear) and
-<code>caller_name</code> (caller of the current or last attempt). They also set <code>call_name</code>,
-<code>campaign_name</code>, <code>sip_status_type</code>, <code>sip_status_description</code> and
-<code>resource_sequence</code>; never <code>campaign_statistics</code>.</p>
+
+<b>Attributes.</b> <code>VtsiEventMessage.attributes</code> carries the event-specific values listed at each value below; a key whose value is unknown is left out, and keys not listed are never sent. Formats: counts and numbers are base-10 integers without separators (<code>3</code>); booleans are <code>true</code> / <code>false</code>; times are RFC 3339 in UTC with a numeric offset (<code>2026-10-11T12:00:00+00:00</code>, fractional seconds possible); resource names are complete (<code>projects/&lt;project_uuid&gt;/callers/&lt;caller_uuid&gt;</code>); <code>updated_fields</code> is a comma-separated list of <code>update_mask</code> paths without spaces (<code>display_name,url</code>); a campaign <code>state</code> / <code>previous_state</code> is the <code>CampaignState</code> name WITHOUT its <code>CAMPAIGN_STATE_</code> prefix (<code>RUNNING</code>). An event carries at most 20 attributes and a value at most 256 characters (longer values are cut); <code>description</code> and <code>sip_status_description</code> at most 1024 characters.
+
+<b>Call status attributes</b>, on every event derived from a change of a call&apos;s SIP status (marked "call status attributes" below): <code>caller_name</code>, <code>listener_name</code> or <code>scheduled_caller_name</code> (the resource that owns the call, the one that applies) and <code>phone_number</code> (the callee or caller number in clear, where recorded; treat it as personal data). Such an event also sets <code>call_name</code>, <code>sip_status_type</code>, <code>previous_sip_status_type</code> (unset for a new call record), <code>sip_status_description</code> and <code>resource_sequence</code> (the call&apos;s status change number), and has a deterministic <code>event_id</code>, so replicas observing the same change report one event.
+
+<b>Campaign call attributes</b>, on the <code>VTSI_EVENT_CAMPAIGN_CALL_*</code> events: <code>attempt_number</code> (attempts started so far), <code>phone_number</code> (the callee in clear) and <code>caller_name</code> (caller of the current or last attempt). They also set <code>call_name</code>, <code>campaign_name</code>, <code>sip_status_type</code>, <code>sip_status_description</code> and <code>resource_sequence</code>; never <code>campaign_statistics</code>.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -25450,8 +27342,8 @@ and <code>resource_sequence</code> (the call&apos;s status change number), and h
 | VTSI_EVENT_CALL_CONNECTED | 102 | The call was answered: <code>INCOMING_CALL_CONNECTED</code> / <code>OUTGOING_CALL_CONNECTED</code>. Call status attributes. |
 | VTSI_EVENT_CALL_FINISHED | 103 | The call ended normally: <code>INCOMING_CALL_FINISHED</code> / <code>OUTGOING_CALL_FINISHED</code>. Call status attributes. |
 | VTSI_EVENT_CALL_FAILED | 104 | The call failed: <code>INCOMING_CALL_FAILED</code> / <code>OUTGOING_CALL_FAILED</code>. Call status attributes. |
-| VTSI_EVENT_CALL_TRANSFER_INITIATED | 105 | A transfer of the call started: <code>TRANSFER_CALL_INITIATED</code>. Emitted when a BLIND transfer was accepted, or when the target of a WARM transfer starts ringing. <p>Attributes: <code>transfer_id</code> (the target, a phone number masked to its last 3 digits, e.g. <code>***678</code>, or an extension), <code>target_type</code> (<code>phone_number</code>, <code>softphone</code>, <code>listener</code>, <code>listener_queue</code>, <code>legacy</code>, <code>unknown</code>), <code>mode</code> (<code>blind</code> / <code>warm</code>; <code>WARM</code>, upper case, when reported for the ringing WARM leg), <code>outcome</code> (<code>accepted</code>, <code>pending</code>, ...), <code>sip_response_code</code> (SIP code, <code>0</code> when unknown), <code>error_reason</code> (kebab-case token, may be empty), <code>participant_id</code> (WARM leg), <code>source</code> (<code>call_monitor</code> when observed by the call monitor). Sets <code>call_name</code>.</p> |
-| VTSI_EVENT_CALL_TRANSFERRED | 106 | <code>TransferCall</code> transferred the call. Emitted at the call&apos;s terminal edge: a <code>*_CALL_FINISHED</code> status whose description is <code>Call transferred</code>. <p>Attributes: <code>transfer_id</code> (masked as above), <code>mode</code> (<code>blind</code> / <code>warm</code>), <code>outcome</code> (<code>accepted</code>), <code>sip_response_code</code>, <code>source</code> (<code>call_monitor</code>), and the call status attributes (<code>caller_name</code> / <code>listener_name</code> / <code>scheduled_caller_name</code>, <code>phone_number</code>). Sets the call status fields.</p> |
+| VTSI_EVENT_CALL_TRANSFER_INITIATED | 105 | A transfer of the call started: <code>TRANSFER_CALL_INITIATED</code>. Emitted when a BLIND transfer was accepted, or when the target of a WARM transfer starts ringing. <p>Attributes: <code>transfer_id</code> (the target, a phone number masked to its last 3 digits, e.g. <code>***678</code>, or an extension), <code>target_type</code> (<code>phone_number</code>, <code>softphone</code>, <code>listener</code>, <code>listener_queue</code>, <code>ivr_menu</code>, <code>legacy</code>, <code>unknown</code>), <code>mode</code> (<code>blind</code> / <code>warm</code>; <code>WARM</code>, upper case, when reported for the ringing WARM leg), <code>outcome</code> (<code>accepted</code>, <code>pending</code>, ...), <code>sip_response_code</code> (SIP code, <code>0</code> when unknown), <code>error_reason</code> (kebab-case token, may be empty), <code>participant_id</code> (WARM leg), <code>source</code> (<code>call_monitor</code> when observed by the call monitor). Sets <code>call_name</code>.</p> |
+| VTSI_EVENT_CALL_TRANSFERRED | 106 | <code>TransferCall</code> transferred the call. Emitted at the call&apos;s terminal edge: a <code>*_CALL_FINISHED</code> status whose description is <code>Call transferred</code>. <p>Attributes: <code>transfer_id</code> (masked as above), <code>mode</code> (<code>blind</code> / <code>warm</code>), <code>outcome</code> (<code>accepted</code>), <code>sip_response_code</code>, <code>source</code> (<code>call_monitor</code>), and the call status attributes (<code>caller_name</code> / <code>listener_name</code> / <code>scheduled_caller_name</code>, <code>phone_number</code>). Sets the call status fields. A WARM transfer whose warm intro was enabled but skipped (<code>WARM_INTRO_UNAVAILABLE_POLICY_CONNECT_WITHOUT_INTRO</code>) also carries <code>intro_skipped_reason</code> (a kebab-case token such as <code>no-free-listener</code> or <code>prepare-failed</code>).</p> |
 | VTSI_EVENT_CALL_TRANSFER_FAILED | 107 | A transfer failed and the call was KEPT with the bot: <code>TRANSFER_CALL_FAILED</code>, a refused or unanswered REFER, or a WARM target that was busy or did not answer. <p>Attributes: as <code>VTSI_EVENT_CALL_TRANSFER_INITIATED</code>, with <code>outcome</code> naming the failure (<code>target_invalid</code>, <code>refer_rejected</code>, <code>timeout</code>, <code>call_ended</code>, <code>call_scope_mismatch</code>, <code>sip_unreachable</code>, <code>refused</code>, or the SIP reason in snake case), <code>error_reason</code> and, for a WARM leg, <code>participant_id</code> and <code>end_reason</code> (as on <code>VTSI_EVENT_CALL_PARTICIPANT_FAILED</code>). <code>description</code> says why.</p> |
 | VTSI_EVENT_CALL_HANGUP_INITIATED | 108 | A hang-up started: <code>SOFT_HANGUP_INITIATED</code> / <code>HARD_HANGUP_INITIATED</code>. Call status attributes. |
 | VTSI_EVENT_CALL_ANSWERING_MACHINE_DETECTED | 109 | An answering machine was detected: <code>OUTGOING_CALL_ANSWERING_MACHINE_DETECTED</code>. Call status attributes. |
@@ -25468,6 +27360,13 @@ and <code>resource_sequence</code> (the call&apos;s status change number), and h
 | VTSI_EVENT_CALL_AUDIO_STREAM_CONNECTED | 120 | A live call audio stream (<code>StreamCallAudio</code> / <code>ListenCallAudio</code>) connected. Attributes: <code>stream_id</code> (uuid), <code>mode</code> (<code>LISTEN</code> / <code>TALK</code>), <code>rpc</code> (<code>ListenCallAudio</code> / <code>StreamCallAudio</code>), <code>actor</code> (the authenticated user, when known). Sets <code>call_name</code>. |
 | VTSI_EVENT_CALL_AUDIO_STREAM_DISCONNECTED | 121 | A live call audio stream disconnected. Attributes as <code>VTSI_EVENT_CALL_AUDIO_STREAM_CONNECTED</code>, plus <code>end_reason</code> (the <code>CallAudioEndReason</code> name without prefix: <code>CLIENT_CLOSED</code>, <code>CALL_ENDED</code>, <code>CALL_TRANSFERRED</code>, <code>MAX_DURATION</code>, <code>STALLED</code>, <code>INTERNAL</code>, <code>UNSPECIFIED</code>). |
 | VTSI_EVENT_CALL_UPDATED | 122 | The stored record of the call was updated (<code>UpdateCall</code>, <code>UpdateCalls</code>); the call itself is unchanged. Attribute <code>updated_fields</code> (the <code>update_mask</code> paths, e.g. <code>labels</code>). Never carries a label value. Sets <code>call_name</code>. Not emitted for an entry of a batch that failed, nor when the update changed nothing. |
+| VTSI_EVENT_CALL_DTMF_SENT | 123 | DTMF keys were queued on the call (<code>SendCallDtmf</code>). Attributes: <code>keys</code> (the NUMBER of keys, never the keys) and <code>actor</code> (the authenticated user, when known). Sets <code>call_name</code>. |
+| VTSI_EVENT_CALL_WARM_INTRO_STARTED | 124 | The warm intro of a WARM transfer started: the target answered and an intro bot greets it. <p>Attributes (the warm intro attributes, also on 125 to 128): <code>intro_id</code> (the participant id of the target&apos;s leg), <code>target_kind</code> (<code>phone_number</code> / <code>softphone</code>), <code>text_source</code> (<code>template</code> / <code>llm_summary</code>), <code>decided_by</code> (<code>dtmf</code> / <code>speech</code> / <code>timeout</code>, on 125 to 127), <code>reason_present</code> (<code>true</code> / <code>false</code>, on 126), <code>intro_ms</code> (milliseconds from the target&apos;s answer, on 125 to 128) and <code>cause</code> (kebab-case token). Never carries an intro text, a decline reason or a full phone number. Sets <code>call_name</code>.</p> |
+| VTSI_EVENT_CALL_WARM_INTRO_ACCEPTED | 125 | The target of a warm intro accepted. <code>VTSI_EVENT_CALL_TRANSFERRED</code> follows once the target joined. The warm intro attributes (see 124). |
+| VTSI_EVENT_CALL_WARM_INTRO_DECLINED | 126 | The target of a warm intro declined; the call stays with the bot, which tells the caller. The warm intro attributes (see 124). |
+| VTSI_EVENT_CALL_WARM_INTRO_NO_DECISION | 127 | The target of a warm intro gave no decision in time; the call stays with the bot. The warm intro attributes (see 124). |
+| VTSI_EVENT_CALL_WARM_INTRO_TARGET_UNAVAILABLE | 128 | The target of a warm intro answered but is gone, or the intro could not run with <code>WARM_INTRO_UNAVAILABLE_POLICY_RETURN_TO_CALLER</code>; the call stays with the bot. The warm intro attributes (see 124), <code>cause</code> being <code>voicemail-suspected</code>, <code>target-hung-up</code> or <code>intro-unavailable</code>. |
+| VTSI_EVENT_CALL_WARM_TRANSFER_OUTCOME_NOTICE_UNDELIVERED | 129 | WARNING: the outcome of a warm intro (a decline, no decision, an unreachable target) could not be handed to the call&apos;s bot, so the caller may not be told; <code>CallTransferRecord.warm_intro.notice_delivered</code> is <code>false</code>. Attributes: <code>intro_id</code> and <code>reason</code> (kebab-case token: the bot&apos;s refusal, e.g. <code>disabled</code>, <code>invalid</code>, <code>pending</code>, or <code>sip-unreachable</code>). Sets <code>call_name</code>. |
 | VTSI_EVENT_CALLER_STARTED | 200 | A caller started and placed its call. No attributes; sets <code>call_name</code>. |
 | VTSI_EVENT_CALLER_START_FAILED | 201 | A caller could not be started; <code>description</code> says why. No attributes. |
 | VTSI_EVENT_CALLER_STOPPED | 202 | A caller was stopped (<code>StopCaller</code>, <code>StopCallers</code>). No attributes. |
@@ -25542,6 +27441,12 @@ and <code>resource_sequence</code> (the call&apos;s status change number), and h
 | VTSI_EVENT_EVENT_SUBSCRIPTION_CREATED | 904 | An event subscription was created (resource_name: the subscription). No attributes. |
 | VTSI_EVENT_EVENT_SUBSCRIPTION_UPDATED | 905 | An event subscription was updated; attribute <code>updated_fields</code>. |
 | VTSI_EVENT_EVENT_SUBSCRIPTION_DELETED | 906 | An event subscription was deleted. No attributes. |
+| VTSI_EVENT_IVR_MENU_CREATED | 1001 | An IVR menu was created (<code>CreateIvrMenu</code>, <code>CloneIvrMenu</code>). |
+| VTSI_EVENT_IVR_MENU_UPDATED | 1002 | An IVR menu was updated; attribute <code>updated_fields</code> (the mask paths). |
+| VTSI_EVENT_IVR_MENU_DELETED | 1003 | An IVR menu was deleted. |
+| VTSI_EVENT_IVR_MENU_PUBLISHED | 1004 | A revision of an IVR menu was published and its phone numbers route to it. |
+| VTSI_EVENT_IVR_MENU_PUBLISH_FAILED | 1005 | A publish of an IVR menu failed; the previous published revision stays live. <code>description</code> says why (no personal data). |
+| VTSI_EVENT_IVR_MENU_TESTED | 1006 | A test call of an IVR menu finished; attributes <code>test_id</code>, <code>state</code> (<code>IvrMenuTestState</code> name without prefix) and <code>steps</code> (the number of nodes entered). |
 
 
 
@@ -25549,10 +27454,8 @@ and <code>resource_sequence</code> (the call&apos;s status change number), and h
 
 ### WebhookHttpMethod
 HTTP method of a webhook request.
-<p>Note: the zero value <code>WEBHOOK_HTTP_METHOD_UNSPECIFIED</code> is not "no method" but means
-<code>POST</code>, the default. It keeps its released name for wire and source compatibility; a webhook
-written with it is stored and sent as POST, and <code>Webhook.http_method</code> then reads back
-<code>WEBHOOK_HTTP_METHOD_POST</code>.</p>
+
+Note: the zero value <code>WEBHOOK_HTTP_METHOD_UNSPECIFIED</code> is not "no method" but means <code>POST</code>, the default. It keeps its released name for wire and source compatibility; a webhook written with it is stored and sent as POST, and <code>Webhook.http_method</code> then reads back <code>WEBHOOK_HTTP_METHOD_POST</code>.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -25569,89 +27472,33 @@ written with it is stored and sent as POST, and <code>Webhook.http_method</code>
 <a name="ondewo.vtsi.Events"></a>
 
 ### Events
-<p>ONDEWO VTSI API</p>
-<p>Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers,
-campaigns, VTSI projects, the project&apos;s Asterisk and softphone accounts. Every event is one
-value of <a href="index.html#ondewo.vtsi.VtsiEvent">VtsiEvent</a> and is delivered as a
-<a href="index.html#ondewo.vtsi.VtsiEventMessage">VtsiEventMessage</a>.</p>
-<p>Two delivery paths: the server-streaming <code>SubscribeVtsiEvents</code> RPC, and WEBHOOKS
-(an HTTP request per event to a URL of the client&apos;s choice). Which events go to which
-webhooks is configured per project with EVENT SUBSCRIPTIONS.</p>
-<p><b>Webhooks are best effort.</b> Each event is sent to a webhook as at most
-<code>ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS</code> HTTP requests (3 by default) with backoff between
-them; after the last one fails, the event is dropped for that webhook. Pending webhook requests
-live in the memory of the server replica that produced the event and are lost when it restarts.
-An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls
-down. The same event can arrive more than once (a request whose answer was lost is sent again):
-de-duplicate by <code>event_id</code>. Requests of one webhook can arrive out of order, because
-several server replicas send independently: order by <code>resource_sequence</code> per
-<code>resource_name</code>, then <code>event_time</code>. Events a webhook missed can be sent again from
-the journal with <code>RedeliverWebhookEvents</code>.</p>
-<p><b>Webhook requests.</b> One HTTP request per event, with the webhook&apos;s <code>http_method</code>
-(POST by default), the <code>VtsiEventMessage</code> as the body (proto3 JSON, original field names,
-UTF-8) and these headers, set by the server (a custom header can never use these names):</p>
-<ul>
-  <li><code>Content-Type: application/json</code></li>
-  <li><code>User-Agent: ondewo-vtsi/&lt;server version&gt;</code></li>
-  <li><code>X-Ondewo-Vtsi-Event</code>: the <code>VtsiEvent</code> name, e.g.
-      <code>VTSI_EVENT_CALL_CONNECTED</code> (the decimal number for a value the server cannot name)</li>
-  <li><code>X-Ondewo-Vtsi-Event-Id</code>: the <code>event_id</code></li>
-  <li><code>X-Ondewo-Vtsi-Delivery-Attempt</code>: the request&apos;s attempt number for this event, starting
-      at 1 (a redelivery starts at 1 again)</li>
-  <li><code>X-Ondewo-Vtsi-Webhook</code>: the webhook&apos;s resource name, so one endpoint can serve
-      several webhooks</li>
-  <li><code>X-Ondewo-Vtsi-Signature</code>: only when the webhook has a <code>signing_secret</code>:
-      <code>t=&lt;unix seconds&gt;,v1=&lt;signature&gt;</code>, see <code>Webhook.signing_secret</code></li>
-  <li><code>X-Ondewo-Vtsi-Redelivery: true</code>: only on requests sent by
-      <code>RedeliverWebhookEvents</code></li>
-  <li><code>X-Ondewo-Vtsi-Test: true</code>: only on requests sent by <code>TestWebhook</code></li>
-</ul>
-<p>then the webhook&apos;s <code>custom_headers</code>. A 2xx answer is a delivery; a 408, 425, 429 or 5xx
-answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are
-never followed) fails the event for that webhook at once.</p>
-<p><b>Streams can be resumed.</b> While a project has an open <code>SubscribeVtsiEvents</code>
-stream (and for <code>ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S</code>, 1 h by default, after the last one
-closed) or an enabled event subscription, its events are also written to a short-lived journal
-(<code>ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S</code>, 24 h by default). A stream that reconnects with its last
-<code>resume_token</code>, or opens with a <code>start_time</code>, receives the events it missed, provided
-they are still in the journal; <code>RedeliverWebhookEvents</code> reads the same journal. Nothing else is
-persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled
-subscription were never journaled.</p>
-<p>Use the status RPCs (<code>GetCampaign</code>, <code>ListCalls</code>, the status streams) to
-reconcile.</p>
-<p><b>Custom header values and signing secrets are write-only.</b> They are returned as
-<code>********</code> by every RPC and are never logged or put on an event.</p>
-<p><b>Names.</b> Event subscriptions are named
-<code>projects/&lt;project_uuid&gt;/event_subscriptions/&lt;subscription_uuid&gt;</code>, webhooks
-<code>projects/&lt;project_uuid&gt;/webhooks/&lt;webhook_uuid&gt;</code>, projects
-<code>projects/&lt;project_uuid&gt;/project</code>. Display names of webhooks and subscriptions are free
-text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display
-name stays empty (no default is generated). Resources are always addressed by resource name.</p>
-<p><b>Partial responses.</b> Every RPC returning a <code>VtsiEventSubscription</code> or a
-<code>Webhook</code>, the listings and the two <code>Delete*</code> RPCs (paths of their response) accept a
-<code>field_mask</code> with the convention of
-<a href="index.html#ondewo.vtsi.GetCampaignRequest">GetCampaignRequest.field_mask</a>: paths relative to the
-returned message, <code>name</code> always populated, unset or empty returns every field, an unknown path or
-a path below a repeated or map field is <code>INVALID_ARGUMENT</code> naming it, applied after the masking
-of secrets so a masked value stays <code>********</code>. A mask never changes what the RPC does.</p>
-<p><b>Authorization</b> (when enforced): the subscription and webhook RPCs, <code>TestWebhook</code> and
-<code>RedeliverWebhookEvents</code> need <code>PROJECT_DEVELOPER</code> or a higher role
-(<code>PROJECT_ADMIN</code>) on the project, or <code>SERVER_ADMIN</code>: a webhook is a standing outbound
-integration, i.e. administration. <code>SubscribeVtsiEvents</code> reads the project&apos;s events and needs
-<code>PROJECT_EXECUTOR</code> or higher.</p>
-<p>Errors are gRPC status codes: <code>INVALID_ARGUMENT</code> for a malformed resource name (also one of
-another collection), a request field out of range, a resource of another project than the request&apos;s
-<code>vtsi_project_name</code>, an output-only field that was set, an unknown <code>update_mask</code> or
-<code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project, subscription or webhook;
-<code>PERMISSION_DENIED</code> with authorization enforced for a project on which the caller holds no
-sufficient role (an unknown project included, so it is not answered <code>NOT_FOUND</code>);
-<code>UNAUTHENTICATED</code> for a request without a valid credential while authorization is enforced;
-<code>FAILED_PRECONDITION</code> for a disabled subscription or webhook where the RPC needs an enabled one;
-<code>ABORTED</code> when a concurrent change of the same subscription or webhook won (nothing was written;
-retry); <code>OUT_OF_RANGE</code> for a <code>start_time</code> older than the journal&apos;s retention;
-<code>RESOURCE_EXHAUSTED</code> when the server has no free stream slot
-(<code>ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT</code>, 16 per replica by default);
-<code>UNAVAILABLE</code> when event streams are not available on the replica reached (retry).</p>
+ONDEWO VTSI API
+
+Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers, campaigns, VTSI projects, the project&apos;s Asterisk and softphone accounts. Every event is one value of <a href="index.html#ondewo.vtsi.VtsiEvent">VtsiEvent</a> and is delivered as a <a href="index.html#ondewo.vtsi.VtsiEventMessage">VtsiEventMessage</a>.
+
+Two delivery paths: the server-streaming <code>SubscribeVtsiEvents</code> RPC, and WEBHOOKS (an HTTP request per event to a URL of the client&apos;s choice). Which events go to which webhooks is configured per project with EVENT SUBSCRIPTIONS.
+
+<b>Webhooks are best effort.</b> Each event is sent to a webhook as at most <code>ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS</code> HTTP requests (3 by default) with backoff between them; after the last one fails, the event is dropped for that webhook. Pending webhook requests live in the memory of the server replica that produced the event and are lost when it restarts. An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls down. The same event can arrive more than once (a request whose answer was lost is sent again): de-duplicate by <code>event_id</code>. Requests of one webhook can arrive out of order, because several server replicas send independently: order by <code>resource_sequence</code> per <code>resource_name</code>, then <code>event_time</code>. Events a webhook missed can be sent again from the journal with <code>RedeliverWebhookEvents</code>.
+
+<b>Webhook requests.</b> One HTTP request per event, with the webhook&apos;s <code>http_method</code> (POST by default), the <code>VtsiEventMessage</code> as the body (proto3 JSON, original field names, UTF-8) and these headers, set by the server (a custom header can never use these names):
+
+<ul> <li><code>Content-Type: application/json</code></li> <li><code>User-Agent: ondewo-vtsi/&lt;server version&gt;</code></li> <li><code>X-Ondewo-Vtsi-Event</code>: the <code>VtsiEvent</code> name, e.g. <code>VTSI_EVENT_CALL_CONNECTED</code> (the decimal number for a value the server cannot name)</li> <li><code>X-Ondewo-Vtsi-Event-Id</code>: the <code>event_id</code></li> <li><code>X-Ondewo-Vtsi-Delivery-Attempt</code>: the request&apos;s attempt number for this event, starting at 1 (a redelivery starts at 1 again)</li> <li><code>X-Ondewo-Vtsi-Webhook</code>: the webhook&apos;s resource name, so one endpoint can serve several webhooks</li> <li><code>X-Ondewo-Vtsi-Signature</code>: only when the webhook has a <code>signing_secret</code>: <code>t=&lt;unix seconds&gt;,v1=&lt;signature&gt;</code>, see <code>Webhook.signing_secret</code></li> <li><code>X-Ondewo-Vtsi-Redelivery: true</code>: only on requests sent by <code>RedeliverWebhookEvents</code></li> <li><code>X-Ondewo-Vtsi-Test: true</code>: only on requests sent by <code>TestWebhook</code></li> </ul>
+
+then the webhook&apos;s <code>custom_headers</code>. A 2xx answer is a delivery; a 408, 425, 429 or 5xx answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are never followed) fails the event for that webhook at once.
+
+<b>Streams can be resumed.</b> While a project has an open <code>SubscribeVtsiEvents</code> stream (and for <code>ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S</code>, 1 h by default, after the last one closed) or an enabled event subscription, its events are also written to a short-lived journal (<code>ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S</code>, 24 h by default). A stream that reconnects with its last <code>resume_token</code>, or opens with a <code>start_time</code>, receives the events it missed, provided they are still in the journal; <code>RedeliverWebhookEvents</code> reads the same journal. Nothing else is persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled subscription were never journaled.
+
+Use the status RPCs (<code>GetCampaign</code>, <code>ListCalls</code>, the status streams) to reconcile.
+
+<b>Custom header values and signing secrets are write-only.</b> They are returned as <code>********</code> by every RPC and are never logged or put on an event.
+
+<b>Names.</b> Event subscriptions are named <code>projects/&lt;project_uuid&gt;/event_subscriptions/&lt;subscription_uuid&gt;</code>, webhooks <code>projects/&lt;project_uuid&gt;/webhooks/&lt;webhook_uuid&gt;</code>, projects <code>projects/&lt;project_uuid&gt;/project</code>. Display names of webhooks and subscriptions are free text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display name stays empty (no default is generated). Resources are always addressed by resource name.
+
+<b>Partial responses.</b> Every RPC returning a <code>VtsiEventSubscription</code> or a <code>Webhook</code>, the listings and the two <code>Delete*</code> RPCs (paths of their response) accept a <code>field_mask</code> with the convention of <a href="index.html#ondewo.vtsi.GetCampaignRequest">GetCampaignRequest.field_mask</a>: paths relative to the returned message, <code>name</code> always populated, unset or empty returns every field, an unknown path or a path below a repeated or map field is <code>INVALID_ARGUMENT</code> naming it, applied after the masking of secrets so a masked value stays <code>********</code>. A mask never changes what the RPC does.
+
+<b>Authorization</b> (when enforced): the subscription and webhook RPCs, <code>TestWebhook</code> and <code>RedeliverWebhookEvents</code> need <code>PROJECT_DEVELOPER</code> or a higher role (<code>PROJECT_ADMIN</code>) on the project, or <code>SERVER_ADMIN</code>: a webhook is a standing outbound integration, i.e. administration. <code>SubscribeVtsiEvents</code> reads the project&apos;s events and needs <code>PROJECT_EXECUTOR</code> or higher.
+
+Errors are gRPC status codes: <code>INVALID_ARGUMENT</code> for a malformed resource name (also one of another collection), a request field out of range, a resource of another project than the request&apos;s <code>vtsi_project_name</code>, an output-only field that was set, an unknown <code>update_mask</code> or <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project, subscription or webhook; <code>PERMISSION_DENIED</code> with authorization enforced for a project on which the caller holds no sufficient role (an unknown project included, so it is not answered <code>NOT_FOUND</code>); <code>UNAUTHENTICATED</code> for a request without a valid credential while authorization is enforced; <code>FAILED_PRECONDITION</code> for a disabled subscription or webhook where the RPC needs an enabled one; <code>ABORTED</code> when a concurrent change of the same subscription or webhook won (nothing was written; retry); <code>OUT_OF_RANGE</code> for a <code>start_time</code> older than the journal&apos;s retention; <code>RESOURCE_EXHAUSTED</code> when the server has no free stream slot (<code>ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT</code>, 16 per replica by default); <code>UNAVAILABLE</code> when event streams are not available on the replica reached (retry).
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
@@ -25673,6 +27520,699 @@ retry); <code>OUT_OF_RANGE</code> for a <code>start_time</code> older than the j
 
 
 
+<a name="ondewo/vtsi/ivr_menus.proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## ondewo/vtsi/ivr_menus.proto
+
+
+
+<a name="ondewo.vtsi.CloneIvrMenuRequest"></a>
+
+### CloneIvrMenuRequest
+Request to clone an IVR menu. The clone has no <code>inbound_phone_numbers</code>, <code>default_inbound</code> <code>false</code> and the state DRAFT.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | Required. The source menu: <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;</code></pre> |
+| display_name | [string](#string) |  | Required. The clone&apos;s display name, unique within the project. |
+| revision | [int64](#int64) |  | The source revision; <code>0</code>: the current one. |
+| idempotency_key | [string](#string) |  | Optional client idempotency key, as <code>CreateIvrMenuRequest.idempotency_key</code>. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.CreateIvrMenuRequest"></a>
+
+### CreateIvrMenuRequest
+Request to create an IVR menu
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| vtsi_project_name | [string](#string) |  | Required. The project: <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
+| ivr_menu | [IvrMenu](#ondewo.vtsi.IvrMenu) |  | Required. The menu; its output-only fields must be unset. |
+| field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the <code>IvrMenu</code> field paths to return. <code>name</code> is always returned. Unset or empty returns every field except <code>node_stats</code>. |
+| idempotency_key | [string](#string) |  | Optional client idempotency key with the semantics of <a href="index.html#ondewo.vtsi.CreateCampaignRequest">CreateCampaignRequest.idempotency_key</a>: at most 255 printable ASCII characters, scoped to the project and to this RPC, kept 24 hours. |
+| validate_only | [bool](#bool) |  | Optional. Run every check and return the would-be menu; write and emit nothing. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.DeleteIvrMenuRequest"></a>
+
+### DeleteIvrMenuRequest
+Request to delete an IVR menu
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;</code></pre> |
+| display_name | [string](#string) |  | The display name, resolved within <code>vtsi_project_name</code> |
+| vtsi_project_name | [string](#string) |  | The project, required with <code>display_name</code>. |
+| force | [bool](#bool) |  | <code>false</code> refuses a PUBLISHED menu with bound phone numbers (<code>FAILED_PRECONDITION</code> <code>reason=menu-published</code>); <code>true</code> unroutes them and deletes. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.DeleteIvrMenuResponse"></a>
+
+### DeleteIvrMenuResponse
+Response to the deletion of an IVR menu
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| unrouted_phone_numbers | [int32](#int32) |  | How many phone numbers now fall back to the project&apos;s routing without a menu. |
+| default_inbound_removed | [bool](#bool) |  | Whether the deleted menu was the project&apos;s <code>default_inbound</code> menu. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.GetIvrMenuDialplanRequest"></a>
+
+### GetIvrMenuDialplanRequest
+Request to get the rendered dialplan of an IVR menu revision
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | Required. <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;</code></pre> |
+| revision | [int64](#int64) |  | <code>0</code>: the published revision. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.GetIvrMenuDialplanResponse"></a>
+
+### GetIvrMenuDialplanResponse
+Response with the rendered dialplan of an IVR menu revision
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| dialplan | [string](#string) |  | The rendered dialplan contexts of that revision |
+| prompt_files | [string](#string) | repeated | Absolute paths of its prompt files inside the Asterisk container |
+
+
+
+
+
+
+<a name="ondewo.vtsi.GetIvrMenuRequest"></a>
+
+### GetIvrMenuRequest
+Request to get an IVR menu
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;</code></pre> |
+| display_name | [string](#string) |  | The display name, resolved within <code>vtsi_project_name</code> |
+| vtsi_project_name | [string](#string) |  | The project: <pre><code>projects/&lt;project_uuid&gt;/project</code></pre>. Required with <code>display_name</code>; checked against <code>name</code> when both are set. |
+| field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response, as <code>CreateIvrMenuRequest.field_mask</code>. The path <code>node_stats</code> adds the traffic counters, which are never returned otherwise. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.GetIvrMenuTestRequest"></a>
+
+### GetIvrMenuTestRequest
+Request to get a test call of an IVR menu
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | Required. The test, as <code>IvrMenuTest.name</code>. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrMenu"></a>
+
+### IvrMenu
+An IVR menu of a VTSI project. The graph fields (<code>entry_node_id</code>, <code>nodes</code>, <code>language_code</code>, <code>t2s_pipeline_id</code>) are versioned by <code>revision</code>; the routing fields (<code>inbound_phone_numbers</code>, <code>default_inbound</code>, <code>disabled</code>) take effect on the next publish.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | Output only. Resource name of the menu. The format is: <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;</code></pre> |
+| display_name | [string](#string) |  | Required. Unique within the project, 1 to 128 characters. Sent sanitized to a bot as <code>X-ondewo-ivr-menu</code>. |
+| description | [string](#string) |  | At most 1000 characters. |
+| entry_node_id | [string](#string) |  | Required. The node a caller enters first; must name a node of <code>nodes</code>. |
+| nodes | [IvrNode](#ondewo.vtsi.IvrNode) | repeated | Required. The nodes, 1 to <code>ONDEWO_VTSI_IVR_MAX_NODES</code>; order is irrelevant. Every node must be reachable from <code>entry_node_id</code>. |
+| language_code | [string](#string) |  | Language of the text prompts for text-to-speech, e.g. <code>de-DE</code>. Empty: the project&apos;s default. |
+| t2s_pipeline_id | [string](#string) |  | Text-to-speech pipeline of the text prompts. Empty: the project&apos;s default pipeline. |
+| inbound_phone_numbers | [string](#string) | repeated | E.164 phone numbers (DIDs) of the project&apos;s SIP trunk routed into this menu once it is published. A number can be bound by one menu only. |
+| default_inbound | [bool](#bool) |  | Whether this menu takes every inbound number no menu names. At most one menu per project. |
+| disabled | [bool](#bool) |  | <code>true</code>: the menu&apos;s numbers are unrouted on the next publish (the menu is kept). |
+| state | [IvrMenuState](#ondewo.vtsi.IvrMenuState) |  | Output only. Publication state. |
+| revision | [int64](#int64) |  | Output only. The current revision, +1 per accepted graph change; 1 after create. |
+| published_revision | [int64](#int64) |  | Output only. The published revision; <code>0</code> = never published. |
+| state_message | [string](#string) |  | Output only. Why the last publish failed (bounded text without personal data); empty otherwise. |
+| layout | [IvrMenu.LayoutEntry](#ondewo.vtsi.IvrMenu.LayoutEntry) | repeated | Canvas positions of the nodes for the editor, keyed by <code>node_id</code>. Opaque to the server and not versioned. |
+| created_by | [string](#string) |  | Output only. The user who created the menu. |
+| created_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Output only. Creation time. |
+| modified_by | [string](#string) |  | Output only. The user who saved the current revision. |
+| modified_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Output only. When the current revision was saved. |
+| published_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Output only. When the published revision was published. |
+| published_by | [string](#string) |  | Output only. The user who published it. |
+| node_stats | [IvrMenu.NodeStatsEntry](#ondewo.vtsi.IvrMenu.NodeStatsEntry) | repeated | Output only, and only with the <code>field_mask</code> path <code>node_stats</code>: how often callers entered each node, keyed by <code>node_id</code>, for EVERY call through the menu (also those routed straight to a person, which leave no call record). Approximate: counted in the Asterisk and collected about once a minute. |
+| node_stats_updated_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Output only, with <code>node_stats</code>: when the counters were last collected. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrMenu.LayoutEntry"></a>
+
+### IvrMenu.LayoutEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [IvrNodePosition](#ondewo.vtsi.IvrNodePosition) |  |  |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrMenu.NodeStatsEntry"></a>
+
+### IvrMenu.NodeStatsEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [IvrNodeStats](#ondewo.vtsi.IvrNodeStats) |  |  |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrMenuFilter"></a>
+
+### IvrMenuFilter
+Filter of <code>ListIvrMenus</code>; every set field must match
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| display_name_contains | [string](#string) |  | Case-insensitive substring of <code>display_name</code>; empty does not filter. |
+| state | [IvrMenuState](#ondewo.vtsi.IvrMenuState) |  | <code>IVR_MENU_STATE_UNSPECIFIED</code>: any state. |
+| inbound_phone_number | [string](#string) |  | Exact E.164 number of <code>inbound_phone_numbers</code>; empty does not filter. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrMenuIssue"></a>
+
+### IvrMenuIssue
+One problem of an IVR menu draft
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| severity | [IvrMenuIssueSeverity](#ondewo.vtsi.IvrMenuIssueSeverity) |  | Whether the issue blocks a save or a publish |
+| code | [string](#string) |  | Stable kebab-case token, e.g. <code>dangling-next-node</code>, <code>duplicate-key</code>, <code>unreachable-node</code>, <code>keyless-cycle</code>, <code>number-not-allowed</code>, <code>unknown-softphone</code>, <code>unknown-listener</code>, <code>unknown-menu</code>, <code>self-goto</code>, <code>number-bound-twice</code>, <code>second-default-inbound</code>, <code>prompt-format</code>, <code>prompt-too-large</code>, <code>field-not-for-node-type</code>, <code>menu-without-prompt</code> (a WARNING). The list in <code>docs/ivr_menus.md</code> is complete. |
+| path | [string](#string) |  | Path of the offending field, e.g. <code>nodes[node_id=billing].options[dtmf=2].next_node_id</code>. |
+| node_id | [string](#string) |  | The node of the issue; empty for an issue of the whole menu. |
+| message | [string](#string) |  | English description for logs; a user interface translates by <code>code</code>. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrMenuRevision"></a>
+
+### IvrMenuRevision
+One saved revision of an IVR menu
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| revision | [int64](#int64) |  | The revision number |
+| snapshot | [IvrMenu](#ondewo.vtsi.IvrMenu) |  | The graph fields as saved at that revision (no <code>layout</code>, no routing fields, no output-only fields) |
+| modified_by | [string](#string) |  | Who saved it |
+| modified_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When it was saved |
+| published | [bool](#bool) |  | Whether it was ever published |
+| live | [bool](#bool) |  | Whether it is still rendered in the Asterisk (it is published, or a caller may still be inside it) |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrMenuTest"></a>
+
+### IvrMenuTest
+A test call of an IVR menu, started by <code>TestIvrMenu</code>. Leaves no call record and no NLU session.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | Resource name of the test. The format is: <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;/tests/&lt;test_id&gt;</code></pre> |
+| test_id | [string](#string) |  | The test id: 32 lower-case hex characters. |
+| state | [IvrMenuTestState](#ondewo.vtsi.IvrMenuTestState) |  | The state of the test |
+| revision | [int64](#int64) |  | The revision traversed (the published revision when the test started) |
+| path | [IvrTraversalStep](#ondewo.vtsi.IvrTraversalStep) | repeated | The nodes entered so far, in order |
+| final_node_id | [string](#string) |  | The last node entered; empty before the first |
+| route | [string](#string) |  | What the terminal ROUTE stub recorded, <code>route:&lt;kind&gt;:&lt;target&gt;</code> (<code>kind</code> being <code>phone_number</code> with the number masked to its last 3 digits, <code>softphone</code>, <code>listener</code> or <code>listener_queue</code>); empty when the test did not end on a ROUTE node |
+| error_message | [string](#string) |  | Why the test failed; empty otherwise |
+| started_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When the test call started |
+| finished_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When it ended; unset while it runs |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrNode"></a>
+
+### IvrNode
+One node of an IVR menu. Which fields apply depends on <code>type</code>; a field set on a node type it does not apply to is refused with <code>INVALID_ARGUMENT</code>.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| node_id | [string](#string) |  | Required. <code>^[a-z0-9_-]{1,64}$</code>, unique within the menu. |
+| display_name | [string](#string) |  | At most 128 characters: the node&apos;s name in the editor and its label in <code>X-ondewo-ivr-path</code> (reduced to <code>[A-Za-z0-9_-]{1,32}</code>). |
+| type | [IvrNodeType](#ondewo.vtsi.IvrNodeType) |  | Required. The kind of node. |
+| prompt | [IvrPrompt](#ondewo.vtsi.IvrPrompt) |  | MENU (required) and PLAY (required): played when the node is entered. |
+| options | [IvrOption](#ondewo.vtsi.IvrOption) | repeated | MENU: one option per key, 1 to 12. |
+| timeout_s | [uint32](#uint32) |  | MENU: seconds to wait for a key after the prompt; <code>0</code> = 5, valid 1 - 30. |
+| max_retries | [uint32](#uint32) |  | MENU: how often an invalid key or a timeout replays the prompt before <code>invalid_next_node_id</code> / <code>timeout_next_node_id</code>; <code>0</code> = 2, valid 1 - 5. |
+| timeout_next_node_id | [string](#string) |  | MENU: the node after the last retry without a key; empty: hang up. |
+| invalid_next_node_id | [string](#string) |  | MENU: the node after the last invalid key; empty: <code>timeout_next_node_id</code>. |
+| next_node_id | [string](#string) |  | PLAY: the node after the prompt. SCHEDULE: the node inside the opening hours. |
+| route_target | [CallTarget](#ondewo.vtsi.CallTarget) |  | ROUTE (required): <code>phone_number</code> (must pass <code>VtsiProject.transfer_phone_number_allowlist</code>), <code>softphone_account_name</code>, <code>listener_name</code> or <code>listener_queue</code> of the same project; <code>ivr_menu_name</code> is refused (use a GOTO_MENU node). |
+| schedule | [CampaignCallingWindow](#ondewo.vtsi.CampaignCallingWindow) |  | SCHEDULE (required): the opening hours, as a time zone and weekly slots. |
+| closed_next_node_id | [string](#string) |  | SCHEDULE: the node outside the opening hours. |
+| busy_next_node_id | [string](#string) |  | ROUTE: the node when the target does not answer or is busy; empty: a busy announcement, then hang up. |
+| reprompt | [IvrPrompt](#ondewo.vtsi.IvrPrompt) |  | MENU: played on an invalid key or a timeout before the prompt is repeated; unset: none. |
+| goto_menu_name | [string](#string) |  | GOTO_MENU (required): another menu of the same project, <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;</code></pre>. The caller enters that menu&apos;s PUBLISHED revision at its entry node; the hop limit counts across menus, so a cycle of menus ends after <code>ONDEWO_VTSI_IVR_MAX_HOPS</code> entries. Naming the menu itself is refused. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrNodePosition"></a>
+
+### IvrNodePosition
+Position of a node on the editor canvas
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| x | [double](#double) |  | Horizontal position |
+| y | [double](#double) |  | Vertical position |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrNodeStats"></a>
+
+### IvrNodeStats
+Traffic counters of one node, in <code>IvrMenu.node_stats</code>. Approximate.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| published_revision_entries | [int64](#int64) |  | Entries into the node in the published revision since it was published. |
+| total_entries | [int64](#int64) |  | Entries into the node over every revision still rendered in the Asterisk. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrOption"></a>
+
+### IvrOption
+One key of a MENU node
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| dtmf | [string](#string) |  | Required. Exactly one of <code>0-9 * #</code>, unique within the node. |
+| next_node_id | [string](#string) |  | Required. The node the key leads to. |
+| label | [string](#string) |  | At most 64 characters: the edge label in the editor and in <code>X-ondewo-ivr-path</code> (sanitized as <code>IvrNode.display_name</code>). |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrPrompt"></a>
+
+### IvrPrompt
+An audio prompt. Exactly one source must be set.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| text | [string](#string) |  | Text, 1 to 1000 characters, synthesized by VTSI with text-to-speech at publish (cached by content). |
+| wav | [bytes](#bytes) |  | A RIFF WAV file: PCM 16 bit mono at 8000 or 16000 Hz (not transcoded), at most <code>ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES</code> and 120 seconds. |
+| asterisk_sound | [string](#string) |  | A stock Asterisk sound from the allowlist in <code>docs/ivr_menus.md</code>, e.g. <code>beep</code>. |
+| sha256 | [string](#string) |  | Output only. SHA-256 (hex) of the rendered audio; empty before the first publish. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrTestStep"></a>
+
+### IvrTestStep
+One step of the key script of a test call
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| wait_ms | [uint32](#uint32) |  | Milliseconds to wait after the previous step (for the first step: after the call entered the menu) before <code>dtmf</code> is pressed. <code>0</code> means 1000; at most 30000. A key pressed during a prompt interrupts it, as for a real caller. |
+| dtmf | [string](#string) |  | The keys to press, <code>^[0-9*#]{0,8}$</code>; empty presses nothing, so the next step waits out the node&apos;s timeout (the timeout path). |
+
+
+
+
+
+
+<a name="ondewo.vtsi.IvrTraversalStep"></a>
+
+### IvrTraversalStep
+One node entry of a test call
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| node_id | [string](#string) |  | The node entered (of the menu named by <code>ivr_menu_name</code>, which changes after a GOTO_MENU node) |
+| input | [string](#string) |  | What led out of the node: the key, <code>t</code> (timeout) or <code>i</code> (invalid key); empty for a node left without input |
+| next_node_id | [string](#string) |  | The node entered next; empty for the last node |
+| entered_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When the node was entered, to the millisecond (the Asterisk&apos;s clock) |
+| ivr_menu_name | [string](#string) |  | The menu of <code>node_id</code>: <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;</code></pre> |
+
+
+
+
+
+
+<a name="ondewo.vtsi.ListIvrMenuRevisionsRequest"></a>
+
+### ListIvrMenuRevisionsRequest
+Request to list the revisions of an IVR menu
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | Required. <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;</code></pre> |
+| page_size | [int32](#int32) |  | Optional. Maximum revisions per page. <code>0</code> means 20; values above 100 are clamped to 100. |
+| page_token | [string](#string) | optional | Optional. The <code>next_page_token</code> of a previous response for the same menu. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.ListIvrMenuRevisionsResponse"></a>
+
+### ListIvrMenuRevisionsResponse
+Response to list the revisions of an IVR menu
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| revisions | [IvrMenuRevision](#ondewo.vtsi.IvrMenuRevision) | repeated | The revisions of this page, newest first |
+| next_page_token | [string](#string) |  | Token of the next page; empty on the last page. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.ListIvrMenusRequest"></a>
+
+### ListIvrMenusRequest
+Request to list the IVR menus of a project
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| vtsi_project_name | [string](#string) |  | Required. The project: <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
+| filter | [IvrMenuFilter](#ondewo.vtsi.IvrMenuFilter) |  | Optional. Narrows the listed menus. |
+| page_size | [int32](#int32) |  | Optional. Maximum menus per page. <code>0</code> means 20; values above 1000 are clamped to 1000; negative values are refused with <code>INVALID_ARGUMENT</code>. |
+| page_token | [string](#string) | optional | Optional. The <code>next_page_token</code> of a previous response; valid only with the same project, filter and order. |
+| field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response: the <code>IvrMenu</code> field paths of each listed menu, as <code>CreateIvrMenuRequest.field_mask</code>. |
+| order_by | [IvrMenuOrderBy](#ondewo.vtsi.IvrMenuOrderBy) |  | Optional. Sort order. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.ListIvrMenusResponse"></a>
+
+### ListIvrMenusResponse
+Response to list the IVR menus of a project
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| ivr_menus | [IvrMenu](#ondewo.vtsi.IvrMenu) | repeated | The menus of this page. |
+| next_page_token | [string](#string) |  | Token of the next page; empty on the last page. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.PublishIvrMenuRequest"></a>
+
+### PublishIvrMenuRequest
+Request to publish an IVR menu
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | Required. <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;</code></pre> |
+| revision | [int64](#int64) |  | <code>0</code>: the current revision. Any other revision must be the current one, else <code>ABORTED</code> <code>reason=revision-mismatch</code>. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.TestIvrMenuRequest"></a>
+
+### TestIvrMenuRequest
+Request to start a test call through the published revision of an IVR menu
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | Required. <pre><code>projects/&lt;project_uuid&gt;/ivr_menus/&lt;ivr_menu_uuid&gt;</code></pre> |
+| steps | [IvrTestStep](#ondewo.vtsi.IvrTestStep) | repeated | The key script, at most 20 steps. Empty: no key is pressed. |
+| max_duration_s | [uint32](#uint32) |  | Seconds the test call may last after its last step; <code>0</code> means 60, at most <code>ONDEWO_VTSI_IVR_TEST_MAX_DURATION_S</code> (300). A test still in a menu then is <code>IVR_MENU_TEST_STATE_TIMED_OUT</code>. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.UpdateIvrMenuRequest"></a>
+
+### UpdateIvrMenuRequest
+Request to update an IVR menu
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| ivr_menu | [IvrMenu](#ondewo.vtsi.IvrMenu) |  | Required. The menu, identified by <code>ivr_menu.name</code>, carrying the new values of the fields named in <code>update_mask</code>. |
+| update_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Required. Paths within <code>ivr_menu</code> WITHOUT an <code>ivr_menu.</code> prefix, e.g. <code>nodes</code>, <code>inbound_phone_numbers</code>, <code>layout</code>. Repeated and map fields are replaced whole. A path named but not set clears the field. An unknown or output-only path is refused with <code>INVALID_ARGUMENT</code> naming it. |
+| field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. Partial response, as <code>CreateIvrMenuRequest.field_mask</code>. |
+| validate_only | [bool](#bool) |  | Optional. Run every check and return the would-be menu; write and emit nothing. |
+| expected_revision | [int64](#int64) |  | Optional. <code>0</code>: no check. Otherwise the revision the client edited; a different current revision is refused with <code>ABORTED</code> <code>reason=revision-mismatch</code> and nothing is written. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.ValidateIvrMenuRequest"></a>
+
+### ValidateIvrMenuRequest
+Request to validate an IVR menu draft
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| vtsi_project_name | [string](#string) |  | Required. The project: <pre><code>projects/&lt;project_uuid&gt;/project</code></pre> |
+| ivr_menu | [IvrMenu](#ondewo.vtsi.IvrMenu) |  | Required. The draft as edited; <code>name</code> may be empty for a menu not created yet. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.ValidateIvrMenuResponse"></a>
+
+### ValidateIvrMenuResponse
+Response to validate an IVR menu draft
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| issues | [IvrMenuIssue](#ondewo.vtsi.IvrMenuIssue) | repeated | Every issue found |
+| valid | [bool](#bool) |  | Whether no issue is an ERROR |
+
+
+
+
+
+ <!-- end messages -->
+
+
+<a name="ondewo.vtsi.IvrMenuIssueSeverity"></a>
+
+### IvrMenuIssueSeverity
+Severity of an <code>IvrMenuIssue</code>
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| IVR_MENU_ISSUE_SEVERITY_UNSPECIFIED | 0 | Not set |
+| IVR_MENU_ISSUE_SEVERITY_ERROR | 1 | Create, Update and Publish refuse the menu |
+| IVR_MENU_ISSUE_SEVERITY_WARNING | 2 | Accepted, but probably not intended |
+
+
+
+<a name="ondewo.vtsi.IvrMenuOrderBy"></a>
+
+### IvrMenuOrderBy
+Sort order of <code>ListIvrMenus</code>
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| IVR_MENU_ORDER_BY_UNSPECIFIED | 0 | Same as <code>IVR_MENU_ORDER_BY_DISPLAY_NAME</code> |
+| IVR_MENU_ORDER_BY_DISPLAY_NAME | 1 | By display name, ascending |
+| IVR_MENU_ORDER_BY_MODIFIED_AT_DESC | 2 | By <code>modified_at</code>, newest first |
+
+
+
+<a name="ondewo.vtsi.IvrMenuState"></a>
+
+### IvrMenuState
+Publication state of an IVR menu
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| IVR_MENU_STATE_UNSPECIFIED | 0 | Not set |
+| IVR_MENU_STATE_DRAFT | 1 | The current revision is not published (<code>revision &gt; published_revision</code>) |
+| IVR_MENU_STATE_PUBLISHED | 2 | The current revision is published |
+| IVR_MENU_STATE_PUBLISH_FAILED | 3 | The last publish failed; the previous published revision, if any, stays live |
+
+
+
+<a name="ondewo.vtsi.IvrMenuTestState"></a>
+
+### IvrMenuTestState
+State of a test call of an IVR menu
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| IVR_MENU_TEST_STATE_UNSPECIFIED | 0 | Not set |
+| IVR_MENU_TEST_STATE_RUNNING | 1 | The test call is still in the menu |
+| IVR_MENU_TEST_STATE_SUCCEEDED | 2 | The test call reached a terminal node (ROUTE stub or HANGUP) |
+| IVR_MENU_TEST_STATE_TIMED_OUT | 3 | The test call was still in a menu after <code>max_duration_s</code> |
+| IVR_MENU_TEST_STATE_FAILED | 4 | The test call could not run or ended unexpectedly; <code>error_message</code> says why |
+
+
+
+<a name="ondewo.vtsi.IvrNodeType"></a>
+
+### IvrNodeType
+The kind of an IVR node
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| IVR_NODE_TYPE_UNSPECIFIED | 0 | Not allowed |
+| IVR_NODE_TYPE_MENU | 1 | A prompt and one key (<code>options</code>) |
+| IVR_NODE_TYPE_PLAY | 2 | A prompt, then <code>next_node_id</code> |
+| IVR_NODE_TYPE_ROUTE | 3 | Leave the menu to <code>route_target</code> (terminal unless <code>busy_next_node_id</code>) |
+| IVR_NODE_TYPE_HANGUP | 4 | Hang up (terminal) |
+| IVR_NODE_TYPE_SCHEDULE | 5 | Opening hours: <code>next_node_id</code> inside, <code>closed_next_node_id</code> outside |
+| IVR_NODE_TYPE_GOTO_MENU | 6 | Continue in another published menu of the project (<code>goto_menu_name</code>) |
+
+
+ <!-- end enums -->
+
+ <!-- end HasExtensions -->
+
+
+<a name="ondewo.vtsi.IvrMenus"></a>
+
+### IvrMenus
+ONDEWO VTSI API
+
+Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&apos;s inbound phone numbers goes through BEFORE a bot or a person takes the call (&quot;press 1 for sales, 2 for billing&quot;). A menu is a graph of nodes (<code>IvrNode</code>): MENU (a prompt and one key), PLAY (a prompt), SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number), GOTO_MENU (into another menu of the project) and HANGUP. The project&apos;s Asterisk executes a menu as generated dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.
+
+Lifecycle: <code>CreateIvrMenu</code> / <code>UpdateIvrMenu</code> save a DRAFT revision (every save is validated; <code>ValidateIvrMenu</code> returns every issue at once). Nothing routes until <code>PublishIvrMenu</code> renders a revision into the project&apos;s Asterisk and switches the menu&apos;s <code>inbound_phone_numbers</code> to it; a failed publish leaves the previous published revision live. A caller inside a menu during a publish finishes on the revision they entered. <code>TestIvrMenu</code> runs a scripted test call through the published revision inside the Asterisk, and <code>GetIvrMenuTest</code> reports it.
+
+A bot reached through a menu learns the path: the headers <code>X-ondewo-ivr-menu</code> (the menu&apos;s display name, sanitized), <code>X-ondewo-ivr-path</code> (the option labels taken, e.g. <code>main:1&gt;billing:2</code>) and <code>X-ondewo-dialed-number</code> become parameters of the bot&apos;s SIP context, and the call records them in <code>Call.ivr_menu_display_name</code> / <code>Call.ivr_path</code>, and the menu&apos;s resource name in <code>Call.ivr_menu_name</code>. Labels therefore must never carry a secret.
+
+Deployment switch: with <code>ONDEWO_VTSI_IVR_ACTIVE=false</code> (the default) every RPC of this service answers <code>UNIMPLEMENTED</code> with <code>reason=ivr-disabled</code>. <code>VtsiProject.ivr_menus_enabled</code> switches the routes of one project off, and <code>VtsiProject.feature_availability.ivr</code> says whether a project can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with <code>FAILED_PRECONDITION</code> <code>reason=asterisk-not-local</code>).
+
+Limits: <code>ONDEWO_VTSI_IVR_MAX_NODES</code> nodes per menu (100), <code>ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT</code> menus (50), <code>ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES</code> per uploaded prompt (1048576), <code>ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES</code> per menu (52428800), <code>ONDEWO_VTSI_IVR_MAX_HOPS</code> node entries per call across menus (50; the call is then hung up).
+
+Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a project and resolved within <code>vtsi_project_name</code>, which is then REQUIRED.
+
+Authorization (Keycloak auth mode <code>ENFORCE</code>, as Campaigns): <code>PROJECT_DEVELOPER</code> or higher for Create, Update, Delete, Publish, Clone and Test; <code>PROJECT_EXECUTOR</code> or higher for Get, List, Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its <code>VTSI_EVENT_IVR_MENU_*</code> event; a request with <code>validate_only</code> emits nothing.
+
+| Method Name | Request Type | Response Type | Description |
+| ----------- | ------------ | ------------- | ------------|
+| CreateIvrMenu | [CreateIvrMenuRequest](#ondewo.vtsi.CreateIvrMenuRequest) | [IvrMenu](#ondewo.vtsi.IvrMenu) | <p>Creates an IVR menu as a DRAFT (revision 1). Nothing routes until it is published.</p> <p>Errors: <code>INVALID_ARGUMENT</code> with the code and path of the FIRST error issue (see <code>IvrMenuIssue</code>; <code>ValidateIvrMenu</code> returns all of them), a set output-only field, or a malformed <code>idempotency_key</code>; <code>ALREADY_EXISTS</code> for a display name the project already has; <code>RESOURCE_EXHAUSTED</code> beyond <code>ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT</code>; <code>NOT_FOUND</code> for an unknown project.</p> |
+| GetIvrMenu | [GetIvrMenuRequest](#ondewo.vtsi.GetIvrMenuRequest) | [IvrMenu](#ondewo.vtsi.IvrMenu) | <p>Returns an IVR menu at its current revision.</p> |
+| UpdateIvrMenu | [UpdateIvrMenuRequest](#ondewo.vtsi.UpdateIvrMenuRequest) | [IvrMenu](#ondewo.vtsi.IvrMenu) | <p>Updates the fields named in <code>update_mask</code> and saves a new DRAFT revision (+1) when a graph field changed. <code>layout</code> alone is saved without a new revision.</p> <p>Errors: as <code>CreateIvrMenu</code>, plus <code>ABORTED</code> <code>reason=revision-mismatch</code> when <code>expected_revision</code> is set and not the current revision.</p> |
+| DeleteIvrMenu | [DeleteIvrMenuRequest](#ondewo.vtsi.DeleteIvrMenuRequest) | [DeleteIvrMenuResponse](#ondewo.vtsi.DeleteIvrMenuResponse) | <p>Deletes an IVR menu and all its revisions; its bound phone numbers fall back to the project&apos;s routing without a menu at once.</p> <p>Errors: <code>FAILED_PRECONDITION</code> <code>reason=menu-published</code> for a PUBLISHED menu with bound phone numbers unless <code>force</code>; <code>FAILED_PRECONDITION</code> <code>reason=menu-referenced</code> while a GOTO_MENU node of another menu names it; <code>NOT_FOUND</code> for an unknown menu.</p> |
+| ListIvrMenus | [ListIvrMenusRequest](#ondewo.vtsi.ListIvrMenusRequest) | [ListIvrMenusResponse](#ondewo.vtsi.ListIvrMenusResponse) | <p>Lists the IVR menus of a project.</p> |
+| ValidateIvrMenu | [ValidateIvrMenuRequest](#ondewo.vtsi.ValidateIvrMenuRequest) | [ValidateIvrMenuResponse](#ondewo.vtsi.ValidateIvrMenuResponse) | <p>Runs every check of Create, Update and Publish on the given draft and returns ALL issues with their node paths. Writes nothing and emits nothing.</p> |
+| PublishIvrMenu | [PublishIvrMenuRequest](#ondewo.vtsi.PublishIvrMenuRequest) | [IvrMenu](#ondewo.vtsi.IvrMenu) | <p>Renders the given (or the current) revision into the project&apos;s Asterisk: prompts synthesized or copied, the dialplan reloaded and read back, every prompt checked, and only then the bound phone numbers switched to it. Any failure restores the previous dialplan, leaves the previous published revision live and answers the menu with <code>IVR_MENU_STATE_PUBLISH_FAILED</code> and <code>state_message</code>. Re-validates first, because the allowlist, the softphone accounts or the listeners may have changed since the save. Binding or unbinding a phone number ends no call.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for an error issue; <code>ABORTED</code> <code>reason=revision-mismatch</code> for a revision that is not current; <code>FAILED_PRECONDITION</code> <code>reason=asterisk-not-local</code>, <code>reason=project-not-deployed</code> or <code>reason=ivr-entry-hook-missing</code> (a project whose own dialplan lacks the IVR entry hook); <code>FAILED_PRECONDITION</code> <code>reason=target-menu-not-published</code> when a GOTO_MENU node names a menu that is not published.</p> |
+| CloneIvrMenu | [CloneIvrMenuRequest](#ondewo.vtsi.CloneIvrMenuRequest) | [IvrMenu](#ondewo.vtsi.IvrMenu) | <p>Copies a menu (its current or a given revision) into a new DRAFT menu without phone numbers.</p> |
+| ListIvrMenuRevisions | [ListIvrMenuRevisionsRequest](#ondewo.vtsi.ListIvrMenuRevisionsRequest) | [ListIvrMenuRevisionsResponse](#ondewo.vtsi.ListIvrMenuRevisionsResponse) | <p>Lists the saved revisions of a menu, newest first.</p> |
+| TestIvrMenu | [TestIvrMenuRequest](#ondewo.vtsi.TestIvrMenuRequest) | [IvrMenuTest](#ondewo.vtsi.IvrMenuTest) | <p>Starts a test call through the PUBLISHED revision of a menu and returns at once with the test in <code>IVR_MENU_TEST_STATE_RUNNING</code>; poll <code>GetIvrMenuTest</code> for the result. The test call runs INSIDE the project&apos;s Asterisk: a local channel enters the menu, presses the scripted keys and records the nodes it passes. No SIP container, no bot and no NLU session take part, and every ROUTE node is a stub that records the target and hangs up: a test NEVER dials a listener, a softphone or a phone number.</p> <p>Errors: <code>FAILED_PRECONDITION</code> <code>reason=menu-not-published</code>, <code>reason=asterisk-not-local</code> or <code>reason=project-not-deployed</code>; <code>INVALID_ARGUMENT</code> for invalid steps or a <code>max_duration_s</code> above <code>ONDEWO_VTSI_IVR_TEST_MAX_DURATION_S</code>.</p> |
+| GetIvrMenuTest | [GetIvrMenuTestRequest](#ondewo.vtsi.GetIvrMenuTestRequest) | [IvrMenuTest](#ondewo.vtsi.IvrMenuTest) | <p>Returns a test started by <code>TestIvrMenu</code>: its state and the path traversed so far. A test is kept for 24 hours after it finished, then <code>NOT_FOUND</code>.</p> |
+| GetIvrMenuDialplan | [GetIvrMenuDialplanRequest](#ondewo.vtsi.GetIvrMenuDialplanRequest) | [GetIvrMenuDialplanResponse](#ondewo.vtsi.GetIvrMenuDialplanResponse) | <p>Returns the rendered dialplan of one revision, read-only, for support.</p> <p>Errors: <code>FAILED_PRECONDITION</code> <code>reason=revision-not-rendered</code> for a revision that is no longer (or was never) in the project&apos;s Asterisk.</p> |
+
+ <!-- end services -->
+
+
+
 <a name="ondewo/vtsi/logs.proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
@@ -25683,9 +28223,7 @@ retry); <code>OUT_OF_RANGE</code> for a <code>start_time</code> older than the j
 <a name="ondewo.vtsi.CallLogEntry"></a>
 
 ### CallLogEntry
-A single captured container log record. One record may span several physical docker log lines: a
-Python traceback, a protobuf <code>str()</code> dump and a multi-line configuration banner are all
-one record, and are stored and returned as one entry.
+A single captured container log record. One record may span several physical docker log lines: a Python traceback, a protobuf <code>str()</code> dump and a multi-line configuration banner are all one record, and are stored and returned as one entry.
 
 
 | Field | Type | Label | Description |
@@ -25714,12 +28252,9 @@ one record, and are stored and returned as one entry.
 <a name="ondewo.vtsi.CallLogFilter"></a>
 
 ### CallLogFilter
-Narrows a log query. Every field is optional; an empty repeated field means &quot;do not filter on
-this&quot;. Fields are combined with AND; the values within one repeated field are combined with OR.
+Narrows a log query. Every field is optional; an empty repeated field means &quot;do not filter on this&quot;. Fields are combined with AND; the values within one repeated field are combined with OR.
 
-<p>Filters fall into two groups. IDENTITY filters select which containers and which calls are of
-interest and are resolved against VTSI&apos;s own call records. CONTENT filters select which
-entries of those containers to return.</p>
+Filters fall into two groups. IDENTITY filters select which containers and which calls are of interest and are resolved against VTSI&apos;s own call records. CONTENT filters select which entries of those containers to return.
 
 
 | Field | Type | Label | Description |
@@ -25767,9 +28302,7 @@ entries of those containers to return.</p>
 <a name="ondewo.vtsi.CallLogStream"></a>
 
 ### CallLogStream
-One capture generation of one container on one docker channel. A container that is recreated
-yields a NEW log stream, because a recreated container is a different docker container and the
-previous container&apos;s logs no longer exist anywhere except here.
+One capture generation of one container on one docker channel. A container that is recreated yields a NEW log stream, because a recreated container is a different docker container and the previous container&apos;s logs no longer exist anywhere except here.
 
 
 | Field | Type | Label | Description |
@@ -25805,8 +28338,7 @@ previous container&apos;s logs no longer exist anywhere except here.
 <a name="ondewo.vtsi.DeleteCallLogsRequest"></a>
 
 ### DeleteCallLogsRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Logs.DeleteCallLogs">Logs.DeleteCallLogs</a>.
+The request message for <a href="index.html#ondewo.vtsi.Logs.DeleteCallLogs">Logs.DeleteCallLogs</a>.
 
 
 | Field | Type | Label | Description |
@@ -25823,8 +28355,7 @@ The request message for
 <a name="ondewo.vtsi.DeleteCallLogsResponse"></a>
 
 ### DeleteCallLogsResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Logs.DeleteCallLogs">Logs.DeleteCallLogs</a>.
+The response message for <a href="index.html#ondewo.vtsi.Logs.DeleteCallLogs">Logs.DeleteCallLogs</a>.
 
 
 | Field | Type | Label | Description |
@@ -25840,8 +28371,7 @@ The response message for
 <a name="ondewo.vtsi.ExportCallLogsRequest"></a>
 
 ### ExportCallLogsRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Logs.ExportCallLogs">Logs.ExportCallLogs</a>.
+The request message for <a href="index.html#ondewo.vtsi.Logs.ExportCallLogs">Logs.ExportCallLogs</a>.
 
 
 | Field | Type | Label | Description |
@@ -25877,8 +28407,7 @@ One message of an <a href="index.html#ondewo.vtsi.Logs.ExportCallLogs">ExportCal
 <a name="ondewo.vtsi.GetCallLogStreamRequest"></a>
 
 ### GetCallLogStreamRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Logs.GetCallLogStream">Logs.GetCallLogStream</a>.
+The request message for <a href="index.html#ondewo.vtsi.Logs.GetCallLogStream">Logs.GetCallLogStream</a>.
 
 
 | Field | Type | Label | Description |
@@ -25895,8 +28424,7 @@ The request message for
 <a name="ondewo.vtsi.ListCallLogStreamsRequest"></a>
 
 ### ListCallLogStreamsRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Logs.ListCallLogStreams">Logs.ListCallLogStreams</a>.
+The request message for <a href="index.html#ondewo.vtsi.Logs.ListCallLogStreams">Logs.ListCallLogStreams</a>.
 
 
 | Field | Type | Label | Description |
@@ -25916,8 +28444,7 @@ The request message for
 <a name="ondewo.vtsi.ListCallLogStreamsResponse"></a>
 
 ### ListCallLogStreamsResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Logs.ListCallLogStreams">Logs.ListCallLogStreams</a>.
+The response message for <a href="index.html#ondewo.vtsi.Logs.ListCallLogStreams">Logs.ListCallLogStreams</a>.
 
 
 | Field | Type | Label | Description |
@@ -25933,8 +28460,7 @@ The response message for
 <a name="ondewo.vtsi.ListCallLogsRequest"></a>
 
 ### ListCallLogsRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Logs.ListCallLogs">Logs.ListCallLogs</a>.
+The request message for <a href="index.html#ondewo.vtsi.Logs.ListCallLogs">Logs.ListCallLogs</a>.
 
 
 | Field | Type | Label | Description |
@@ -25957,8 +28483,7 @@ The request message for
 <a name="ondewo.vtsi.ListCallLogsResponse"></a>
 
 ### ListCallLogsResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Logs.ListCallLogs">Logs.ListCallLogs</a>.
+The response message for <a href="index.html#ondewo.vtsi.Logs.ListCallLogs">Logs.ListCallLogs</a>.
 
 
 | Field | Type | Label | Description |
@@ -26014,8 +28539,7 @@ A key/value predicate over the SIP headers captured on a call.
 <a name="ondewo.vtsi.StreamCallLogsRequest"></a>
 
 ### StreamCallLogsRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Logs.StreamCallLogs">Logs.StreamCallLogs</a>.
+The request message for <a href="index.html#ondewo.vtsi.Logs.StreamCallLogs">Logs.StreamCallLogs</a>.
 
 
 | Field | Type | Label | Description |
@@ -26034,10 +28558,7 @@ The request message for
 <a name="ondewo.vtsi.StreamCallLogsResponse"></a>
 
 ### StreamCallLogsResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Logs.StreamCallLogs">Logs.StreamCallLogs</a>. The stream carries an
-envelope rather than a bare entry so that a viewer can tell a healthy quiet container from a
-capture that has died.
+The response message for <a href="index.html#ondewo.vtsi.Logs.StreamCallLogs">Logs.StreamCallLogs</a>. The stream carries an envelope rather than a bare entry so that a viewer can tell a healthy quiet container from a capture that has died.
 
 
 | Field | Type | Label | Description |
@@ -26060,9 +28581,7 @@ capture that has died.
 <a name="ondewo.vtsi.CallLogFilterField"></a>
 
 ### CallLogFilterField
-Identifies a field of <a href="index.html#ondewo.vtsi.CallLogFilter">CallLogFilter</a>. Used by
-<a href="index.html#ondewo.vtsi.ListCallLogsResponse">ListCallLogsResponse.scope_limited_filters</a>
-to declare which filters could only be applied inside the returned window.
+Identifies a field of <a href="index.html#ondewo.vtsi.CallLogFilter">CallLogFilter</a>. Used by <a href="index.html#ondewo.vtsi.ListCallLogsResponse">ListCallLogsResponse.scope_limited_filters</a> to declare which filters could only be applied inside the returned window.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -26080,9 +28599,7 @@ to declare which filters could only be applied inside the returned window.
 <a name="ondewo.vtsi.LogCaptureState"></a>
 
 ### LogCaptureState
-The state of VTSI&apos;s capture of one log stream. This describes the CAPTURE, not the container:
-a healthy container whose capture lease was lost is <code>DETACHED</code>, and a container that no
-longer exists but whose capture completed cleanly is <code>STOPPED</code>.
+The state of VTSI&apos;s capture of one log stream. This describes the CAPTURE, not the container: a healthy container whose capture lease was lost is <code>DETACHED</code>, and a container that no longer exists but whose capture completed cleanly is <code>STOPPED</code>.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -26097,9 +28614,7 @@ longer exists but whose capture completed cleanly is <code>STOPPED</code>.
 <a name="ondewo.vtsi.LogExportFormat"></a>
 
 ### LogExportFormat
-File format of an <a href="index.html#ondewo.vtsi.Logs.ExportCallLogs">ExportCallLogs</a> export. Every
-format is UTF-8 with <code>\n</code> line endings and one entry per record; a multi-line entry stays one
-record.
+File format of an <a href="index.html#ondewo.vtsi.Logs.ExportCallLogs">ExportCallLogs</a> export. Every format is UTF-8 with <code>\n</code> line endings and one entry per record; a multi-line entry stays one record.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -26113,8 +28628,7 @@ record.
 <a name="ondewo.vtsi.LogSource"></a>
 
 ### LogSource
-Which process inside the container emitted a log entry. All of these share a single docker log
-stream, because ondewo-csi runs as a child process of the ondewo-sip container.
+Which process inside the container emitted a log entry. All of these share a single docker log stream, because ondewo-csi runs as a child process of the ondewo-sip container.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -26143,9 +28657,7 @@ The docker output channel an entry arrived on.
 <a name="ondewo.vtsi.LogStreamEndReason"></a>
 
 ### LogStreamEndReason
-Why the SERVER ended a <code>StreamCallLogs</code> stream. Carried by the final
-<a href="index.html#ondewo.vtsi.StreamCallLogsResponse">StreamCallLogsResponse</a> beside the
-human-readable <code>end_reason</code>. A stream ended by the client has no final message.
+Why the SERVER ended a <code>StreamCallLogs</code> stream. Carried by the final <a href="index.html#ondewo.vtsi.StreamCallLogsResponse">StreamCallLogsResponse</a> beside the human-readable <code>end_reason</code>. A stream ended by the client has no final message.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -26165,29 +28677,15 @@ human-readable <code>end_reason</code>. A stream ended by the client has no fina
 <a name="ondewo.vtsi.Logs"></a>
 
 ### Logs
-<p>ONDEWO VTSI API</p>
-<p>Reads, follows, exports and erases the CONTAINER LOGS VTSI captures from the per-call
-ondewo-sip / ondewo-csi containers of a VTSI project. Entries are served from the VTSI database, not
-from the docker daemon, so the logs of a container that was already removed stay readable until
-retention or <code>DeleteCallLogs</code> removes them.</p>
-<p><b>Secrets are redacted server-side</b> in every RPC that returns log text
-(<code>StreamCallLogs</code>, <code>ListCallLogs</code>, <code>ExportCallLogs</code>): the
-project&apos;s SIP passwords, the call-control secrets and, unless the operator disabled it
-(<code>ONDEWO_VTSI_LOG_MASK_IDENTIFIERS</code>, default true), identifiers such as phone numbers. The
-redaction runs when the entry is read, so a redaction rule added later also applies to entries
-captured before it.</p>
-<p>Errors are reported as gRPC status codes: <code>INVALID_ARGUMENT</code> for a malformed name,
-filter, cursor, <code>page_token</code> or <code>field_mask</code> (each naming the field);
-<code>NOT_FOUND</code> for an unknown project or log stream; <code>RESOURCE_EXHAUSTED</code> when the
-server already serves its maximum of concurrent streams or exports; <code>UNAVAILABLE</code> when the
-database cannot be reached.</p>
-<p>Authorization (only when the server enforces it, see the <code>Projects</code> service): a caller
-without a credential is <code>UNAUTHENTICATED</code>; every RPC of this service requires
-<code>PROJECT_DEVELOPER</code> or higher on the project (<code>PROJECT_EXECUTOR</code> and
-<code>PROJECT_USER</code> are refused, because log text can carry conversation content), otherwise
-<code>PERMISSION_DENIED</code>, also for an unknown project. A long-running
-<code>StreamCallLogs</code> or <code>ExportCallLogs</code> re-checks the caller&apos;s role
-periodically and ends when it was revoked or the credential expired.</p>
+ONDEWO VTSI API
+
+Reads, follows, exports and erases the CONTAINER LOGS VTSI captures from the per-call ondewo-sip / ondewo-csi containers of a VTSI project. Entries are served from the VTSI database, not from the docker daemon, so the logs of a container that was already removed stay readable until retention or <code>DeleteCallLogs</code> removes them.
+
+<b>Secrets are redacted server-side</b> in every RPC that returns log text (<code>StreamCallLogs</code>, <code>ListCallLogs</code>, <code>ExportCallLogs</code>): the project&apos;s SIP passwords, the call-control secrets and, unless the operator disabled it (<code>ONDEWO_VTSI_LOG_MASK_IDENTIFIERS</code>, default true), identifiers such as phone numbers. The redaction runs when the entry is read, so a redaction rule added later also applies to entries captured before it.
+
+Errors are reported as gRPC status codes: <code>INVALID_ARGUMENT</code> for a malformed name, filter, cursor, <code>page_token</code> or <code>field_mask</code> (each naming the field); <code>NOT_FOUND</code> for an unknown project or log stream; <code>RESOURCE_EXHAUSTED</code> when the server already serves its maximum of concurrent streams or exports; <code>UNAVAILABLE</code> when the database cannot be reached.
+
+Authorization (only when the server enforces it, see the <code>Projects</code> service): a caller without a credential is <code>UNAUTHENTICATED</code>; every RPC of this service requires <code>PROJECT_DEVELOPER</code> or higher on the project (<code>PROJECT_EXECUTOR</code> and <code>PROJECT_USER</code> are refused, because log text can carry conversation content), otherwise <code>PERMISSION_DENIED</code>, also for an unknown project. A long-running <code>StreamCallLogs</code> or <code>ExportCallLogs</code> re-checks the caller&apos;s role periodically and ends when it was revoked or the credential expired.
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
@@ -26307,9 +28805,7 @@ Response of the create project
 <a name="ondewo.vtsi.DeleteVtsiProjectRequest"></a>
 
 ### DeleteVtsiProjectRequest
-Request to delete a VTSI project
-A deployed VTSI project is undeployed automatically before it is deleted (see
-<a href="index.html#ondewo.vtsi.Projects.DeleteVtsiProject">DeleteVtsiProject</a>).
+Request to delete a VTSI project A deployed VTSI project is undeployed automatically before it is deleted (see <a href="index.html#ondewo.vtsi.Projects.DeleteVtsiProject">DeleteVtsiProject</a>).
 
 
 | Field | Type | Label | Description |
@@ -26388,8 +28884,7 @@ Request to retrieve a VTSI project
 <a name="ondewo.vtsi.ListVtsiProjectsRequest"></a>
 
 ### ListVtsiProjectsRequest
-Request to list VTSI projects. The filters are combined with AND; the values within one repeated
-field are combined with OR; an unset field or an empty repeated field does not filter.
+Request to list VTSI projects. The filters are combined with AND; the values within one repeated field are combined with OR; an unset field or an empty repeated field does not filter.
 
 
 | Field | Type | Label | Description |
@@ -26420,6 +28915,22 @@ This is a protobuf message definition for the response of getting a list of VTSI
 | ----- | ---- | ----- | ----------- |
 | vtsi_projects | [VtsiProject](#ondewo.vtsi.VtsiProject) | repeated | The VTSI projects of this page. |
 | next_page_token | [string](#string) |  | Token to retrieve the next page of results. Opaque (see <code>ListVtsiProjectsRequest.page_token</code>). Empty when there are no more results. |
+
+
+
+
+
+
+<a name="ondewo.vtsi.TransferTargetDirectoryItem"></a>
+
+### TransferTargetDirectoryItem
+One human transfer target of <code>VtsiProject.transfer_target_directory</code>: how a warm intro names and describes the person behind one phone number or softphone account. Both texts are given to the intro bot and may be spoken to the target; neither may contain SIP markup (<code>&lt;SIP:</code>), which is refused with <code>INVALID_ARGUMENT</code>. Carries no secret.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| display_name | [string](#string) |  | Required. Who the target is, spoken as <code>{callee_name}</code> in a warm intro, e.g. <code>Frau Berger, Buchhaltung</code>. 1 to 128 characters, not blank. |
+| description | [string](#string) |  | OPTIONAL: The target&apos;s role and context, given to the intro bot for its briefing, e.g. <code>Handles invoices and payment reminders</code>. At most 512 characters; empty: no description. |
 
 
 
@@ -26516,11 +29027,48 @@ The VTSI project with its configuration setting
 | nlu_agent_names | [string](#string) | repeated | Associated NLU agents. Format: <pre><code>projects/&lt;Project ID&gt;/agent</code></pre> |
 | deployed_callers | [int32](#int32) |  | The number of deployed callers in this project. |
 | deployed_listeners | [int32](#int32) |  | The number of deployed listeners in this project. |
-| transfer_phone_number_allowlist | [string](#string) | repeated | OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with <pre><code>TransferCall</code></pre> and a <pre><code>CallTarget.phone_number</code></pre>. Each entry is an E.164 number or number prefix (<pre><code>^\+[1-9][0-9]{0,14}$</code></pre>), e.g. <pre><code>+43</code></pre> or <pre><code>+4312345678</code></pre>; a number is allowed when it starts with any entry. Empty: any valid E.164 number is allowed. A refused number answers <pre><code>TRANSFER_OUTCOME_TARGET_INVALID</code></pre> with <pre><code>error_reason = number-not-allowed</code></pre> and nothing is sent. Updatable with the update mask path <pre><code>transfer_phone_number_allowlist</code></pre>. |
+| transfer_phone_number_allowlist | [string](#string) | repeated | OPTIONAL: The project&apos;s transfer phone-number allowlist: the phone numbers any call of this project may be transferred to. Each entry is an E.164 number or a prefix of one (<code>+</code> and 1 to 15 digits, the first not <code>0</code>: <code>^\+[1-9][0-9]{0,14}$</code>), and a number is allowed when it STARTS WITH any entry. <p>Empty (the default): no project restriction. A <code>CallTarget.phone_number</code> target must still be a number the deployment accepts as dialable (by default <code>+</code> and 7 to 15 digits; the operator can change the accepted format). A legacy <code>transfer_id</code> and the bot&apos;s own transfers are not held to that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the allowlist is the project&apos;s alone and applies to every listener, caller, campaign and scheduled caller of the project.</p> <p>Example: <code>[&quot;+43&quot;, &quot;+4930123456&quot;]</code> allows every Austrian number, the number <code>+4930123456</code> and every extension dialled behind it (<code>+4930123456789</code>), and refuses <code>+4989...</code>.</p> <p>What it is checked against:</p> <ul> <li><code>TransferCall</code> with a <code>CallTarget.phone_number</code> target, BLIND or WARM: a number outside the list answers <code>TRANSFER_OUTCOME_TARGET_INVALID</code> with <code>error_reason = number-not-allowed</code>; nothing is sent and the call stays as it was. Read at the moment of the transfer, so an edit applies to the next transfer of every running call.</li> <li>The legacy raw <code>transfer_id</code> of <code>TransferCall</code> when it is shaped like a phone number (<code>+</code> and digits, or 4 digits followed by more characters, e.g. <code>+4312345678</code>, <code>4312345678</code> or <code>12345</code>): its digits must pass the list, so the raw field is no way around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone user name routed in the project is not checked even when it looks like a number, nor is an id of any other shape.</li> <li>The bot&apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call; there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until it is redeployed; a pooled (persistent) caller started before an edit is not reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot be read is not deployed (<code>FAILED_PRECONDITION</code>, <code>reason=transfer-allowlist-unreadable</code>), rather than started with no restriction.</li> <li>The phone-number keys of <code>transfer_target_directory</code> and the phone-number targets of IVR menu ROUTE nodes: an update that leaves a directory key outside the list is refused with <code>INVALID_ARGUMENT</code> (<code>reason=number-not-allowed</code>), and a menu routing to such a number does not validate.</li> </ul> <p>At most 256 entries; a malformed entry or a longer list is refused with <code>INVALID_ARGUMENT</code> naming it. Duplicates are dropped. Order does not matter. Withheld from <code>PROJECT_EXECUTOR</code> and <code>PROJECT_USER</code>. Updatable with the update mask path <code>transfer_phone_number_allowlist</code> (the whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.</p> |
 | status_message | [string](#string) |  | Output only. Human-readable detail of the current <code>vtsi_project_status</code>: the reason of a <code>DEPLOY_FAILED</code> project (the same text as the <code>description</code> of the <code>VTSI_EVENT_VTSI_PROJECT_DEPLOY_FAILED</code> event), or the reason the last undeploy or update of the project failed. Empty when there is nothing to report; cleared by the next successful status change. Secrets are redacted. Ignored on create and update. |
 | status_changed_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Output only. When <code>vtsi_project_status</code> last changed. Unset for a project whose status has not changed since an older server created it. Ignored on create and update. |
 | trunk_registration_state | [TrunkRegistrationState](#ondewo.vtsi.TrunkRegistrationState) |  | Output only. Registration state of the project&apos;s SIP trunk with the carrier, as last observed on the running Asterisk (<code>pjsip show registrations</code>), refreshed every <code>ONDEWO_VTSI_ASTERISK_OBSERVER_INTERVAL_S</code> seconds (default 30), so it may lag by that much. <code>TRUNK_REGISTRATION_STATE_UNSPECIFIED</code> when the project is not <code>DEPLOYED</code> or has not been observed yet. Ignored on create and update. |
 | asterisk_version_effective | [string](#string) |  | Output only. The Asterisk version the project&apos;s container RUNS, i.e. the docker image tag of the ONDEWO Asterisk image it was deployed from: <code>asterisk_configs.asterisk_version</code> when pinned, otherwise the server default (<code>ONDEWO_VTSI_ASTERISK_IMAGE_TAG</code>) at the moment of the deployment. Empty when the project is not deployed. It can differ from what a new deployment would start, e.g. after the server default changed. Ignored on create and update. |
+| warm_transfer_defaults | [WarmTransferConfig](#ondewo.vtsi.WarmTransferConfig) |  | OPTIONAL: The project&apos;s defaults for the warm intro of a WARM transfer (see <a href="index.html#ondewo.vtsi.WarmTransferConfig">WarmTransferConfig</a>): before a human transfer target is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call. <p>How it combines with the call: every field is resolved on its own, the most specific level that SETS it winning: <code>TransferCallRequest.warm_transfer_config</code> (one transfer) &gt; the call&apos;s <code>VoiceInteractionConfig.warm_transfer_config</code> (set when the listener, caller, campaign or scheduled caller was started) &gt; these project defaults &gt; the built-in default of the field. A field left unset here inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&apos;s warm transfer text, else the built-in text in the intro&apos;s language.</p> <p>Example: set <code>enabled=true</code> and <code>decision_timeout_s=30</code> here to give every WARM transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets <code>enabled=false</code> in its own <code>warm_transfer_config</code> then joins its targets without an intro, and a single <code>TransferCall</code> may still switch it back on.</p> <p>When the deployment switch <code>ONDEWO_VTSI_WARM_TRANSFER_ENABLED</code> is off no intro runs, whatever any level says (a WARM transfer joins the target as before warm intros existed), and writing <code>enabled=true</code> here is refused with <code>FAILED_PRECONDITION</code> <code>reason=warm-intro-disabled</code>; defaults stored earlier are kept and apply again once it is on. A phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with <code>FAILED_PRECONDITION</code> <code>reason=phase-b-not-enabled</code>. Check <code>feature_availability</code> first. A field out of its documented range is refused with <code>INVALID_ARGUMENT</code> naming it; <code>intro_listener_names</code> is valid on this level only.</p> <p>When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the next transfer of every running call. Whether the bot&apos;s OWN transfers to a human can get an intro is fixed when a listener or caller is DEPLOYED: switching <code>apply_to_bot_transfers</code> (or <code>enabled</code>) on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed. Switching it off applies to the next bot transfer of every running call, which is then sent without an intro.</p> <p>Unset: no project defaults; only the call&apos;s and the transfer&apos;s values and the built-in defaults apply (<code>enabled</code> unset everywhere is <code>false</code>). Withheld from <code>PROJECT_EXECUTOR</code> and <code>PROJECT_USER</code>. Updatable with the update mask path <code>warm_transfer_defaults</code> or its leaf paths, e.g. <code>warm_transfer_defaults.enabled</code>. The update itself reloads no Asterisk and ends no call; a changed <code>intro_listener_names</code> reaches the project&apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.</p> |
+| feature_availability | [VtsiProjectFeatureAvailability](#ondewo.vtsi.VtsiProjectFeatureAvailability) |  | Output only. Which optional call features can run in this project right now, given the deployment&apos;s switches, where the project&apos;s Asterisk runs and the project&apos;s listener capacity. Computed on every <code>GetVtsiProject</code>, <code>ListVtsiProjects</code> and <code>UpdateVtsiProject</code> answer at no extra cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a <code>warm_intro</code> other than <code>WARM_INTRO_AVAILABILITY_AVAILABLE</code> means a warm intro cannot be expected to run in this project, whatever <code>warm_transfer_defaults</code> or a call configures. Withheld from <code>PROJECT_EXECUTOR</code> and <code>PROJECT_USER</code>. Ignored on create and update. |
+| ivr_menus_enabled | [bool](#bool) | optional | OPTIONAL: The project&apos;s master switch for IVR menus: whether its PUBLISHED IVR menus answer the inbound phone numbers they are bound to. Unset means <code>true</code>. <p><code>false</code> switches every route of the project off at once: an inbound call to any number reaches the project&apos;s listener queue exactly as if no menu existed. The menus and their phone number bindings are kept and can still be edited and published, so setting <code>true</code> again restores every route as published. It does not change <code>feature_availability.ivr</code>, which is about the deployment, not this switch. There is no per-call setting.</p> <p>Withheld from <code>PROJECT_EXECUTOR</code> and <code>PROJECT_USER</code>. Updatable with the update mask path <code>ivr_menus_enabled</code>; on a <code>DEPLOYED</code> project it only rewrites the inbound routes of the running Asterisk: no reload, and no call ends.</p> |
+| transfer_target_directory | [VtsiProject.TransferTargetDirectoryEntry](#ondewo.vtsi.VtsiProject.TransferTargetDirectoryEntry) | repeated | OPTIONAL: Directory of the project&apos;s HUMAN transfer targets: who a target is and what they do, so that a warm intro can name the target (<code>{callee_name}</code>) and brief the bot about them. It changes what the intro bot SAYS, never where a call is transferred to. <p>Keyed by the target: an E.164 phone number (<code>+</code> and 7 to 15 digits, <code>^\+[1-9][0-9]{6,14}$</code>, which must also pass <code>transfer_phone_number_allowlist</code>) or the <code>sip_username</code> of a softphone account of the project.</p> <p>How it combines: the name and the description are each taken from the first source that has one: the transfer&apos;s effective <code>WarmTransferConfig.callee_display_name</code> / <code>callee_description</code> (the transfer, the call, then <code>warm_transfer_defaults</code>), then the target softphone account&apos;s <code>display_name</code> / <code>description</code>, then this directory. With none, the intro speaks a variant without a name. This is how the bot&apos;s own handover to a target (the NLU agent naming a softphone user, e.g. <code>berger</code>) names the right person.</p> <p>Example (JSON):</p> <pre><code>{&quot;berger&quot;: {&quot;displayName&quot;: &quot;Frau Berger, Buchhaltung&quot;, &quot;description&quot;: &quot;Handles invoices and reminders&quot;}, &quot;+4312345678&quot;: {&quot;displayName&quot;: &quot;Support hotline&quot;}}</code></pre> <p>Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see <code>TransferTargetDirectoryItem</code>), is refused with <code>INVALID_ARGUMENT</code> naming it. Empty (the default): targets are named only by the transfer&apos;s settings and the softphone accounts. Withheld from <code>PROJECT_EXECUTOR</code> and <code>PROJECT_USER</code>. Updatable with the update mask path <code>transfer_target_directory</code> (the whole map is replaced). Touches no Asterisk and ends no call.</p> |
+
+
+
+
+
+
+<a name="ondewo.vtsi.VtsiProject.TransferTargetDirectoryEntry"></a>
+
+### VtsiProject.TransferTargetDirectoryEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [TransferTargetDirectoryItem](#ondewo.vtsi.TransferTargetDirectoryItem) |  |  |
+
+
+
+
+
+
+<a name="ondewo.vtsi.VtsiProjectFeatureAvailability"></a>
+
+### VtsiProjectFeatureAvailability
+Which optional call features can run in a VTSI project, and if not, why. Output only; computed from the deployment&apos;s switches, where the project&apos;s Asterisk runs and the project&apos;s listener capacity, never from a single call&apos;s configuration.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| warm_intro | [WarmIntroAvailability](#ondewo.vtsi.WarmIntroAvailability) |  | Whether a WARM transfer of this project can run a warm intro. Anything but <code>WARM_INTRO_AVAILABILITY_AVAILABLE</code> means an intro cannot be expected to run, whatever <code>VtsiProject.warm_transfer_defaults</code>, a call or a transfer configures; with <code>WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT</code> a WARM transfer joins its target without one. |
+| warm_intro_phase_b | [bool](#bool) |  | Whether the phase-B fields of <code>WarmTransferConfig</code> (an LLM-written summary, hold music for the caller) are accepted: <code>true</code> exactly when the deployment has enabled warm intros AND phase B. While <code>false</code>, setting one of them at any level is refused with <code>FAILED_PRECONDITION</code> <code>reason=phase-b-not-enabled</code>. |
+| ivr | [IvrAvailability](#ondewo.vtsi.IvrAvailability) |  | Whether the project can publish IVR menus and route inbound numbers through them. Independent of the project&apos;s own switch <code>VtsiProject.ivr_menus_enabled</code>. |
 
 
 
@@ -26543,6 +29091,20 @@ This protobuf message defines the sorting order for VTSI (Virtual Telephone Syst
 
 
  <!-- end messages -->
+
+
+<a name="ondewo.vtsi.IvrAvailability"></a>
+
+### IvrAvailability
+Whether a project can use IVR menus, and if not, why. The same for every project of a deployment.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| IVR_AVAILABILITY_UNSPECIFIED | 0 | Not computed, e.g. by a server older than IVR menus. Treat it as unknown, not as available. |
+| IVR_AVAILABILITY_AVAILABLE | 1 | IVR menus can be published and route inbound numbers (unless the project switched its routes off with <code>VtsiProject.ivr_menus_enabled = false</code>). |
+| IVR_AVAILABILITY_DISABLED_BY_DEPLOYMENT | 2 | The operator switched IVR menus off for the whole deployment (<code>ONDEWO_VTSI_IVR_ACTIVE</code> is <code>false</code>): no menu routes an inbound call. |
+| IVR_AVAILABILITY_NEEDS_LOCAL_ASTERISK | 3 | The deployment runs on several hosts, where the server cannot reach the project&apos;s Asterisk directly to apply the routes. |
+
 
 
 <a name="ondewo.vtsi.SipTrunkTransport"></a>
@@ -26577,8 +29139,7 @@ Registration state of a VTSI project&apos;s SIP trunk with the carrier.
 <a name="ondewo.vtsi.VtsiProjectSorting.VtsiProjectSortingField"></a>
 
 ### VtsiProjectSorting.VtsiProjectSortingField
-Enum to specify the sorting field for VTSI projects.
-Enum defining the field by which VTSI projects can be sorted
+Enum to specify the sorting field for VTSI projects. Enum defining the field by which VTSI projects can be sorted
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -26593,11 +29154,7 @@ Enum defining the field by which VTSI projects can be sorted
 <a name="ondewo.vtsi.VtsiProjectSortingMode"></a>
 
 ### VtsiProjectSortingMode
-Sorting mode.
-Note: unlike most enums of this API the zero value is a real mode, <code>ASCENDING</code>, not an
-<code>..._UNSPECIFIED</code> placeholder, so an unset mode means ascending. Released this way and kept
-for wire and source compatibility (it is also reused by
-<a href="index.html#ondewo.vtsi.SoftphoneAccountSorting">SoftphoneAccountSorting</a>).
+Sorting mode. Note: unlike most enums of this API the zero value is a real mode, <code>ASCENDING</code>, not an <code>..._UNSPECIFIED</code> placeholder, so an unset mode means ascending. Released this way and kept for wire and source compatibility (it is also reused by <a href="index.html#ondewo.vtsi.SoftphoneAccountSorting">SoftphoneAccountSorting</a>).
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -26609,10 +29166,7 @@ for wire and source compatibility (it is also reused by
 <a name="ondewo.vtsi.VtsiProjectStatus"></a>
 
 ### VtsiProjectStatus
-Status of a VtsiProject.
-Released with unprefixed value names, which are package scoped in proto3 (so no other enum of
-<code>ondewo.vtsi</code> can declare e.g. <code>UNSPECIFIED</code>); kept for wire and source
-compatibility.
+Status of a VtsiProject. Released with unprefixed value names, which are package scoped in proto3 (so no other enum of <code>ondewo.vtsi</code> can declare e.g. <code>UNSPECIFIED</code>); kept for wire and source compatibility.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -26631,13 +29185,7 @@ compatibility.
 <a name="ondewo.vtsi.VtsiProjectView"></a>
 
 ### VtsiProjectView
-Structure of VTSI_PROJECT view
-<ul>
-  <li>CreateVTSI_PROJECT: VTSI_PROJECT_VIEW_SHALLOW</li>
-  <li>UpdateVTSI_PROJECT: VTSI_PROJECT_VIEW_SHALLOW</li>
-  <li>GetVTSI_PROJECT: VTSI_PROJECT_VIEW_FULL</li>
-  <li>ListVTSI_PROJECTs: VTSI_PROJECT_VIEW_SHALLOW</li>
-</ul>
+Structure of VTSI_PROJECT view <ul> <li>CreateVTSI_PROJECT: VTSI_PROJECT_VIEW_SHALLOW</li> <li>UpdateVTSI_PROJECT: VTSI_PROJECT_VIEW_SHALLOW</li> <li>GetVTSI_PROJECT: VTSI_PROJECT_VIEW_FULL</li> <li>ListVTSI_PROJECTs: VTSI_PROJECT_VIEW_SHALLOW</li> </ul>
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -26645,6 +29193,22 @@ Structure of VTSI_PROJECT view
 | VTSI_PROJECT_VIEW_FULL | 1 | Full VTSI_PROJECT view: populate all the fields of the VTSI_PROJECT message including configs. |
 | VTSI_PROJECT_VIEW_SHALLOW | 2 | Shallow VTSI_PROJECT view: populates all the fields except configs. |
 | VTSI_PROJECT_VIEW_MINIMUM | 3 | Minimum view including only VTSI_PROJECT UUID and VTSI_PROJECT display name |
+
+
+
+<a name="ondewo.vtsi.WarmIntroAvailability"></a>
+
+### WarmIntroAvailability
+Whether a project can run warm intros, and if not, why. When several reasons apply, the first one in this order is reported: <code>DISABLED_BY_DEPLOYMENT</code>, <code>NEEDS_CALL_CONTROL_KEY</code>, <code>NEEDS_LOCAL_ASTERISK</code>, <code>NEEDS_LISTENER</code>.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| WARM_INTRO_AVAILABILITY_UNSPECIFIED | 0 | Not computed, e.g. by a server older than warm intros. Treat it as unknown, not as available. |
+| WARM_INTRO_AVAILABILITY_AVAILABLE | 1 | Warm intros can run: a WARM transfer whose effective <code>WarmTransferConfig.enabled</code> is <code>true</code> runs one. |
+| WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT | 2 | The operator switched warm intros off for the whole deployment (<code>ONDEWO_VTSI_WARM_TRANSFER_ENABLED</code> is <code>false</code>, its default). Writing <code>enabled=true</code> at any level is refused with <code>FAILED_PRECONDITION</code> <code>reason=warm-intro-disabled</code>. |
+| WARM_INTRO_AVAILABILITY_NEEDS_LOCAL_ASTERISK | 3 | The deployment runs on several hosts, where the server cannot reach the project&apos;s Asterisk directly to run the intro. |
+| WARM_INTRO_AVAILABILITY_NEEDS_LISTENER | 4 | The project cannot spare a listener to run the intro bot: its <code>max_listeners</code> is not above the number of listeners the deployment keeps free for customer calls (1 unless the operator changed it), and <code>warm_transfer_defaults.intro_listener_names</code> reserves none. A caller-only project (<code>max_listeners = 0</code>) is the typical case. Raise <code>max_listeners</code> or reserve intro listeners. |
+| WARM_INTRO_AVAILABILITY_NEEDS_CALL_CONTROL_KEY | 5 | The operator has not configured in-call control for the deployment (no <code>ONDEWO_VTSI_CALL_CONTROL_KEY</code>), so the bot of a running call cannot be paused while the intro runs. |
 
 
  <!-- end enums -->
@@ -26655,57 +29219,23 @@ Structure of VTSI_PROJECT view
 <a name="ondewo.vtsi.Projects"></a>
 
 ### Projects
-<p>ONDEWO VTSI API</p>
-<p>Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an
-Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and
-listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its
-Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a
-<code>DEPLOYED</code> project to place or take calls.</p>
-<p>Errors are reported as gRPC status codes. The <code>error_message</code> fields of the responses
-are never set, neither on success nor on failure (they predate the status codes and are kept for wire
-compatibility): <code>INVALID_ARGUMENT</code> for a malformed name, an unknown <code>update_mask</code>
-or <code>field_mask</code> path, a malformed <code>page_token</code> or an out-of-range value (each
-naming the field); <code>NOT_FOUND</code> for an unknown project; <code>ALREADY_EXISTS</code> when
-<code>CreateVtsiProject</code> names a project that exists; <code>FAILED_PRECONDITION</code> when the
-project is in a status that does not allow the operation (each RPC names its cases);
-<code>ABORTED</code> when another create, update, deploy, undeploy or delete of the same project held
-it for longer than the server waits (about 30 seconds), in which case nothing was changed and the
-request can be retried; <code>UNAVAILABLE</code> when the docker daemon or the database cannot be
-reached.</p>
-<p>Authorization (only when the server enforces it, i.e. <code>ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED</code>
-and <code>ONDEWO_VTSI_AUTH_REQUIRED</code> are both true): a caller without a credential is
-<code>UNAUTHENTICATED</code> whatever it sent. A caller needs a server role (<code>SERVER_ADMIN</code>,
-<code>SERVER_MANAGER</code> or <code>SERVER_USER</code>), else every RPC is
-<code>PERMISSION_DENIED</code>. The project roles are derived from the caller&apos;s roles on the
-project&apos;s <code>nlu_agent_names</code>: <code>CreateVtsiProject</code>,
-<code>GetVtsiProject</code>, <code>UpdateVtsiProject</code>, <code>DeleteVtsiProject</code>,
-<code>DeployVtsiProject</code> and <code>UndeployVtsiProject</code> require
-<code>PROJECT_DEVELOPER</code> or higher (<code>PROJECT_ADMIN</code>); <code>ListVtsiProjects</code>
-is open to every project role and returns only the projects the caller holds a role on.
-<code>SERVER_ADMIN</code> passes every project check. With enforcement on, a well-formed request naming
-a project the caller holds no role on, an unknown project included, is answered
-<code>PERMISSION_DENIED</code> rather than <code>NOT_FOUND</code>, so the answer does not reveal
-whether the project exists; <code>NOT_FOUND</code> is then reserved to <code>SERVER_ADMIN</code>. With
-enforcement off (the default) every request is served and only logged.</p>
-<p><b>Credentials.</b> <code>AsteriskConfigsVariables.sip_trunk_password</code> is stored and returned
-as sent (it is not write-only): <code>GetVtsiProject</code>, <code>CreateVtsiProject</code>,
-<code>UpdateVtsiProject</code> and <code>ListVtsiProjects</code> return it to every caller allowed to
-call them with a view that populates <code>asterisk_configs</code>. With enforcement on,
-<code>ListVtsiProjects</code> withholds the whole <code>asterisk_configs</code> (and every other
-configuration field) from a caller whose highest role on the project is <code>PROJECT_EXECUTOR</code>
-or <code>PROJECT_USER</code>. Use a <code>field_mask</code> without <code>asterisk_configs</code> where
-the password is not needed.</p>
-<p>Events: every change emits the matching <code>VtsiEvent</code> of the project
-(<code>VTSI_EVENT_VTSI_PROJECT_UPDATED</code>, <code>_DEPLOYED</code>, <code>_DEPLOY_FAILED</code>,
-<code>_UNDEPLOYED</code>, <code>_UNDEPLOY_FAILED</code>, <code>_DELETED</code>) and, for every change
-of <code>vtsi_project_status</code>, <code>VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED</code>. A request
-with <code>validate_only</code> emits nothing.</p>
+ONDEWO VTSI API
+
+Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a <code>DEPLOYED</code> project to place or take calls.
+
+Errors are reported as gRPC status codes. The <code>error_message</code> fields of the responses are never set, neither on success nor on failure (they predate the status codes and are kept for wire compatibility): <code>INVALID_ARGUMENT</code> for a malformed name, an unknown <code>update_mask</code> or <code>field_mask</code> path, a malformed <code>page_token</code> or an out-of-range value (each naming the field); <code>NOT_FOUND</code> for an unknown project; <code>ALREADY_EXISTS</code> when <code>CreateVtsiProject</code> names a project that exists; <code>FAILED_PRECONDITION</code> when the project is in a status that does not allow the operation (each RPC names its cases); <code>ABORTED</code> when another create, update, deploy, undeploy or delete of the same project held it for longer than the server waits (about 30 seconds), in which case nothing was changed and the request can be retried; <code>UNAVAILABLE</code> when the docker daemon or the database cannot be reached.
+
+Authorization (only when the server enforces it, i.e. <code>ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED</code> and <code>ONDEWO_VTSI_AUTH_REQUIRED</code> are both true): a caller without a credential is <code>UNAUTHENTICATED</code> whatever it sent. A caller needs a server role (<code>SERVER_ADMIN</code>, <code>SERVER_MANAGER</code> or <code>SERVER_USER</code>), else every RPC is <code>PERMISSION_DENIED</code>. The project roles are derived from the caller&apos;s roles on the project&apos;s <code>nlu_agent_names</code>: <code>CreateVtsiProject</code>, <code>GetVtsiProject</code>, <code>UpdateVtsiProject</code>, <code>DeleteVtsiProject</code>, <code>DeployVtsiProject</code> and <code>UndeployVtsiProject</code> require <code>PROJECT_DEVELOPER</code> or higher (<code>PROJECT_ADMIN</code>); <code>ListVtsiProjects</code> is open to every project role and returns only the projects the caller holds a role on. <code>SERVER_ADMIN</code> passes every project check. With enforcement on, a well-formed request naming a project the caller holds no role on, an unknown project included, is answered <code>PERMISSION_DENIED</code> rather than <code>NOT_FOUND</code>, so the answer does not reveal whether the project exists; <code>NOT_FOUND</code> is then reserved to <code>SERVER_ADMIN</code>. With enforcement off (the default) every request is served and only logged.
+
+<b>Credentials.</b> <code>AsteriskConfigsVariables.sip_trunk_password</code> is stored and returned as sent (it is not write-only): <code>GetVtsiProject</code>, <code>CreateVtsiProject</code>, <code>UpdateVtsiProject</code> and <code>ListVtsiProjects</code> return it to every caller allowed to call them with a view that populates <code>asterisk_configs</code>. With enforcement on, <code>ListVtsiProjects</code> withholds the whole <code>asterisk_configs</code> (and every other configuration field) from a caller whose highest role on the project is <code>PROJECT_EXECUTOR</code> or <code>PROJECT_USER</code>. Use a <code>field_mask</code> without <code>asterisk_configs</code> where the password is not needed.
+
+Events: every change emits the matching <code>VtsiEvent</code> of the project (<code>VTSI_EVENT_VTSI_PROJECT_UPDATED</code>, <code>_DEPLOYED</code>, <code>_DEPLOY_FAILED</code>, <code>_UNDEPLOYED</code>, <code>_UNDEPLOY_FAILED</code>, <code>_DELETED</code>) and, for every change of <code>vtsi_project_status</code>, <code>VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED</code>. A request with <code>validate_only</code> emits nothing.
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
 | CreateVtsiProject | [CreateVtsiProjectRequest](#ondewo.vtsi.CreateVtsiProjectRequest) | [CreateVtsiProjectResponse](#ondewo.vtsi.CreateVtsiProjectResponse) | <p>Creates a VTSI project with its configuration. The project is created <code>UNDEPLOYED</code>; nothing is started. <code>max_callers</code> caller and <code>max_listeners</code> listener SIP accounts are provisioned for it and an Asterisk port is assigned when none was given.</p> <p>With <code>validate_only</code> every check of a real create runs (authorization included) and nothing is written, reserved or emitted; the would-be project is returned.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for an empty or over-long (more than 256 characters) <code>display_name</code>, a negative <code>max_callers</code> or <code>max_listeners</code>, a port outside 0..65535, <code>asterisk_port</code> and <code>asterisk_configs.asterisk_port</code> both set and different, a malformed <code>name</code>, an invalid <code>asterisk_configs</code> (each naming the field); <code>ALREADY_EXISTS</code> when <code>vtsi_project.name</code> names an existing project (also when two creates of the same name race); <code>ABORTED</code>, <code>UNAUTHENTICATED</code>, <code>PERMISSION_DENIED</code> as in the service description.</p> <p>Authorization: <code>PROJECT_DEVELOPER</code> or higher on EVERY agent of <code>nlu_agent_names</code>; a project with no agent can only be created by <code>SERVER_ADMIN</code>.</p> <p>Idempotency: none. A retry after a lost response creates a second project unless <code>vtsi_project.name</code> is set, in which case the retry is answered <code>ALREADY_EXISTS</code>.</p> |
 | GetVtsiProject | [GetVtsiProjectRequest](#ondewo.vtsi.GetVtsiProjectRequest) | [VtsiProject](#ondewo.vtsi.VtsiProject) | <p>Returns a VTSI project with its configuration.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for an empty or malformed <code>name</code> or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project; <code>UNAUTHENTICATED</code>, <code>PERMISSION_DENIED</code> as in the service description.</p> <p>Authorization: <code>PROJECT_DEVELOPER</code> or higher on the project.</p> |
-| UpdateVtsiProject | [UpdateVtsiProjectRequest](#ondewo.vtsi.UpdateVtsiProjectRequest) | [UpdateVtsiProjectResponse](#ondewo.vtsi.UpdateVtsiProjectResponse) | <p>Updates a VTSI project: the fields named in <code>update_mask</code>, or, with no mask, the fields <code>vtsi_project</code> sets (see <code>UpdateVtsiProjectRequest.update_mask</code>).</p> <p>An update of an <code>UNDEPLOYED</code> project only writes it. An update of a <code>DEPLOYED</code> project is applied to the running Asterisk by the cheapest path that applies every change, chosen by the server: <code>display_name</code>, <code>nlu_agent_names</code> and <code>transfer_phone_number_allowlist</code> touch no Asterisk; a configuration change that Asterisk measurably applies on a reload is reloaded in place and keeps every call; every other change is a RESTART of the Asterisk container or a REDEPLOY of the project (a changed <code>max_callers</code>, <code>max_listeners</code>, Asterisk port, <code>asterisk_version</code> or managed account), and ENDS EVERY CALL of the project: a redeploy undeploys and deploys the project and recycles its listeners and pooled callers. Use <code>validate_only</code> to check an update first.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for an empty or malformed <code>vtsi_project.name</code>, an unknown <code>update_mask</code> path (also the prefixed form <code>vtsi_project.x</code>), a mask that clears the configuration source (<code>asterisk_configs</code> with no arm set), an out-of-range value (as on create) or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project; <code>FAILED_PRECONDITION</code> while the project is <code>DELETING</code>; <code>ABORTED</code> when another lifecycle operation of the project held it too long or the project changed concurrently, nothing being written; <code>UNAUTHENTICATED</code>, <code>PERMISSION_DENIED</code> as in the service description. When a deployed project&apos;s Asterisk cannot be reloaded, restarted or redeployed the RPC fails (<code>INTERNAL</code> or <code>UNAVAILABLE</code>) and the project is left as the failure left it (see <code>status_message</code>).</p> <p>Authorization: <code>PROJECT_DEVELOPER</code> or higher on the project and on every agent of the stored AND of the resulting <code>nlu_agent_names</code> (removing an agent needs the same role as adding it).</p> <p>Idempotency: an update is a set of absolute values, so a retry with the same request converges to the same project (a redeploying update ends the calls of the retry&apos;s moment too).</p> |
+| UpdateVtsiProject | [UpdateVtsiProjectRequest](#ondewo.vtsi.UpdateVtsiProjectRequest) | [UpdateVtsiProjectResponse](#ondewo.vtsi.UpdateVtsiProjectResponse) | <p>Updates a VTSI project: the fields named in <code>update_mask</code>, or, with no mask, the fields <code>vtsi_project</code> sets (see <code>UpdateVtsiProjectRequest.update_mask</code>).</p> <p>An update of an <code>UNDEPLOYED</code> project only writes it. An update of a <code>DEPLOYED</code> project is applied to the running Asterisk by the cheapest path that applies every change, chosen by the server: <code>display_name</code>, <code>nlu_agent_names</code> and <code>transfer_phone_number_allowlist</code>, <code>warm_transfer_defaults</code> and <code>transfer_target_directory</code> touch no Asterisk; <code>ivr_menus_enabled</code> only rewrites the inbound routes in the running Asterisk&apos;s database and keeps every call; a configuration change that Asterisk measurably applies on a reload is reloaded in place and keeps every call; every other change is a RESTART of the Asterisk container or a REDEPLOY of the project (a changed <code>max_callers</code>, <code>max_listeners</code>, Asterisk port, <code>asterisk_version</code> or managed account), and ENDS EVERY CALL of the project: a redeploy undeploys and deploys the project and recycles its listeners and pooled callers. Use <code>validate_only</code> to check an update first.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for an empty or malformed <code>vtsi_project.name</code>, an unknown <code>update_mask</code> path (also the prefixed form <code>vtsi_project.x</code>), a mask that clears the configuration source (<code>asterisk_configs</code> with no arm set), an out-of-range value (as on create) or an unknown <code>field_mask</code> path; <code>NOT_FOUND</code> for an unknown project; <code>FAILED_PRECONDITION</code> while the project is <code>DELETING</code>; <code>ABORTED</code> when another lifecycle operation of the project held it too long or the project changed concurrently, nothing being written; <code>UNAUTHENTICATED</code>, <code>PERMISSION_DENIED</code> as in the service description. When a deployed project&apos;s Asterisk cannot be reloaded, restarted or redeployed the RPC fails (<code>INTERNAL</code> or <code>UNAVAILABLE</code>) and the project is left as the failure left it (see <code>status_message</code>).</p> <p>Authorization: <code>PROJECT_DEVELOPER</code> or higher on the project and on every agent of the stored AND of the resulting <code>nlu_agent_names</code> (removing an agent needs the same role as adding it).</p> <p>Idempotency: an update is a set of absolute values, so a retry with the same request converges to the same project (a redeploying update ends the calls of the retry&apos;s moment too).</p> |
 | DeleteVtsiProject | [DeleteVtsiProjectRequest](#ondewo.vtsi.DeleteVtsiProjectRequest) | [DeleteVtsiProjectResponse](#ondewo.vtsi.DeleteVtsiProjectResponse) | <p>Deletes a VTSI project and its configuration. A project that is deployed, deploying, undeploying or <code>DEPLOY_FAILED</code> is UNDEPLOYED FIRST, automatically, exactly as by <code>UndeployVtsiProject</code>: every call of the project ends and its listeners, callers and Asterisk container are removed. The undeploy is best effort: a failing teardown is logged and the deletion goes on. The project then moves to <code>DELETING</code>, its stored configuration is removed and the project no longer exists (<code>DELETED</code> is never returned: a deleted project is <code>NOT_FOUND</code>). Deletion is permanent.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for an empty or malformed <code>name</code>; <code>NOT_FOUND</code> for an unknown project, also for a retry of a deletion that succeeded (the RPC is not idempotent); <code>ABORTED</code>, <code>UNAUTHENTICATED</code>, <code>PERMISSION_DENIED</code> as in the service description.</p> <p>Authorization: <code>PROJECT_DEVELOPER</code> or higher on the project.</p> <p>Events: <code>VTSI_EVENT_VTSI_PROJECT_UNDEPLOYED</code> when it had to undeploy, then <code>VTSI_EVENT_VTSI_PROJECT_DELETED</code>, the last event of the project.</p> |
 | DeployVtsiProject | [DeployVtsiProjectRequest](#ondewo.vtsi.DeployVtsiProjectRequest) | [DeployVtsiProjectResponse](#ondewo.vtsi.DeployVtsiProjectResponse) | <p>Deploys a VTSI project: starts its Asterisk container with the stored configuration and waits until the container runs. SYNCHRONOUS: the RPC returns when the project is <code>DEPLOYED</code> or the deployment failed. The status moves <code>UNDEPLOYED</code> (or <code>DEPLOY_FAILED</code>) &gt; <code>DEPLOYING</code> &gt; <code>DEPLOYED</code>; on failure the half-started container is removed, the status becomes <code>DEPLOY_FAILED</code> with the reason in <code>status_message</code>, and the RPC fails. The server waits about 30 seconds for the container to run, plus the docker API timeout of each docker call (<code>ONDEWO_VTSI_DOCKER_API_TIMEOUT_S</code>, default 90 seconds); a client deadline of at least 3 minutes is recommended. Deploying applies the project&apos;s softphone accounts to the new Asterisk. No caller or listener is started: start them with the <code>Calls</code> service.</p> <p>Idempotent: deploying a <code>DEPLOYED</code> project changes nothing and succeeds (nothing is restarted); a deploy that arrives while another deploy of the project runs waits for it and then finds the project <code>DEPLOYED</code>.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for an empty or malformed <code>name</code>; <code>NOT_FOUND</code> for an unknown project; <code>FAILED_PRECONDITION</code> while the project is <code>DELETING</code>, or <code>DEPLOYING</code> / <code>UNDEPLOYING</code> after the operation that set the status was interrupted (undeploy the project first); <code>INTERNAL</code> or <code>UNAVAILABLE</code> when the deployment failed (the project is then <code>DEPLOY_FAILED</code>); <code>ABORTED</code>, <code>UNAUTHENTICATED</code>, <code>PERMISSION_DENIED</code> as in the service description.</p> <p>Authorization: <code>PROJECT_DEVELOPER</code> or higher on the project.</p> <p>Events: <code>VTSI_EVENT_VTSI_PROJECT_DEPLOYED</code> or <code>VTSI_EVENT_VTSI_PROJECT_DEPLOY_FAILED</code>, and <code>VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED</code> per status change.</p> |
 | UndeployVtsiProject | [UndeployVtsiProjectRequest](#ondewo.vtsi.UndeployVtsiProjectRequest) | [UndeployVtsiProjectResponse](#ondewo.vtsi.UndeployVtsiProjectResponse) | <p>Undeploys a VTSI project. SYNCHRONOUS: the status moves to <code>UNDEPLOYING</code>, EVERY CALL of the project is ended (callers and listeners alike, campaign calls included), the listeners and the pooled callers are undeployed, the Asterisk container is removed, and the status becomes <code>UNDEPLOYED</code>. The registrations of the project&apos;s softphone accounts end with the container; the accounts themselves are kept and are applied again on the next deploy. The stored configuration, callers, listeners and campaigns are kept. A failed undeploy restores the previous status (or <code>UNDEPLOYED</code> when the container is already gone) and fails the RPC.</p> <p>Idempotent: undeploying an <code>UNDEPLOYED</code> project changes nothing and succeeds. Undeploying a <code>DEPLOY_FAILED</code> project removes what the failed deployment left and makes it <code>UNDEPLOYED</code>.</p> <p>Errors: <code>INVALID_ARGUMENT</code> for an empty or malformed <code>name</code>; <code>NOT_FOUND</code> for an unknown project; <code>FAILED_PRECONDITION</code> while the project is <code>DELETING</code>; <code>INTERNAL</code> or <code>UNAVAILABLE</code> when the teardown failed; <code>ABORTED</code>, <code>UNAUTHENTICATED</code>, <code>PERMISSION_DENIED</code> as in the service description.</p> <p>Authorization: <code>PROJECT_DEVELOPER</code> or higher on the project.</p> <p>Events: <code>VTSI_EVENT_VTSI_PROJECT_UNDEPLOYED</code> or <code>VTSI_EVENT_VTSI_PROJECT_UNDEPLOY_FAILED</code>, and <code>VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED</code> per status change.</p> |
@@ -26725,8 +29255,7 @@ with <code>validate_only</code> emits nothing.</p>
 <a name="ondewo.vtsi.CreateSoftphoneAccountRequest"></a>
 
 ### CreateSoftphoneAccountRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Softphones.CreateSoftphoneAccount">Softphones.CreateSoftphoneAccount</a>.
+The request message for <a href="index.html#ondewo.vtsi.Softphones.CreateSoftphoneAccount">Softphones.CreateSoftphoneAccount</a>.
 
 
 | Field | Type | Label | Description |
@@ -26743,8 +29272,7 @@ The request message for
 <a name="ondewo.vtsi.CreateSoftphoneAccountResponse"></a>
 
 ### CreateSoftphoneAccountResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Softphones.CreateSoftphoneAccount">Softphones.CreateSoftphoneAccount</a>.
+The response message for <a href="index.html#ondewo.vtsi.Softphones.CreateSoftphoneAccount">Softphones.CreateSoftphoneAccount</a>.
 
 
 | Field | Type | Label | Description |
@@ -26760,8 +29288,7 @@ The response message for
 <a name="ondewo.vtsi.DeleteSoftphoneAccountRequest"></a>
 
 ### DeleteSoftphoneAccountRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Softphones.DeleteSoftphoneAccount">Softphones.DeleteSoftphoneAccount</a>.
+The request message for <a href="index.html#ondewo.vtsi.Softphones.DeleteSoftphoneAccount">Softphones.DeleteSoftphoneAccount</a>.
 
 
 | Field | Type | Label | Description |
@@ -26776,8 +29303,7 @@ The request message for
 <a name="ondewo.vtsi.DeleteSoftphoneAccountResponse"></a>
 
 ### DeleteSoftphoneAccountResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Softphones.DeleteSoftphoneAccount">Softphones.DeleteSoftphoneAccount</a>.
+The response message for <a href="index.html#ondewo.vtsi.Softphones.DeleteSoftphoneAccount">Softphones.DeleteSoftphoneAccount</a>.
 
 
 | Field | Type | Label | Description |
@@ -26793,8 +29319,7 @@ The response message for
 <a name="ondewo.vtsi.GetSoftphoneAccountRequest"></a>
 
 ### GetSoftphoneAccountRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneAccount">Softphones.GetSoftphoneAccount</a>.
+The request message for <a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneAccount">Softphones.GetSoftphoneAccount</a>.
 
 
 | Field | Type | Label | Description |
@@ -26810,8 +29335,7 @@ The request message for
 <a name="ondewo.vtsi.GetSoftphoneCertificateRequest"></a>
 
 ### GetSoftphoneCertificateRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneCertificate">Softphones.GetSoftphoneCertificate</a>.
+The request message for <a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneCertificate">Softphones.GetSoftphoneCertificate</a>.
 
 
 | Field | Type | Label | Description |
@@ -26827,8 +29351,7 @@ The request message for
 <a name="ondewo.vtsi.GetSoftphoneProvisioningRequest"></a>
 
 ### GetSoftphoneProvisioningRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneProvisioning">Softphones.GetSoftphoneProvisioning</a>.
+The request message for <a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneProvisioning">Softphones.GetSoftphoneProvisioning</a>.
 
 
 | Field | Type | Label | Description |
@@ -26843,8 +29366,7 @@ The request message for
 <a name="ondewo.vtsi.GetSoftphoneRegistrationRequest"></a>
 
 ### GetSoftphoneRegistrationRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneRegistration">Softphones.GetSoftphoneRegistration</a>.
+The request message for <a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneRegistration">Softphones.GetSoftphoneRegistration</a>.
 
 
 | Field | Type | Label | Description |
@@ -26860,8 +29382,7 @@ The request message for
 <a name="ondewo.vtsi.ListSoftphoneAccountsRequest"></a>
 
 ### ListSoftphoneAccountsRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneAccounts">Softphones.ListSoftphoneAccounts</a>.
+The request message for <a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneAccounts">Softphones.ListSoftphoneAccounts</a>.
 
 
 | Field | Type | Label | Description |
@@ -26881,8 +29402,7 @@ The request message for
 <a name="ondewo.vtsi.ListSoftphoneAccountsResponse"></a>
 
 ### ListSoftphoneAccountsResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneAccounts">Softphones.ListSoftphoneAccounts</a>.
+The response message for <a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneAccounts">Softphones.ListSoftphoneAccounts</a>.
 
 
 | Field | Type | Label | Description |
@@ -26898,8 +29418,7 @@ The response message for
 <a name="ondewo.vtsi.ListSoftphoneCertificatesRequest"></a>
 
 ### ListSoftphoneCertificatesRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneCertificates">Softphones.ListSoftphoneCertificates</a>.
+The request message for <a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneCertificates">Softphones.ListSoftphoneCertificates</a>.
 
 
 | Field | Type | Label | Description |
@@ -26919,8 +29438,7 @@ The request message for
 <a name="ondewo.vtsi.ListSoftphoneCertificatesResponse"></a>
 
 ### ListSoftphoneCertificatesResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneCertificates">Softphones.ListSoftphoneCertificates</a>.
+The response message for <a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneCertificates">Softphones.ListSoftphoneCertificates</a>.
 
 
 | Field | Type | Label | Description |
@@ -26936,8 +29454,7 @@ The response message for
 <a name="ondewo.vtsi.RevokeSoftphoneCertificateRequest"></a>
 
 ### RevokeSoftphoneCertificateRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Softphones.RevokeSoftphoneCertificate">Softphones.RevokeSoftphoneCertificate</a>.
+The request message for <a href="index.html#ondewo.vtsi.Softphones.RevokeSoftphoneCertificate">Softphones.RevokeSoftphoneCertificate</a>.
 
 
 | Field | Type | Label | Description |
@@ -26953,10 +29470,7 @@ The request message for
 <a name="ondewo.vtsi.RotateSoftphoneCredentialsRequest"></a>
 
 ### RotateSoftphoneCredentialsRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Softphones.RotateSoftphoneCredentials">Softphones.RotateSoftphoneCredentials</a>.
-At least one of <code>rotate_sip_password</code> and <code>rotate_certificate</code> must be
-<code>true</code>.
+The request message for <a href="index.html#ondewo.vtsi.Softphones.RotateSoftphoneCredentials">Softphones.RotateSoftphoneCredentials</a>. At least one of <code>rotate_sip_password</code> and <code>rotate_certificate</code> must be <code>true</code>.
 
 
 | Field | Type | Label | Description |
@@ -26973,8 +29487,7 @@ At least one of <code>rotate_sip_password</code> and <code>rotate_certificate</c
 <a name="ondewo.vtsi.RotateSoftphoneCredentialsResponse"></a>
 
 ### RotateSoftphoneCredentialsResponse
-The response message for
-<a href="index.html#ondewo.vtsi.Softphones.RotateSoftphoneCredentials">Softphones.RotateSoftphoneCredentials</a>.
+The response message for <a href="index.html#ondewo.vtsi.Softphones.RotateSoftphoneCredentials">Softphones.RotateSoftphoneCredentials</a>.
 
 
 | Field | Type | Label | Description |
@@ -26990,8 +29503,7 @@ The response message for
 <a name="ondewo.vtsi.SoftphoneAccount"></a>
 
 ### SoftphoneAccount
-A SIP account on a VTSI project&apos;s Asterisk for a human using a softphone. Never carries a
-secret.
+A SIP account on a VTSI project&apos;s Asterisk for a human using a softphone. Never carries a secret.
 
 
 | Field | Type | Label | Description |
@@ -27017,6 +29529,7 @@ secret.
 | locked | [bool](#bool) |  | Output only. Whether the account is LOCKED: <code>RevokeSoftphoneCertificate</code> revoked its ACTIVE certificate, so the account is removed from the Asterisk and cannot register or call until <code>RotateSoftphoneCredentials</code> unlocks it. Independent of <code>enabled</code>: an account is usable only when it is enabled AND not locked. |
 | locked_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Output only. When the account was locked. Unset when it is not locked (also for an account locked by a server older than 9.1.0 whose lock time is not known). |
 | locked_reason | [string](#string) |  | Output only. Why the account was locked: the <code>reason</code> given to the <code>RevokeSoftphoneCertificate</code> that locked it (empty when none was given or the account is not locked). |
+| description | [string](#string) |  | The person or role behind the account, e.g. <code>Buchhaltung, Rechnungsfragen</code>: the context a warm intro&apos;s briefing gives the target when the call is transferred to this account (see <code>WarmTransferConfig.callee_description</code>). At most 512 characters. Updatable. |
 
 
 
@@ -27042,9 +29555,7 @@ secret.
 <a name="ondewo.vtsi.SoftphoneAccountFilter"></a>
 
 ### SoftphoneAccountFilter
-Narrows a softphone account listing. Every field is optional; an unset field or an empty repeated
-field or map means &quot;do not filter on this&quot;. Fields are combined with AND; the values within
-one repeated field are combined with OR; the entries of <code>labels</code> are combined with AND.
+Narrows a softphone account listing. Every field is optional; an unset field or an empty repeated field or map means &quot;do not filter on this&quot;. Fields are combined with AND; the values within one repeated field are combined with OR; the entries of <code>labels</code> are combined with AND.
 
 
 | Field | Type | Label | Description |
@@ -27098,9 +29609,7 @@ Sorting of a softphone account listing.
 <a name="ondewo.vtsi.SoftphoneCertificate"></a>
 
 ### SoftphoneCertificate
-A client certificate issued to a softphone account by the project&apos;s SOFTPHONE certificate
-authority. Carries public material only: the private key exists solely inside the PKCS#12 bundle that
-was returned once when the certificate was issued. Every field is output only.
+A client certificate issued to a softphone account by the project&apos;s SOFTPHONE certificate authority. Carries public material only: the private key exists solely inside the PKCS#12 bundle that was returned once when the certificate was issued. Every field is output only.
 
 
 | Field | Type | Label | Description |
@@ -27131,8 +29640,7 @@ was returned once when the certificate was issued. Every field is output only.
 <a name="ondewo.vtsi.SoftphoneCertificateFilter"></a>
 
 ### SoftphoneCertificateFilter
-Narrows a softphone certificate listing. Combined like
-<a href="index.html#ondewo.vtsi.SoftphoneAccountFilter">SoftphoneAccountFilter</a>.
+Narrows a softphone certificate listing. Combined like <a href="index.html#ondewo.vtsi.SoftphoneAccountFilter">SoftphoneAccountFilter</a>.
 
 
 | Field | Type | Label | Description |
@@ -27169,10 +29677,7 @@ One registered contact (device) of a softphone account.
 <a name="ondewo.vtsi.SoftphoneCredentials"></a>
 
 ### SoftphoneCredentials
-ONE-TIME secrets of a softphone account, returned only by <code>CreateSoftphoneAccount</code> and
-<code>RotateSoftphoneCredentials</code>. VTSI keeps no copy of the private key or of
-<code>pkcs12_password</code> and cannot return them again: store them now, or rotate later. Never log
-this message.
+ONE-TIME secrets of a softphone account, returned only by <code>CreateSoftphoneAccount</code> and <code>RotateSoftphoneCredentials</code>. VTSI keeps no copy of the private key or of <code>pkcs12_password</code> and cannot return them again: store them now, or rotate later. Never log this message.
 
 
 | Field | Type | Label | Description |
@@ -27190,8 +29695,7 @@ this message.
 <a name="ondewo.vtsi.SoftphoneProvisioning"></a>
 
 ### SoftphoneProvisioning
-Everything needed to configure a softphone for one account, except the secrets. Every field is output
-only.
+Everything needed to configure a softphone for one account, except the secrets. Every field is output only.
 
 
 | Field | Type | Label | Description |
@@ -27225,8 +29729,7 @@ only.
 <a name="ondewo.vtsi.SoftphoneRegistration"></a>
 
 ### SoftphoneRegistration
-The live registrations of one softphone account on its project&apos;s Asterisk. Every field is output
-only. Never carries a secret.
+The live registrations of one softphone account on its project&apos;s Asterisk. Every field is output only. Never carries a secret.
 
 
 | Field | Type | Label | Description |
@@ -27243,14 +29746,13 @@ only. Never carries a secret.
 <a name="ondewo.vtsi.UpdateSoftphoneAccountRequest"></a>
 
 ### UpdateSoftphoneAccountRequest
-The request message for
-<a href="index.html#ondewo.vtsi.Softphones.UpdateSoftphoneAccount">Softphones.UpdateSoftphoneAccount</a>.
+The request message for <a href="index.html#ondewo.vtsi.Softphones.UpdateSoftphoneAccount">Softphones.UpdateSoftphoneAccount</a>.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | softphone_account | [SoftphoneAccount](#ondewo.vtsi.SoftphoneAccount) |  | The account to update, identified by <code>softphone_account.name</code>, carrying the new values of the fields named in <code>update_mask</code>. |
-| update_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Required. The fields to update. Paths are field paths within <code>softphone_account</code> WITHOUT a <code>softphone_account.</code> prefix. Updatable paths: <code>display_name</code>, <code>transport_security</code>, <code>enabled</code>, <code>max_contacts</code>, <code>labels</code>, <code>allowed_destinations</code>. Semantics: <ul> <li>Mask unset or empty: rejected with <code>INVALID_ARGUMENT</code>. There is no implicit &quot;update everything sent&quot;.</li> <li>Path in the mask: the field is written with the value sent; a value that is not set is written as the field&apos;s create default (<code>enabled</code> unset writes <code>true</code>, <code>max_contacts</code> 0 writes the server default, an empty <code>labels</code> or <code>allowed_destinations</code> clears them).</li> <li>Path absent from the mask: the field is left untouched, whether or not a value was sent.</li> <li>Unknown, output-only or immutable path (<code>name</code>, <code>sip_username</code>, the certificate and audit fields): rejected with <code>INVALID_ARGUMENT</code> naming the path, never ignored.</li> </ul> |
+| update_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Required. The fields to update. Paths are field paths within <code>softphone_account</code> WITHOUT a <code>softphone_account.</code> prefix. Updatable paths: <code>display_name</code>, <code>transport_security</code>, <code>enabled</code>, <code>max_contacts</code>, <code>labels</code>, <code>allowed_destinations</code>, <code>description</code>. Semantics: <ul> <li>Mask unset or empty: rejected with <code>INVALID_ARGUMENT</code>. There is no implicit &quot;update everything sent&quot;.</li> <li>Path in the mask: the field is written with the value sent; a value that is not set is written as the field&apos;s create default (<code>enabled</code> unset writes <code>true</code>, <code>max_contacts</code> 0 writes the server default, an empty <code>labels</code> or <code>allowed_destinations</code> clears them).</li> <li>Path absent from the mask: the field is left untouched, whether or not a value was sent.</li> <li>Unknown, output-only or immutable path (<code>name</code>, <code>sip_username</code>, the certificate and audit fields): rejected with <code>INVALID_ARGUMENT</code> naming the path, never ignored.</li> </ul> |
 
 
 
@@ -27292,8 +29794,7 @@ Lifecycle status of a softphone client certificate.
 <a name="ondewo.vtsi.SoftphoneContactStatus"></a>
 
 ### SoftphoneContactStatus
-Reachability of one registered contact of a softphone account, as the project&apos;s Asterisk
-qualifies it (SIP <code>OPTIONS</code>).
+Reachability of one registered contact of a softphone account, as the project&apos;s Asterisk qualifies it (SIP <code>OPTIONS</code>).
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -27320,10 +29821,7 @@ Media encryption a softphone must use.
 <a name="ondewo.vtsi.SoftphoneTransportSecurity"></a>
 
 ### SoftphoneTransportSecurity
-How a softphone account secures its SIP signalling to the project&apos;s Asterisk. Both modes use TLS
-for signalling, SRTP for media and SIP digest authentication with the account&apos;s own credentials;
-they differ in which TLS port the softphone connects to and whether it must present a client
-certificate.
+How a softphone account secures its SIP signalling to the project&apos;s Asterisk. Both modes use TLS for signalling, SRTP for media and SIP digest authentication with the account&apos;s own credentials; they differ in which TLS port the softphone connects to and whether it must present a client certificate.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -27340,37 +29838,19 @@ certificate.
 <a name="ondewo.vtsi.Softphones"></a>
 
 ### Softphones
-<p>ONDEWO VTSI API</p>
-<p>Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&apos;s Asterisk that
-a human uses from a softphone such as Zoiper, to call into the project&apos;s listeners or to be reached
-by the project.</p>
-<p>A softphone account is NEVER one of the <code>ondewo000N</code> accounts the per-call ondewo-sip
-containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for
-<code>SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE</code>, its own client certificate issued by the
-project&apos;s SOFTPHONE certificate authority.</p>
-<p><b>Secrets are handed out exactly once.</b> The SIP password and the password-protected PKCS#12
-bundle carrying the client private key appear only in the responses of
-<code>CreateSoftphoneAccount</code> and <code>RotateSoftphoneCredentials</code>. VTSI keeps no copy of
-the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk
-needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is
-recovered by rotating it.</p>
-<p>Errors are reported as gRPC status codes, not as <code>error_message</code> fields:
-<code>INVALID_ARGUMENT</code> for a malformed name, filter, field mask or value;
-<code>NOT_FOUND</code> for an unknown project, account or certificate;
-<code>ALREADY_EXISTS</code> for a <code>sip_username</code> already taken in the project;
-<code>FAILED_PRECONDITION</code> when the project or the account is in a state that does not allow the
-operation (each RPC names its cases); <code>ABORTED</code> when a concurrent change to the same account
-won, in which case nothing was stored and the request can be retried.</p>
-<p><b>A change that reduces access is enforced before it is acknowledged.</b> When
-<code>UpdateSoftphoneAccount</code>, <code>DeleteSoftphoneAccount</code> or
-<code>RevokeSoftphoneCertificate</code> is stored but the running Asterisk of a deployed project could
-not be updated, the RPC fails with <code>FAILED_PRECONDITION</code>; the stored change is applied by
-the next successful change or deployment. <code>CreateSoftphoneAccount</code> and
-<code>RotateSoftphoneCredentials</code> return their one-time secrets even then.</p>
-<p>Authorization (only when the server enforces it, see the <code>Projects</code> service): a caller
-without a credential is <code>UNAUTHENTICATED</code>; every RPC of this service requires
-<code>PROJECT_DEVELOPER</code> or higher on the account&apos;s project, otherwise
-<code>PERMISSION_DENIED</code>, also for an unknown project.</p>
+ONDEWO VTSI API
+
+Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&apos;s Asterisk that a human uses from a softphone such as Zoiper, to call into the project&apos;s listeners or to be reached by the project.
+
+A softphone account is NEVER one of the <code>ondewo000N</code> accounts the per-call ondewo-sip containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for <code>SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE</code>, its own client certificate issued by the project&apos;s SOFTPHONE certificate authority.
+
+<b>Secrets are handed out exactly once.</b> The SIP password and the password-protected PKCS#12 bundle carrying the client private key appear only in the responses of <code>CreateSoftphoneAccount</code> and <code>RotateSoftphoneCredentials</code>. VTSI keeps no copy of the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is recovered by rotating it.
+
+Errors are reported as gRPC status codes, not as <code>error_message</code> fields: <code>INVALID_ARGUMENT</code> for a malformed name, filter, field mask or value; <code>NOT_FOUND</code> for an unknown project, account or certificate; <code>ALREADY_EXISTS</code> for a <code>sip_username</code> already taken in the project; <code>FAILED_PRECONDITION</code> when the project or the account is in a state that does not allow the operation (each RPC names its cases); <code>ABORTED</code> when a concurrent change to the same account won, in which case nothing was stored and the request can be retried.
+
+<b>A change that reduces access is enforced before it is acknowledged.</b> When <code>UpdateSoftphoneAccount</code>, <code>DeleteSoftphoneAccount</code> or <code>RevokeSoftphoneCertificate</code> is stored but the running Asterisk of a deployed project could not be updated, the RPC fails with <code>FAILED_PRECONDITION</code>; the stored change is applied by the next successful change or deployment. <code>CreateSoftphoneAccount</code> and <code>RotateSoftphoneCredentials</code> return their one-time secrets even then.
+
+Authorization (only when the server enforces it, see the <code>Projects</code> service): a caller without a credential is <code>UNAUTHENTICATED</code>; every RPC of this service requires <code>PROJECT_DEVELOPER</code> or higher on the account&apos;s project, otherwise <code>PERMISSION_DENIED</code>, also for an unknown project.
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|

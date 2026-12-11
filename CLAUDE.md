@@ -162,6 +162,7 @@ runs it against fake client repositories. Invariants, each of which a past run v
   exit codes to 2); a marker only counts when the client exited 0.
 - **`preflight_all_clients` is a prerequisite** of the parallel release (`.NOTPARALLEL:` keeps the order
   under `-j`): one failing preflight stops the run before anything is released.
+- **Bounded parallelism:** `release_all_clients_after_preflight` feeds `CLIENTS` to `xargs -P $(RELEASE_JOBS) -I{} $(MAKE) release_client_job RELEASE_JOB_CLIENT={}` (`RELEASE_JOBS?=2`; `release_all_clients` checks it is a positive integer before the devops-accounts clone, and the release target checks again: `xargs -P 0` would mean unbounded; `RELEASE_JOBS=1` is sequential in `CLIENTS` order). `release_client_job` runs one `release_client` into `release_run_<client>.log`, writes `.client_status-<client>` and prints `START:`/`DONE:` lines; it **always exits 0**, because an exit code of 255 makes xargs stop starting the remaining clients. `scripts/release_client.sh` starts the client make without `MAKEFLAGS` and without every command-line variable, and no `ondewo-vtsi-client-*` Makefile uses `RELEASE_JOBS` or `RELEASE_JOB_CLIENT` (checked: none of the 11). `TestBoundedParallelism` in `scripts/test_release_driver.py` measures the maximum concurrency with a stub per client release: 1/2/11 at `RELEASE_JOBS=1/2/11`.
 - **A client without `release_preflight` / `release_verify` FAILS** with "client <x> lacks …"; never skip it.
 - **One devops-accounts clone per run**, in `mktemp -d`, never in a checkout, removed by an EXIT trap; each
   client gets a private copy as an ABSOLUTE path (clients run as `make -C <client>`, where a relative
@@ -224,10 +225,12 @@ with `{{p .Description}}`, which starts a new paragraph at every newline, so a d
 characters is published broken mid-sentence (field, enum-value and method comments are inserted raw and wrap
 freely). `make doc_rendering_check` enforces it (the `Proto field presence` workflow and `make release` run it),
 `make doc_rendering_fix` reflows; rules and the `&#10;` convention inside `<pre>`: `doc_rendering/README.md`.
-Both cover every `ondewo/*/*.proto`, the VENDORED `nlu`/`qa`/`s2t`/`t2s`/`sip` copies included, because all of
-them are published here. The upstream `ondewo-{nlu,s2t,t2s,sip}-api` repositories carry the same guard, so a
-re-vendor of a release that has it stays clean; one of an older release fails the check, and the fix is
-`make doc_rendering_fix` on the copy (comments only), never a move to an unreleased upstream version.
+Both cover `ondewo/vtsi/*.proto` ONLY. The VENDORED `nlu`/`qa`/`s2t`/`t2s`/`sip` copies stay byte-identical to
+their API submodule (`make vendored_protos_check`, a `make release` step; `doc_rendering/test_reflow_proto_docs.py`
+pins both): the clients generate their vendored modules from them, and ondewo-vtsi's byte-for-byte
+`test_vendored_protos_lockstep.py` compares those with the service clients'. 9.6.0 reflowed them (c86ad0d, comments
+only) and that guard failed against the released `ondewo-vtsi-client` 9.6.0; 9.6.1 re-vendors them verbatim. A
+wrapped description in a vendored copy is fixed upstream, never here.
 
 There is deliberately **no `uv` / `ruff` / `mypy` / `pytest` step to mirror**: the only Python in this repo are
 the two read-only checks (`presence/`, `doc_rendering/`), run by their own make targets, which is why
@@ -419,6 +422,17 @@ and `build_gh_release` refuses empty notes again.
 ```bash
 cat RELEASE.md | perl -ne 'print if /<the exact heading> <version>/../^\*{5}/' | wc -l   # must be > 0
 ```
+
+### Two client failures a green preflight does not catch (9.6.0)
+
+- **cpp builds and tests on the HOST**, and its `release_preflight` checks only docker, make, git and perl. The
+  unit tests need libcurl's headers (`find_package(CURL)`); after the host moved to Ubuntu 26.04 they were gone and
+  the release failed at `unit_test` with `Could NOT find CURL`, before anything was pushed. `sudo apt-get install
+  libcurl4-openssl-dev`, then `make release_cpp_client`.
+- **java can be refused by Maven Central for a reason no credential check sees**: `Publishing blocked: your
+  organization has reached its monthly release size limit` (the deployment is uploaded, then fails while
+  publishing). 9.5.2 and 9.6.0 both stopped there; nothing was tagged or pushed, so `make release_java_client`
+  after the reset (or a larger plan) is the whole recovery.
 
 ### Verify the three artefacts separately -- they fail independently
 

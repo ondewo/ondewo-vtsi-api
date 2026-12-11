@@ -23,6 +23,41 @@
 
 *****************
 
+## Release ONDEWO VTSI API 9.7.0
+
+### New Features
+
+* [[OND233-463]](https://ondewo.atlassian.net/browse/OND233-463) A campaign can carry conversation outcome
+  configurations: `Campaign.outcome_configurations = 24`, a list of `CampaignOutcomeConfiguration` (a unique
+  `display_name`, a `CampaignOutcomeAggregation` and exactly one `rule`: `specific_intents`, `regex_user_input`,
+  `regex_bot_answer`, `matched_parameter_value` or `llm_analysis`). The server stores and returns the list and never
+  evaluates it; a client (AIM) calculates each call's values from its NLU conversation.
+* Settable on `CreateCampaign` and `CampaignAssignment.new_campaign`, copied by `CloneCampaign`, updatable with the
+  `update_mask` path `outcome_configurations` (replaces the whole list; a path below it is rejected).
+  `ListCampaigns` returns it only when its `field_mask` names it; `StreamCampaignStatusResponse.campaigns` and the
+  `campaign` of the `Add*ToCampaign` responses leave it empty.
+* New messages `CampaignOutcomeConfiguration`, `CampaignOutcomeIntents`, `CampaignOutcomeIntent`,
+  `CampaignOutcomeRegex`, `CampaignOutcomeParameterValue` and `CampaignOutcomeLlmAnalysis`, and the enum
+  `CampaignOutcomeAggregation`. Additive: no existing field changes, and no new field is `optional`.
+
+*****************
+
+## Release ONDEWO VTSI API 9.6.1
+
+### Bug Fixes
+
+* Vendored protos byte-identical to the released service clients again: the vendored `ondewo/{nlu,qa,s2t,t2s,sip}`
+  copies are the verbatim `ondewo-nlu-api` 7.6.0, `ondewo-s2t-api` 7.6.0, `ondewo-t2s-api` 6.7.0 and
+  `ondewo-sip-api` 5.7.0 protos once more. 9.6.0 re-wrapped their descriptions (comments only, the descriptor set
+  is unchanged), which changed the docstrings of every client's vendored `*_pb2.pyi` / `*_pb2_grpc.py`, so the
+  Python client 9.6.0 no longer installs byte-identically over `ondewo-nlu-client`, `ondewo-s2t-client`,
+  `ondewo-t2s-client` and `ondewo-sip-client`. `make doc_rendering_fix` / `doc_rendering_check` cover
+  `ondewo/vtsi` only now, and `make release` runs the new `vendored_protos_check`, which fails unless every vendored
+  tree is byte-identical to its API submodule.
+* `ondewo/vtsi` is unchanged; only the Python client is released as 9.6.1.
+
+*****************
+
 ## Release ONDEWO VTSI API 9.6.0
 
 ### New Features
