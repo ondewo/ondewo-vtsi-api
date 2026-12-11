@@ -2,6 +2,27 @@
 
 *****************
 
+## Unreleased
+
+### New Features
+
+* [[OND235-255]](https://ondewo.atlassian.net/browse/OND235-255) Silero voice activity detection options per call:
+  the vendored `ondewo/s2t` tracks ondewo-s2t-api `e1b0b31cde9ff5be7c15d3a946ca83ff75c0a732` (branch
+  `feature/OND236-120-barge-in-cancel`, not tagged yet; was `tags/7.6.0`), whose
+  `TranscribeRequestConfig.voice_activity_detection` oneof has a second arm, `Silero silero = 13` (`threshold`,
+  `min_speech_duration_ms`, `min_silence_duration_ms`, `speech_pad_ms`; a set field overrides the pipeline value, an
+  unset one keeps it). `S2tVtsiConfig.s2t_transcribe_request_config` therefore carries silero options to a pipeline
+  whose voice activity detection is Silero (the native nemotron streaming pipelines). The copy also brings the rest
+  of that branch since 7.6.0 (e.g. `acoustic_model_lookahead`, `return_turn_decisions`, processing metrics). A
+  consumer that also installs `ondewo-s2t-client` must move it together with this API.
+* [[OND235-255]](https://ondewo.atlassian.net/browse/OND235-255) Documented: `TurnDetectionConfig.min_endpointing_delay_seconds`
+  also goes into a supplied `silero` block (`min_silence_duration_ms`, 1000 x the delay); the dictation
+  `s2t_slot_min_duration_off_seconds` is sent as `silero.min_silence_duration_ms` on a Silero pipeline, restored from
+  `s2t_slot_min_duration_off_restore_seconds`, the configuration's or the pipeline's own value. No field of this API
+  changes.
+
+*****************
+
 ## Release ONDEWO VTSI API 9.6.0
 
 ### New Features
