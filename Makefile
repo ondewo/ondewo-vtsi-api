@@ -17,13 +17,11 @@
 
 # MUST BE THE SAME AS API in Mayor and Minor Version Number
 # example: API 2.9.0 --> Client 2.9.X
-ONDEWO_VTSI_API_VERSION=9.7.0
+ONDEWO_VTSI_API_VERSION=9.8.0
 
-ONDEWO_NLU_API_GIT_BRANCH=tags/7.6.0
-# Development pin (OND235-255): ondewo-s2t-api e1b0b31 of feature/OND236-120-barge-in-cancel, the per-request silero
-# voice activity detection options (TranscribeRequestConfig.silero = 13); move to the s2t-api release tag at release.
-ONDEWO_S2T_API_GIT_BRANCH=e1b0b31cde9ff5be7c15d3a946ca83ff75c0a732
-ONDEWO_T2S_API_GIT_BRANCH=tags/6.7.0
+ONDEWO_NLU_API_GIT_BRANCH=tags/7.8.0
+ONDEWO_S2T_API_GIT_BRANCH=tags/7.8.0
+ONDEWO_T2S_API_GIT_BRANCH=tags/6.8.0
 ONDEWO_SIP_API_GIT_BRANCH=tags/5.7.0
 ONDEWO_NLU_DIR=ondewo-nlu-api
 ONDEWO_S2T_DIR=ondewo-s2t-api

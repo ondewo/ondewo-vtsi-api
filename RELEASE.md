@@ -2,24 +2,37 @@
 
 *****************
 
-## Unreleased
+## Release ONDEWO VTSI API 9.8.0
 
 ### New Features
 
 * [[OND235-255]](https://ondewo.atlassian.net/browse/OND235-255) Silero voice activity detection options per call:
-  the vendored `ondewo/s2t` tracks ondewo-s2t-api `e1b0b31cde9ff5be7c15d3a946ca83ff75c0a732` (branch
-  `feature/OND236-120-barge-in-cancel`, not tagged yet; was `tags/7.6.0`), whose
+  the vendored `ondewo/s2t` is `ondewo-s2t-api` 7.8.0 (was 7.6.0), whose
   `TranscribeRequestConfig.voice_activity_detection` oneof has a second arm, `Silero silero = 13` (`threshold`,
   `min_speech_duration_ms`, `min_silence_duration_ms`, `speech_pad_ms`; a set field overrides the pipeline value, an
   unset one keeps it). `S2tVtsiConfig.s2t_transcribe_request_config` therefore carries silero options to a pipeline
-  whose voice activity detection is Silero (the native nemotron streaming pipelines). The copy also brings the rest
-  of that branch since 7.6.0 (e.g. `acoustic_model_lookahead`, `return_turn_decisions`, processing metrics). A
-  consumer that also installs `ondewo-s2t-client` must move it together with this API.
+  whose voice activity detection is Silero (e.g. the native nemotron streaming pipelines).
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) The vendored `ondewo/s2t` also brings the other
+  additions of `ondewo-s2t-api` 7.7.0 and 7.8.0: turn decisions (`return_turn_decisions`), the per-request
+  `acoustic_model_lookahead`, language detection (`detected_language`), native nemotron streaming
+  (`NemotronStreaming`) and processing metrics (`return_processing_metrics`).
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) The vendored `ondewo/nlu` is `ondewo-nlu-api` 7.8.0
+  (was 7.6.0): `SessionStep.interruption` (`SessionStepInterruption`), the `HeardTextPrecision` values
+  `HEARD_TEXT_PRECISION_SENTENCE_ALIGNED` and `HEARD_TEXT_PRECISION_WORD_TIMED`, and
+  `CreateAgentRequest.skip_system_entities`.
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) The vendored `ondewo/t2s` is `ondewo-t2s-api` 6.8.0
+  (was 6.7.0): `StreamingSynthesizeResponse` reports which part of the request text its audio speaks
+  (`text_start_char`, `text_end_char`) and its `word_timings` (`WordTiming`).
 * [[OND235-255]](https://ondewo.atlassian.net/browse/OND235-255) Documented: `TurnDetectionConfig.min_endpointing_delay_seconds`
   also goes into a supplied `silero` block (`min_silence_duration_ms`, 1000 x the delay); the dictation
   `s2t_slot_min_duration_off_seconds` is sent as `silero.min_silence_duration_ms` on a Silero pipeline, restored from
-  `s2t_slot_min_duration_off_restore_seconds`, the configuration's or the pipeline's own value. No field of this API
-  changes.
+  `s2t_slot_min_duration_off_restore_seconds`, the configuration's or the pipeline's own value.
+
+### Backwards Compatibility
+
+No field of `ondewo/vtsi` changes, and the vendored protos only gain fields, messages, enum values and one oneof
+member. A consumer that also installs `ondewo-nlu-client`, `ondewo-s2t-client` or `ondewo-t2s-client` must move them to
+7.8.0, 7.8.0 and 6.8.0 together with this API, because both sides carry the same `ondewo/{nlu,s2t,t2s}` modules.
 
 *****************
 
