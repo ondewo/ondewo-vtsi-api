@@ -809,6 +809,7 @@
     - [SessionReview](#ondewo.nlu.SessionReview)
     - [SessionReviewStep](#ondewo.nlu.SessionReviewStep)
     - [SessionStep](#ondewo.nlu.SessionStep)
+    - [SessionStepInterruption](#ondewo.nlu.SessionStepInterruption)
     - [StreamingDetectIntentRequest](#ondewo.nlu.StreamingDetectIntentRequest)
     - [StreamingDetectIntentResponse](#ondewo.nlu.StreamingDetectIntentResponse)
     - [StreamingRecognitionResult](#ondewo.nlu.StreamingRecognitionResult)
@@ -837,6 +838,7 @@
     - [ResourceView](#ondewo.nlu.ResourceView)
     - [Session.View](#ondewo.nlu.Session.View)
     - [SessionReview.View](#ondewo.nlu.SessionReview.View)
+    - [SessionStepInterruptionPhase](#ondewo.nlu.SessionStepInterruptionPhase)
     - [StreamingRecognitionResult.MessageType](#ondewo.nlu.StreamingRecognitionResult.MessageType)
     - [TranscriptionType](#ondewo.nlu.TranscriptionType)
     - [TurnControlAckStatus](#ondewo.nlu.TurnControlAckStatus)
@@ -964,6 +966,7 @@
     - [ListS2tPipelinesRequest](#ondewo.s2t.ListS2tPipelinesRequest)
     - [ListS2tPipelinesResponse](#ondewo.s2t.ListS2tPipelinesResponse)
     - [Logging](#ondewo.s2t.Logging)
+    - [NemotronStreaming](#ondewo.s2t.NemotronStreaming)
     - [OpenaiLlmOptions](#ondewo.s2t.OpenaiLlmOptions)
     - [OpenaiLlmOptions.DefaultHeadersEntry](#ondewo.s2t.OpenaiLlmOptions.DefaultHeadersEntry)
     - [OpenaiLlmOptions.LogitBiasEntry](#ondewo.s2t.OpenaiLlmOptions.LogitBiasEntry)
@@ -971,6 +974,9 @@
     - [PostProcessing](#ondewo.s2t.PostProcessing)
     - [PostProcessingOptions](#ondewo.s2t.PostProcessingOptions)
     - [PostProcessors](#ondewo.s2t.PostProcessors)
+    - [ProcessingMetrics](#ondewo.s2t.ProcessingMetrics)
+    - [ProcessingStep](#ondewo.s2t.ProcessingStep)
+    - [ProcessingStep.DetailsEntry](#ondewo.s2t.ProcessingStep.DetailsEntry)
     - [PtFiles](#ondewo.s2t.PtFiles)
     - [Pyannote](#ondewo.s2t.Pyannote)
     - [S2tCloudProviderConfig](#ondewo.s2t.S2tCloudProviderConfig)
@@ -1007,6 +1013,7 @@
     - [Transcription](#ondewo.s2t.Transcription)
     - [TranscriptionAlternative](#ondewo.s2t.TranscriptionAlternative)
     - [TranscriptionReturnOptions](#ondewo.s2t.TranscriptionReturnOptions)
+    - [TurnDecision](#ondewo.s2t.TurnDecision)
     - [TurnDetectionChatLlmOptions](#ondewo.s2t.TurnDetectionChatLlmOptions)
     - [TurnDetectionContextTurn](#ondewo.s2t.TurnDetectionContextTurn)
     - [TurnDetectionConversationContext](#ondewo.s2t.TurnDetectionConversationContext)
@@ -1032,6 +1039,8 @@
     - [ReasoningEffort](#ondewo.s2t.ReasoningEffort)
     - [ServiceTier](#ondewo.s2t.ServiceTier)
     - [TsdMethod](#ondewo.s2t.TsdMethod)
+    - [TurnDecision.Outcome](#ondewo.s2t.TurnDecision.Outcome)
+    - [TurnDecision.TurnDetector](#ondewo.s2t.TurnDecision.TurnDetector)
     - [TurnDetectionContextTurn.Role](#ondewo.s2t.TurnDetectionContextTurn.Role)
     - [VadMethod](#ondewo.s2t.VadMethod)
     - [Verbosity](#ondewo.s2t.Verbosity)
@@ -1141,6 +1150,7 @@
     - [VoiceCloningRequest](#ondewo.t2s.VoiceCloningRequest)
     - [VoiceSettings](#ondewo.t2s.VoiceSettings)
     - [Wiener](#ondewo.t2s.Wiener)
+    - [WordTiming](#ondewo.t2s.WordTiming)
   
     - [AudioFormat](#ondewo.t2s.AudioFormat)
     - [Pcm](#ondewo.t2s.Pcm)
@@ -1688,6 +1698,7 @@ Request to create an agent
 | ----- | ---- | ----- | ----------- |
 | agent | [Agent](#ondewo.nlu.Agent) |  | The agent |
 | agent_view | [AgentView](#ondewo.nlu.AgentView) |  | Optional. Specify the view of the returned agent (sparse view by default) |
+| skip_system_entities | [bool](#bool) |  | Optional. If <code>true</code>, the system entity types (<code>sys.*</code>) are created without their predefined entities, which makes the creation considerably faster |
 
 
 
@@ -1713,8 +1724,7 @@ Request to create a project-scoped technical user (PROJECT_EXECUTOR, 2FA-exempt)
 <a name="ondewo.nlu.CreateProjectTechnicalUserResponse"></a>
 
 ### CreateProjectTechnicalUserResponse
-Response with the freshly minted technical user's credentials.
-The password is returned ONCE and cannot be retrieved later.
+Response with the freshly minted technical user's credentials. The password is returned ONCE and cannot be retrieved later.
 
 
 | Field | Type | Label | Description |
@@ -3004,8 +3014,7 @@ Request to rotate the password of a project-scoped technical user.
 <a name="ondewo.nlu.RotateProjectTechnicalUserPasswordResponse"></a>
 
 ### RotateProjectTechnicalUserPasswordResponse
-Response with the rotated password.
-The password is returned ONCE and cannot be retrieved later.
+Response with the rotated password. The password is returned ONCE and cannot be retrieved later.
 
 
 | Field | Type | Label | Description |
@@ -3109,9 +3118,7 @@ Request to get user in project
 <a name="ondewo.nlu.WarmTransferAgentLexicon"></a>
 
 ### WarmTransferAgentLexicon
-Additional entries of the closed decision lexicon of warm transfer intros in one language, matched before an LLM
-classifies an answer. At most 50 entries in <code>accept_phrases</code> and <code>decline_phrases</code>
-together.
+Additional entries of the closed decision lexicon of warm transfer intros in one language, matched before an LLM classifies an answer. At most 50 entries in <code>accept_phrases</code> and <code>decline_phrases</code> together.
 
 
 | Field | Type | Label | Description |
@@ -3127,8 +3134,7 @@ together.
 <a name="ondewo.nlu.WarmTransferAgentSettings"></a>
 
 ### WarmTransferAgentSettings
-The agent's settings of warm transfer intros. A text a <code>WarmTransferIntroConfig</code> leaves empty falls back
-to the agent's text for the intro's language, then to the built-in default.
+The agent's settings of warm transfer intros. A text a <code>WarmTransferIntroConfig</code> leaves empty falls back to the agent's text for the intro's language, then to the built-in default.
 
 
 | Field | Type | Label | Description |
@@ -3178,8 +3184,7 @@ to the agent's text for the intro's language, then to the built-in default.
 <a name="ondewo.nlu.WarmTransferAgentTexts"></a>
 
 ### WarmTransferAgentTexts
-The default texts of warm transfer intros in one language. An empty text = the built-in default. The fields and
-placeholders are those of the same-named fields of <code>WarmTransferIntroConfig</code>.
+The default texts of warm transfer intros in one language. An empty text = the built-in default. The fields and placeholders are those of the same-named fields of <code>WarmTransferIntroConfig</code>.
 
 
 | Field | Type | Label | Description |
@@ -4414,8 +4419,7 @@ Response after attempting to create a Call Center AI (CCAI service) project.
 <a name="ondewo.nlu.DeleteCcaiProjectRequest"></a>
 
 ### DeleteCcaiProjectRequest
-Request to delete a CCAI service project
-If a deployed CCAI service project was deleted then it was undeployed beforehand automatically
+Request to delete a CCAI service project If a deployed CCAI service project was deleted then it was undeployed beforehand automatically
 
 
 | Field | Type | Label | Description |
@@ -4431,8 +4435,7 @@ If a deployed CCAI service project was deleted then it was undeployed beforehand
 <a name="ondewo.nlu.DeleteCcaiProjectResponse"></a>
 
 ### DeleteCcaiProjectResponse
-Response to delete a CCAI service project
-If a deployed CCAI service project was deleted then it was undeployed beforehand automatically
+Response to delete a CCAI service project If a deployed CCAI service project was deleted then it was undeployed beforehand automatically
 
 
 | Field | Type | Label | Description |
@@ -4659,9 +4662,7 @@ CcaiProjectView defines what the CcaiProject message contains
 ### CcaiServiceType
 Defines the types of CCAI (Call Center AI) services available in the system.
 
-Each service type represents a specific capability or module within the ONDEWO platform
-that enables comprehensive call center and customer interaction management. Services can be
-composed in workflows and are identified by their type, language code, and provider configuration.
+Each service type represents a specific capability or module within the ONDEWO platform that enables comprehensive call center and customer interaction management. Services can be composed in workflows and are identified by their type, language code, and provider configuration.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -5001,8 +5002,7 @@ statistic response
 <a name="ondewo.nlu.StreamNotificationsRequest"></a>
 
 ### StreamNotificationsRequest
-Message for streaming notifications in real time via
-<a href="index.html#ondewo.nlu.Users.StreamNotifications">Users.StreamNotifications</a>.
+Message for streaming notifications in real time via <a href="index.html#ondewo.nlu.Users.StreamNotifications">Users.StreamNotifications</a>.
 
 
 | Field | Type | Label | Description |
@@ -5356,9 +5356,7 @@ The request message for <a href="index.html#ondewo.nlu.Contexts.UpdateContext">C
 ### Contexts
 A context represents additional information included with user input or with an intent returned by the Dialogflow API. Contexts are helpful for differentiating user input which may be vague or have a different meaning depending on additional details from your application such as user setting and preferences, previous user input, where the user is in your application, geographic location, and so on.
 
-You can include contexts as input parameters of a <a href="index.html#ondewo.nlu.Sessions.DetectIntent">DetectIntent</a> (or <a href="index.html#ondewo.nlu.Sessions.StreamingDetectIntent">StreamingDetectIntent</a>) request, or as output contexts included in the returned intent.
-Contexts expire when an intent is matched, after the number of <code>DetectIntent</code> requests specified by the <code>lifespan_count</code> parameter, or after 10 minutes if no intents are matched for a <code>DetectIntent</code> request.
-For more information about contexts, see the <a href="https://dialogflow.com/docs/contexts">Dialogflow documentation</a>.
+You can include contexts as input parameters of a <a href="index.html#ondewo.nlu.Sessions.DetectIntent">DetectIntent</a> (or <a href="index.html#ondewo.nlu.Sessions.StreamingDetectIntent">StreamingDetectIntent</a>) request, or as output contexts included in the returned intent. Contexts expire when an intent is matched, after the number of <code>DetectIntent</code> requests specified by the <code>lifespan_count</code> parameter, or after 10 minutes if no intents are matched for a <code>DetectIntent</code> request. For more information about contexts, see the <a href="https://dialogflow.com/docs/contexts">Dialogflow documentation</a>.
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
@@ -5621,9 +5619,7 @@ This message is for the entity status
 <a name="ondewo.nlu.EntityType"></a>
 
 ### EntityType
-Represents an entity type.
-Entity types serve as a tool for extracting parameter values from natural
-language queries.
+Represents an entity type. Entity types serve as a tool for extracting parameter values from natural language queries.
 
 
 | Field | Type | Label | Description |
@@ -5896,9 +5892,7 @@ The request message for <a href="index.html#ondewo.nlu.EntityTypes.UpdateEntityT
 <a name="ondewo.nlu.EntityType.AutoExpansionMode"></a>
 
 ### EntityType.AutoExpansionMode
-Represents different entity type expansion modes. Automated expansion
-allows an agent to recognize values that have not been explicitly listed in
-the entity (for example, new kinds of shopping list items).
+Represents different entity type expansion modes. Automated expansion allows an agent to recognize values that have not been explicitly listed in the entity (for example, new kinds of shopping list items).
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -5964,9 +5958,7 @@ Structure of Entity type sorting field
 <a name="ondewo.nlu.EntityTypeView"></a>
 
 ### EntityTypeView
-Represents the options for views of an entity type.
-An entity type can be a sizable object. Therefore, we provide a resource view that
-does not return all values and synonyms besides the full view that is set by default.
+Represents the options for views of an entity type. An entity type can be a sizable object. Therefore, we provide a resource view that does not return all values and synonyms besides the full view that is set by default.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -6005,13 +5997,7 @@ When you define an entity, you can also include synonyms that all map to that en
 
 There are three types of entities:
 
-<ul>
-  <li><strong>System</strong> - entities that are defined by the Dialogflow API for common data types such as date, time, currency, and so on. A system entity is represented by the <code>EntityType</code> type.</li>
-
-  <li><strong>Developer</strong> - entities that are defined by you that represent actionable data that is meaningful to your application. For example, you could define a <code>pizza.sauce</code> entity for red or white pizza sauce, a <code>pizza.cheese</code> entity for the different types of cheese on a pizza, a <code>pizza.topping</code> entity for different toppings, and so on. A developer entity is represented by the <code>EntityType</code> type.</li>
-
-  <li><strong>User</strong> - entities that are built for an individual user such as favorites, preferences, playlists, and so on. A user entity is represented by the <a href="index.html#ondewo.nlu.SessionEntityType">SessionEntityType</a> type.</li>
-</ul>
+<ul> <li><strong>System</strong> - entities that are defined by the Dialogflow API for common data types such as date, time, currency, and so on. A system entity is represented by the <code>EntityType</code> type.</li> <li><strong>Developer</strong> - entities that are defined by you that represent actionable data that is meaningful to your application. For example, you could define a <code>pizza.sauce</code> entity for red or white pizza sauce, a <code>pizza.cheese</code> entity for the different types of cheese on a pizza, a <code>pizza.topping</code> entity for different toppings, and so on. A developer entity is represented by the <code>EntityType</code> type.</li> <li><strong>User</strong> - entities that are built for an individual user such as favorites, preferences, playlists, and so on. A user entity is represented by the <a href="index.html#ondewo.nlu.SessionEntityType">SessionEntityType</a> type.</li> </ul>
 
 For more information about entity types, see the <a href="https://dialogflow.com/docs/entities">Dialogflow documentation</a>.
 
@@ -6611,8 +6597,7 @@ This message is a response of getting intent tags
 <a name="ondewo.nlu.Intent"></a>
 
 ### Intent
-Represents an intent.
-Intents convert a number of user expressions or patterns into an action. An action is an extraction of a user command or sentence semantics.
+Represents an intent. Intents convert a number of user expressions or patterns into an action. An action is an extraction of a user command or sentence semantics.
 
 
 | Field | Type | Label | Description |
@@ -7120,8 +7105,7 @@ Represents an example or template that the agent is trained on.
 <a name="ondewo.nlu.Intent.TrainingPhrase.Entity"></a>
 
 ### Intent.TrainingPhrase.Entity
-Represents an entity annotation in a training phrase. The entity can be annotated on the level of
-entity type only or both entity type and entity value.
+Represents an entity annotation in a training phrase. The entity can be annotated on the level of entity type only or both entity type and entity value.
 
 
 | Field | Type | Label | Description |
@@ -7550,9 +7534,7 @@ Structure of intent sorting field
 <a name="ondewo.nlu.IntentView"></a>
 
 ### IntentView
-Represents the options for views of an intent.
-An intent can be a sizable object. Therefore, we provide a resource view that
-does not return training phrases in the response by default.
+Represents the options for views of an intent. An intent can be a sizable object. Therefore, we provide a resource view that does not return training phrases in the response by default.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -7575,13 +7557,7 @@ An intent represents a mapping between input from a user and an action to be tak
 
 You can provide additional information for the Dialogflow API to use to match user input to an intent by adding the following to your intent.
 
-<ul>
-  <li><strong>Contexts</strong> - provide additional context for intent analysis. For example, if an intent is related to an object in your application that plays music, you can provide a context to determine when to match the intent if the user input is &quot;turn it off&quot;.  You can include a context that matches the intent when there is previous user input of &quot;play music&quot;, and not when there is previous user input of &quot;turn on the light&quot;.</li>
-
-  <li><strong>Events</strong> - allow for matching an intent by using an event name instead of user input. Your application can provide an event name and related parameters to the Dialogflow API to match an intent. For example, when your application starts, you can send a welcome event with a user name parameter to the Dialogflow API to match an intent with a personalized welcome message for the user.</li>
-
-  <li><strong>Training phrases</strong> - provide examples of user input to train the Dialogflow API agent to better match intents.</li>
-</ul>
+<ul> <li><strong>Contexts</strong> - provide additional context for intent analysis. For example, if an intent is related to an object in your application that plays music, you can provide a context to determine when to match the intent if the user input is &quot;turn it off&quot;.  You can include a context that matches the intent when there is previous user input of &quot;play music&quot;, and not when there is previous user input of &quot;turn on the light&quot;.</li> <li><strong>Events</strong> - allow for matching an intent by using an event name instead of user input. Your application can provide an event name and related parameters to the Dialogflow API to match an intent. For example, when your application starts, you can send a welcome event with a user name parameter to the Dialogflow API to match an intent with a personalized welcome message for the user.</li> <li><strong>Training phrases</strong> - provide examples of user input to train the Dialogflow API agent to better match intents.</li> </ul>
 
 For more information about intents, see the <a href="https://dialogflow.com/docs/intents">Dialogflow documentation</a>.
 
@@ -7682,10 +7658,7 @@ Response for AddExamples.
 <a name="ondewo.nlu.ApplyLlmEvaluationAbRolloutRequest"></a>
 
 ### ApplyLlmEvaluationAbRolloutRequest
-Request to apply an A/B rollout: promotes the chosen variant's config to the
-project's classifier default, stops the experiment and writes the audit
-decision. Idempotent — re-applying the same already-applied experiment returns
-the existing decision rather than promoting twice.
+Request to apply an A/B rollout: promotes the chosen variant's config to the project's classifier default, stops the experiment and writes the audit decision. Idempotent — re-applying the same already-applied experiment returns the existing decision rather than promoting twice.
 
 
 | Field | Type | Label | Description |
@@ -8120,8 +8093,7 @@ Response for GetAbExperimentResults: one rollup per variant.
 <a name="ondewo.nlu.GetLlmEvaluationAbRolloutDecisionRequest"></a>
 
 ### GetLlmEvaluationAbRolloutDecisionRequest
-Request to get a single A/B rollout decision (the applied audit record) for an
-experiment.
+Request to get a single A/B rollout decision (the applied audit record) for an experiment.
 
 
 | Field | Type | Label | Description |
@@ -8139,10 +8111,7 @@ experiment.
 <a name="ondewo.nlu.GetLlmEvaluationAbRolloutRecommendationRequest"></a>
 
 ### GetLlmEvaluationAbRolloutRecommendationRequest
-Request to compute a rollout recommendation for an A/B experiment. Read-only /
-stateless — computes the winner-vs-control statistics on demand under the
-supplied guard-rails and returns a LlmEvaluationAbRolloutRecommendation
-without mutating anything.
+Request to compute a rollout recommendation for an A/B experiment. Read-only / stateless — computes the winner-vs-control statistics on demand under the supplied guard-rails and returns a LlmEvaluationAbRolloutRecommendation without mutating anything.
 
 
 | Field | Type | Label | Description |
@@ -8415,8 +8384,7 @@ Response for ListAbExperiments.
 <a name="ondewo.nlu.ListLlmEvaluationAbRolloutDecisionsRequest"></a>
 
 ### ListLlmEvaluationAbRolloutDecisionsRequest
-Request to list A/B rollout decisions within a project, optionally narrowed by
-filter (typically by experiment).
+Request to list A/B rollout decisions within a project, optionally narrowed by filter (typically by experiment).
 
 
 | Field | Type | Label | Description |
@@ -8929,8 +8897,7 @@ Response for ListScorecards.
 <a name="ondewo.nlu.LlmEvaluationAbExperiment"></a>
 
 ### LlmEvaluationAbExperiment
-An A/B experiment: a set of routing variants split over live DetectIntent
-traffic for a (project, language_code) scope.
+An A/B experiment: a set of routing variants split over live DetectIntent traffic for a (project, language_code) scope.
 
 
 | Field | Type | Label | Description |
@@ -8959,8 +8926,7 @@ traffic for a (project, language_code) scope.
 <a name="ondewo.nlu.LlmEvaluationAbExperimentFilter"></a>
 
 ### LlmEvaluationAbExperimentFilter
-Filter conditions for ListAbExperiments. All fields are optional; multiple
-fields set at the same time are combined via logical AND.
+Filter conditions for ListAbExperiments. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -8976,13 +8942,7 @@ fields set at the same time are combined via logical AND.
 <a name="ondewo.nlu.LlmEvaluationAbRolloutDecision"></a>
 
 ### LlmEvaluationAbRolloutDecision
-The persisted audit record of an A/B rollout that an operator explicitly
-applied: it captures which variant's config was promoted to the project's
-classifier default, on which metric, and the statistics at the moment of
-application. Written + returned by <code>LlmEvaluationApplyAbRollout</code>;
-read back via <code>LlmEvaluationGetAbRolloutDecision</code> /
-<code>LlmEvaluationListAbRolloutDecisions</code>. There is no auto-rollout —
-every decision row corresponds to an explicit operator action.
+The persisted audit record of an A/B rollout that an operator explicitly applied: it captures which variant's config was promoted to the project's classifier default, on which metric, and the statistics at the moment of application. Written + returned by <code>LlmEvaluationApplyAbRollout</code>; read back via <code>LlmEvaluationGetAbRolloutDecision</code> / <code>LlmEvaluationListAbRolloutDecisions</code>. There is no auto-rollout — every decision row corresponds to an explicit operator action.
 
 
 | Field | Type | Label | Description |
@@ -9010,8 +8970,7 @@ every decision row corresponds to an explicit operator action.
 <a name="ondewo.nlu.LlmEvaluationAbRolloutDecisionFilter"></a>
 
 ### LlmEvaluationAbRolloutDecisionFilter
-Filter conditions for ListAbRolloutDecisions. All fields are optional;
-multiple fields set at the same time are combined via logical AND.
+Filter conditions for ListAbRolloutDecisions. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9027,12 +8986,7 @@ multiple fields set at the same time are combined via logical AND.
 <a name="ondewo.nlu.LlmEvaluationAbRolloutRecommendation"></a>
 
 ### LlmEvaluationAbRolloutRecommendation
-A computed, read-only rollout recommendation for an A/B experiment: which
-variant currently wins against the control on the chosen optimize metric,
-under the requested statistical guard-rails. Stateless — recomputed on demand
-by <code>LlmEvaluationGetAbRolloutRecommendation</code> from the per-variant
-results rollup; nothing is persisted and no traffic / config changes. The
-operator decides whether to apply it via <code>LlmEvaluationApplyAbRollout</code>.
+A computed, read-only rollout recommendation for an A/B experiment: which variant currently wins against the control on the chosen optimize metric, under the requested statistical guard-rails. Stateless — recomputed on demand by <code>LlmEvaluationGetAbRolloutRecommendation</code> from the per-variant results rollup; nothing is persisted and no traffic / config changes. The operator decides whether to apply it via <code>LlmEvaluationApplyAbRollout</code>.
 
 
 | Field | Type | Label | Description |
@@ -9087,19 +9041,7 @@ Traffic-splitting configuration for an A/B experiment.
 <a name="ondewo.nlu.LlmEvaluationAbVariant"></a>
 
 ### LlmEvaluationAbVariant
-One routing variant of an A/B experiment. The variant overrides the model used
-for the sessions assigned to it. A variant is one of two shapes depending on
-the project's classifier:
-<ul>
-  <li><b>IntentAgent projects</b> — the variant overrides the LLM connection
-      via <code>ccai_service_names</code> (+ optional <code>model_name</code> /
-      <code>prompt_version</code>).</li>
-  <li><b>RAG projects</b> (<code>IntentRagflowClassifier</code>) — the variant
-      overrides the chat-assistant LLM CcaiService and retrieval parameters via
-      <code>rag_variant_config</code>.</li>
-</ul>
-The two override shapes are mutually exclusive per variant; the server applies
-whichever matches the project's classifier type.
+One routing variant of an A/B experiment. The variant overrides the model used for the sessions assigned to it. A variant is one of two shapes depending on the project's classifier: <ul> <li><b>IntentAgent projects</b> — the variant overrides the LLM connection via <code>ccai_service_names</code> (+ optional <code>model_name</code> / <code>prompt_version</code>).</li> <li><b>RAG projects</b> (<code>IntentRagflowClassifier</code>) — the variant overrides the chat-assistant LLM CcaiService and retrieval parameters via <code>rag_variant_config</code>.</li> </ul> The two override shapes are mutually exclusive per variant; the server applies whichever matches the project's classifier type.
 
 
 | Field | Type | Label | Description |
@@ -9140,9 +9082,7 @@ Per-variant rollup returned by GetAbExperimentResults. Stateless / computed.
 <a name="ondewo.nlu.LlmEvaluationAnnotationQueueItem"></a>
 
 ### LlmEvaluationAnnotationQueueItem
-A human-review annotation-queue item: one per failing session step enqueued by
-the online-evaluation worker. The reviewer annotates (status / reason) and may
-promote the offending session into a regression dataset.
+A human-review annotation-queue item: one per failing session step enqueued by the online-evaluation worker. The reviewer annotates (status / reason) and may promote the offending session into a regression dataset.
 
 
 | Field | Type | Label | Description |
@@ -9170,8 +9110,7 @@ promote the offending session into a regression dataset.
 <a name="ondewo.nlu.LlmEvaluationAnnotationQueueItemFilter"></a>
 
 ### LlmEvaluationAnnotationQueueItemFilter
-Filter conditions for ListAnnotationQueueItems. All fields are optional;
-multiple fields set at the same time are combined via logical AND.
+Filter conditions for ListAnnotationQueueItems. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9237,8 +9176,7 @@ A dataset is a named collection of evaluation examples plus optional metadata.
 <a name="ondewo.nlu.LlmEvaluationDatasetFilter"></a>
 
 ### LlmEvaluationDatasetFilter
-Filter conditions for ListDatasets. All fields are optional; multiple fields
-set at the same time are combined via logical AND.
+Filter conditions for ListDatasets. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9357,8 +9295,7 @@ A single example in an evaluation dataset.
 <a name="ondewo.nlu.LlmEvaluationExampleFilter"></a>
 
 ### LlmEvaluationExampleFilter
-Filter conditions for ListExamples. All fields are optional; multiple fields
-set at the same time are combined via logical AND.
+Filter conditions for ListExamples. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9415,8 +9352,7 @@ A single experiment run over a dataset.
 <a name="ondewo.nlu.LlmEvaluationExperimentFilter"></a>
 
 ### LlmEvaluationExperimentFilter
-Filter conditions for ListExperiments. All fields are optional; multiple
-fields set at the same time are combined via logical AND.
+Filter conditions for ListExperiments. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9465,8 +9401,7 @@ A single feedback record (score + optional categorical + comment + raw payload).
 <a name="ondewo.nlu.LlmEvaluationFeedbackFilter"></a>
 
 ### LlmEvaluationFeedbackFilter
-Filter conditions for ListFeedback. All fields are optional; multiple fields
-set at the same time are combined via logical AND.
+Filter conditions for ListFeedback. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9504,11 +9439,7 @@ Judge-LLM configuration used by LLM-as-judge evaluators.
 <a name="ondewo.nlu.LlmEvaluationOnlineConfig"></a>
 
 ### LlmEvaluationOnlineConfig
-An online-evaluation config: a per-(project, language_code) definition that a
-swarm-safe background worker uses to sample already-persisted live session
-steps, score the recorded answer with a reference-free evaluator set, and
-enqueue failing steps into the annotation queue. Mirrors the LlmEvaluationSchedule
-scoping / audit / enabled-flag shape.
+An online-evaluation config: a per-(project, language_code) definition that a swarm-safe background worker uses to sample already-persisted live session steps, score the recorded answer with a reference-free evaluator set, and enqueue failing steps into the annotation queue. Mirrors the LlmEvaluationSchedule scoping / audit / enabled-flag shape.
 
 
 | Field | Type | Label | Description |
@@ -9541,8 +9472,7 @@ scoping / audit / enabled-flag shape.
 <a name="ondewo.nlu.LlmEvaluationOnlineConfigFilter"></a>
 
 ### LlmEvaluationOnlineConfigFilter
-Filter conditions for ListOnlineConfigs. All fields are optional; multiple
-fields set at the same time are combined via logical AND.
+Filter conditions for ListOnlineConfigs. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9558,11 +9488,7 @@ fields set at the same time are combined via logical AND.
 <a name="ondewo.nlu.LlmEvaluationOnlineResult"></a>
 
 ### LlmEvaluationOnlineResult
-A self-contained online-evaluation result: one row per scored session step.
-Per-criterion feedbacks are stored as an embedded repeated LlmEvaluationFeedback
-list (exactly like LlmEvaluationTurnResult.feedbacks — NOT persisted into the
-experiment-scoped llm_feedback table). Produced by the online-evaluation worker;
-read-only over the API.
+A self-contained online-evaluation result: one row per scored session step. Per-criterion feedbacks are stored as an embedded repeated LlmEvaluationFeedback list (exactly like LlmEvaluationTurnResult.feedbacks — NOT persisted into the experiment-scoped llm_feedback table). Produced by the online-evaluation worker; read-only over the API.
 
 
 | Field | Type | Label | Description |
@@ -9588,8 +9514,7 @@ read-only over the API.
 <a name="ondewo.nlu.LlmEvaluationOnlineResultFilter"></a>
 
 ### LlmEvaluationOnlineResultFilter
-Filter conditions for ListOnlineResults. All fields are optional; multiple
-fields set at the same time are combined via logical AND.
+Filter conditions for ListOnlineResults. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9606,9 +9531,7 @@ fields set at the same time are combined via logical AND.
 <a name="ondewo.nlu.LlmEvaluationOnlineSessionFilter"></a>
 
 ### LlmEvaluationOnlineSessionFilter
-Optional filter narrowing which already-persisted live session steps an
-online-evaluation config samples. All fields are optional; multiple fields set
-at the same time are combined via logical AND.
+Optional filter narrowing which already-persisted live session steps an online-evaluation config samples. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9669,8 +9592,7 @@ Per-(project, language_code) evaluation settings singleton.
 <a name="ondewo.nlu.LlmEvaluationReleaseGate"></a>
 
 ### LlmEvaluationReleaseGate
-A release gate: a named set of thresholds over evaluator scores, regression
-deltas and telemetry that decides whether a candidate configuration ships.
+A release gate: a named set of thresholds over evaluator scores, regression deltas and telemetry that decides whether a candidate configuration ships.
 
 
 | Field | Type | Label | Description |
@@ -9724,8 +9646,7 @@ One evaluated check inside a release gate run verdict.
 <a name="ondewo.nlu.LlmEvaluationReleaseGateFilter"></a>
 
 ### LlmEvaluationReleaseGateFilter
-Filter conditions for ListReleaseGates. All fields are optional; multiple
-fields set at the same time are combined via logical AND.
+Filter conditions for ListReleaseGates. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9772,8 +9693,7 @@ One persisted execution of a release gate: experiments + computed verdict.
 <a name="ondewo.nlu.LlmEvaluationReleaseGateRunFilter"></a>
 
 ### LlmEvaluationReleaseGateRunFilter
-Filter conditions for ListReleaseGateRuns. All fields are optional; multiple
-fields set at the same time are combined via logical AND.
+Filter conditions for ListReleaseGateRuns. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9789,8 +9709,7 @@ fields set at the same time are combined via logical AND.
 <a name="ondewo.nlu.LlmEvaluationReleaseGateSafetyConfig"></a>
 
 ### LlmEvaluationReleaseGateSafetyConfig
-Safety section of a release gate: a separate adversarial experiment scored
-with safety evaluators.
+Safety section of a release gate: a separate adversarial experiment scored with safety evaluators.
 
 
 | Field | Type | Label | Description |
@@ -9809,8 +9728,7 @@ with safety evaluators.
 <a name="ondewo.nlu.LlmEvaluationReleaseGateThresholds"></a>
 
 ### LlmEvaluationReleaseGateThresholds
-Threshold set evaluated by a release gate. Nested in a dedicated message so
-presence can be detected at the message level (proto3 scalars carry no presence).
+Threshold set evaluated by a release gate. Nested in a dedicated message so presence can be detected at the message level (proto3 scalars carry no presence).
 
 
 | Field | Type | Label | Description |
@@ -9828,8 +9746,7 @@ presence can be detected at the message level (proto3 scalars carry no presence)
 <a name="ondewo.nlu.LlmEvaluationReport"></a>
 
 ### LlmEvaluationReport
-An immutable persisted report artifact (release summaries, gate sign-offs,
-exported evaluation snapshots).
+An immutable persisted report artifact (release summaries, gate sign-offs, exported evaluation snapshots).
 
 
 | Field | Type | Label | Description |
@@ -9856,8 +9773,7 @@ exported evaluation snapshots).
 <a name="ondewo.nlu.LlmEvaluationReportFilter"></a>
 
 ### LlmEvaluationReportFilter
-Filter conditions for ListReports. All fields are optional; multiple fields
-set at the same time are combined via logical AND.
+Filter conditions for ListReports. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9906,8 +9822,7 @@ A schedule for recurring experiment / release gate runs.
 <a name="ondewo.nlu.LlmEvaluationScheduleFilter"></a>
 
 ### LlmEvaluationScheduleFilter
-Filter conditions for ListSchedules. All fields are optional; multiple fields
-set at the same time are combined via logical AND.
+Filter conditions for ListSchedules. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -9924,8 +9839,7 @@ set at the same time are combined via logical AND.
 <a name="ondewo.nlu.LlmEvaluationScorecard"></a>
 
 ### LlmEvaluationScorecard
-A scorecard: a named weighted multi-criteria roll-up definition applied to
-experiments for release reporting.
+A scorecard: a named weighted multi-criteria roll-up definition applied to experiments for release reporting.
 
 
 | Field | Type | Label | Description |
@@ -9967,8 +9881,7 @@ One weighted criterion row of a scorecard.
 <a name="ondewo.nlu.LlmEvaluationScorecardFilter"></a>
 
 ### LlmEvaluationScorecardFilter
-Filter conditions for ListScorecards. All fields are optional; multiple
-fields set at the same time are combined via logical AND.
+Filter conditions for ListScorecards. All fields are optional; multiple fields set at the same time are combined via logical AND.
 
 
 | Field | Type | Label | Description |
@@ -10023,9 +9936,7 @@ Result of executing one conversation turn of a multi-turn (flow) example.
 <a name="ondewo.nlu.PromoteLlmEvaluationAnnotationQueueItemRequest"></a>
 
 ### PromoteLlmEvaluationAnnotationQueueItemRequest
-Request to promote an annotation-queue item into a regression dataset. Thin
-server-side composition over LlmEvaluationCreateExamplesFromSession; the item
-status is flipped to PROMOTED and the dataset name stamped on success.
+Request to promote an annotation-queue item into a regression dataset. Thin server-side composition over LlmEvaluationCreateExamplesFromSession; the item status is flipped to PROMOTED and the dataset name stamped on success.
 
 
 | Field | Type | Label | Description |
@@ -10062,13 +9973,7 @@ Response for PromoteAnnotationQueueItem.
 <a name="ondewo.nlu.RagVariantConfig"></a>
 
 ### RagVariantConfig
-RAGFlow variant override for an A/B experiment running on a RAG-classifier
-project (<code>IntentRagflowClassifier</code>). Where an IntentAgent variant
-overrides the LLM via <code>ccai_service_names</code>, a RAG variant overrides
-the project's chat-assistant LLM CcaiService and the retrieval parameters used
-when answering the assigned sessions. Override-or-inherit semantics apply per
-field: an empty / zero value means "inherit the project's base
-IntentRagflowClassifier config for this field".
+RAGFlow variant override for an A/B experiment running on a RAG-classifier project (<code>IntentRagflowClassifier</code>). Where an IntentAgent variant overrides the LLM via <code>ccai_service_names</code>, a RAG variant overrides the project's chat-assistant LLM CcaiService and the retrieval parameters used when answering the assigned sessions. Override-or-inherit semantics apply per field: an empty / zero value means "inherit the project's base IntentRagflowClassifier config for this field".
 
 
 | Field | Type | Label | Description |
@@ -10438,12 +10343,7 @@ Lifecycle status of an A/B experiment.
 <a name="ondewo.nlu.LlmEvaluationAbOptimizeMetric"></a>
 
 ### LlmEvaluationAbOptimizeMetric
-The metric an A/B rollout optimizes when comparing each variant against the
-control. Each value maps to a quantity already produced by the per-variant
-results rollup (see GetAbExperimentResults). Higher-is-better vs.
-lower-is-better is implied by the metric (e.g. PASS_RATE / CRITERION_SCORE /
-SAFETY_SCORE are higher-is-better; ERROR_RATE / MEAN_LATENCY are
-lower-is-better) and applied server-side when picking the winner.
+The metric an A/B rollout optimizes when comparing each variant against the control. Each value maps to a quantity already produced by the per-variant results rollup (see GetAbExperimentResults). Higher-is-better vs. lower-is-better is implied by the metric (e.g. PASS_RATE / CRITERION_SCORE / SAFETY_SCORE are higher-is-better; ERROR_RATE / MEAN_LATENCY are lower-is-better) and applied server-side when picking the winner.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -10614,12 +10514,7 @@ Kind of conversation simulation.
 <a name="ondewo.nlu.LlmEvaluations"></a>
 
 ### LlmEvaluations
-LangSmith-style evaluation surface: datasets, examples, experiments, evaluator
-runs, feedback (LLM-as-judge / human / heuristic / custom code / pairwise),
-pairwise comparisons, release gates + persisted gate runs, scorecards,
-per-project evaluation settings (judge configuration), the evaluator registry,
-golden-transcript recording from sessions, conversation simulation
-(standard + adversarial red-teaming), recurring schedules and report artifacts.
+LangSmith-style evaluation surface: datasets, examples, experiments, evaluator runs, feedback (LLM-as-judge / human / heuristic / custom code / pairwise), pairwise comparisons, release gates + persisted gate runs, scorecards, per-project evaluation settings (judge configuration), the evaluator registry, golden-transcript recording from sessions, conversation simulation (standard + adversarial red-teaming), recurring schedules and report artifacts.
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
@@ -10710,8 +10605,7 @@ golden-transcript recording from sessions, conversation simulation
 <a name="ondewo.nlu.CaiLogEntry"></a>
 
 ### CaiLogEntry
-A single captured log record. One record may span several physical lines: a Python traceback, a protobuf
-<code>str()</code> dump and a multi-line banner are all one record and are stored and returned as one entry.
+A single captured log record. One record may span several physical lines: a Python traceback, a protobuf <code>str()</code> dump and a multi-line banner are all one record and are stored and returned as one entry.
 
 
 | Field | Type | Label | Description |
@@ -10745,12 +10639,9 @@ A single captured log record. One record may span several physical lines: a Pyth
 <a name="ondewo.nlu.CaiLogFilter"></a>
 
 ### CaiLogFilter
-Narrows a log query. Every field is optional; an empty repeated field means &quot;do not filter on
-this&quot;. Fields are combined with AND; the values within one repeated field are combined with OR.
+Narrows a log query. Every field is optional; an empty repeated field means &quot;do not filter on this&quot;. Fields are combined with AND; the values within one repeated field are combined with OR.
 
-<p>Filters fall into two groups. IDENTITY filters (fields 1 to 19) select which log streams, operations and
-projects are of interest. CONTENT filters (fields 20 to 30) select which entries of those to return. The time
-window (fields 31, 32) is neither.</p>
+Filters fall into two groups. IDENTITY filters (fields 1 to 19) select which log streams, operations and projects are of interest. CONTENT filters (fields 20 to 30) select which entries of those to return. The time window (fields 31, 32) is neither.
 
 
 | Field | Type | Label | Description |
@@ -10786,8 +10677,7 @@ window (fields 31, 32) is neither.</p>
 <a name="ondewo.nlu.CaiLogStream"></a>
 
 ### CaiLogStream
-One capture of one server process or of one container. A server process that restarts, and a container
-recreated under a new id, yield a NEW log stream.
+One capture of one server process or of one container. A server process that restarts, and a container recreated under a new id, yield a NEW log stream.
 
 
 | Field | Type | Label | Description |
@@ -11028,9 +10918,7 @@ The request message for <a href="index.html#ondewo.nlu.Logs.StreamLogs">Logs.Str
 <a name="ondewo.nlu.StreamLogsResponse"></a>
 
 ### StreamLogsResponse
-The response message for <a href="index.html#ondewo.nlu.Logs.StreamLogs">Logs.StreamLogs</a>. The stream
-carries an envelope rather than a bare entry so that a viewer can tell a healthy quiet source from a capture
-that has died.
+The response message for <a href="index.html#ondewo.nlu.Logs.StreamLogs">Logs.StreamLogs</a>. The stream carries an envelope rather than a bare entry so that a viewer can tell a healthy quiet source from a capture that has died.
 
 
 | Field | Type | Label | Description |
@@ -11053,8 +10941,7 @@ that has died.
 <a name="ondewo.nlu.CaiLogCaptureState"></a>
 
 ### CaiLogCaptureState
-The state of CAI&apos;s capture of one log stream. This describes the CAPTURE, not the process or the
-container.
+The state of CAI&apos;s capture of one log stream. This describes the CAPTURE, not the process or the container.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -11069,8 +10956,7 @@ container.
 <a name="ondewo.nlu.CaiLogExportFormat"></a>
 
 ### CaiLogExportFormat
-File format of an <a href="index.html#ondewo.nlu.Logs.ExportLogs">ExportLogs</a> export. Every format is UTF-8
-with <code>\n</code> line endings and one entry per record; a multi-line entry stays one record.
+File format of an <a href="index.html#ondewo.nlu.Logs.ExportLogs">ExportLogs</a> export. Every format is UTF-8 with <code>\n</code> line endings and one entry per record; a multi-line entry stays one record.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -11084,9 +10970,7 @@ with <code>\n</code> line endings and one entry per record; a multi-line entry s
 <a name="ondewo.nlu.CaiLogFilterField"></a>
 
 ### CaiLogFilterField
-Identifies a field of <a href="index.html#ondewo.nlu.CaiLogFilter">CaiLogFilter</a>. Used by
-<a href="index.html#ondewo.nlu.ListLogsResponse">ListLogsResponse.scope_limited_filters</a> to declare which
-filters could only be applied inside the returned window.
+Identifies a field of <a href="index.html#ondewo.nlu.CaiLogFilter">CaiLogFilter</a>. Used by <a href="index.html#ondewo.nlu.ListLogsResponse">ListLogsResponse.scope_limited_filters</a> to declare which filters could only be applied inside the returned window.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -11130,9 +11014,7 @@ The output channel a log stream captures.
 <a name="ondewo.nlu.CaiLogStreamEndReason"></a>
 
 ### CaiLogStreamEndReason
-Why the SERVER ended a <code>StreamLogs</code> stream. Carried by the final
-<a href="index.html#ondewo.nlu.StreamLogsResponse">StreamLogsResponse</a> beside the human-readable
-<code>end_reason</code>. A stream ended by the client has no final message.
+Why the SERVER ended a <code>StreamLogs</code> stream. Carried by the final <a href="index.html#ondewo.nlu.StreamLogsResponse">StreamLogsResponse</a> beside the human-readable <code>end_reason</code>. A stream ended by the client has no final message.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -11152,33 +11034,15 @@ Why the SERVER ended a <code>StreamLogs</code> stream. Carried by the final
 <a name="ondewo.nlu.Logs"></a>
 
 ### Logs
-<p>Reads, follows, exports and erases the logs ONDEWO CAI captures: the log records of the CAI gRPC server
-processes themselves (every worker of every replica), the output of the docker containers that remote
-operations run (build cache, training, RAG crawl, LLM evaluation and simulation, RAGFlow upload / removal /
-re-parse) and of the short-lived helper containers that prepare them (hardware check, GPU pre-allocation).
-Long-running operations that run inside a CAI worker (agent export, import, restore, re-index, ranking
-optimization) are covered too: the server records they emit carry the operation&apos;s name.</p>
-<p>Entries are served from the CAI database, not from the docker daemon, so the logs of a container that was
-already removed, and of a server process that already exited, stay readable until retention or
-<code>DeleteLogs</code> removes them.</p>
-<p><b>Secrets are redacted server-side</b> when an entry is captured and again when it is read, so a
-redaction rule added later also applies to entries captured before it.</p>
-<p>Errors are reported as gRPC status codes: <code>INVALID_ARGUMENT</code> for a malformed name, filter,
-cursor, <code>resume_token</code>, <code>page_token</code> or <code>field_mask</code> (each naming the field);
-<code>NOT_FOUND</code> for an unknown log stream or operation, and for one the caller may not read;
-<code>RESOURCE_EXHAUSTED</code> when the server process already serves its maximum of concurrent streams or
-exports; <code>UNAVAILABLE</code> when the logs API is disabled (<code>ONDEWO_NLU_CAI_LOG_API_ENABLED</code>)
-or the database cannot be reached; <code>UNAUTHENTICATED</code> without a valid credential;
-<code>PERMISSION_DENIED</code> when the caller may read no logs at all.</p>
-<p>Authorization: entries that belong to no project (the server&apos;s own records outside any project RPC
-or operation) require the server permission <code>ServerPermission.Logs.ReadServerLogs</code>, granted to
-<code>SERVER_ADMIN</code> by default; a caller holding it reads every entry. Without it a caller reads only
-the entries tagged with a project in which it holds <code>ProjectPermission.Logs.ReadProjectLogs</code>,
-granted to <code>PROJECT_DEVELOPER</code> and above by default; entries of other projects are filtered out
-and are never reported as existing. <code>DeleteLogs</code> requires
-<code>ServerPermission.Logs.DeleteLogs</code>, granted to <code>SERVER_ADMIN</code> only. A long-running
-<code>StreamLogs</code> or <code>ExportLogs</code> re-checks the caller periodically and ends when the access
-was revoked or the credential expired.</p>
+Reads, follows, exports and erases the logs ONDEWO CAI captures: the log records of the CAI gRPC server processes themselves (every worker of every replica), the output of the docker containers that remote operations run (build cache, training, RAG crawl, LLM evaluation and simulation, RAGFlow upload / removal / re-parse) and of the short-lived helper containers that prepare them (hardware check, GPU pre-allocation). Long-running operations that run inside a CAI worker (agent export, import, restore, re-index, ranking optimization) are covered too: the server records they emit carry the operation&apos;s name.
+
+Entries are served from the CAI database, not from the docker daemon, so the logs of a container that was already removed, and of a server process that already exited, stay readable until retention or <code>DeleteLogs</code> removes them.
+
+<b>Secrets are redacted server-side</b> when an entry is captured and again when it is read, so a redaction rule added later also applies to entries captured before it.
+
+Errors are reported as gRPC status codes: <code>INVALID_ARGUMENT</code> for a malformed name, filter, cursor, <code>resume_token</code>, <code>page_token</code> or <code>field_mask</code> (each naming the field); <code>NOT_FOUND</code> for an unknown log stream or operation, and for one the caller may not read; <code>RESOURCE_EXHAUSTED</code> when the server process already serves its maximum of concurrent streams or exports; <code>UNAVAILABLE</code> when the logs API is disabled (<code>ONDEWO_NLU_CAI_LOG_API_ENABLED</code>) or the database cannot be reached; <code>UNAUTHENTICATED</code> without a valid credential; <code>PERMISSION_DENIED</code> when the caller may read no logs at all.
+
+Authorization: entries that belong to no project (the server&apos;s own records outside any project RPC or operation) require the server permission <code>ServerPermission.Logs.ReadServerLogs</code>, granted to <code>SERVER_ADMIN</code> by default; a caller holding it reads every entry. Without it a caller reads only the entries tagged with a project in which it holds <code>ProjectPermission.Logs.ReadProjectLogs</code>, granted to <code>PROJECT_DEVELOPER</code> and above by default; entries of other projects are filtered out and are never reported as existing. <code>DeleteLogs</code> requires <code>ServerPermission.Logs.DeleteLogs</code>, granted to <code>SERVER_ADMIN</code> only. A long-running <code>StreamLogs</code> or <code>ExportLogs</code> re-checks the caller periodically and ends when the access was revoked or the credential expired.
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
@@ -11203,8 +11067,7 @@ was revoked or the credential expired.</p>
 <a name="ondewo.nlu.OperationMetadata"></a>
 
 ### OperationMetadata
-Represents the metadata of the long-running operation that can be a parent operation for sub-operations or
-can be a sub-operation itself
+Represents the metadata of the long-running operation that can be a parent operation for sub-operations or can be a sub-operation itself
 
 
 | Field | Type | Label | Description |
@@ -11242,8 +11105,7 @@ can be a sub-operation itself
 <a name="ondewo.nlu.OperationMetadata.OperationType"></a>
 
 ### OperationMetadata.OperationType
-Type of operation.
-It can be creating, importing, exporting, deleting, restoring, building cache, training or exporting benchmark an agent
+Type of operation. It can be creating, importing, exporting, deleting, restoring, building cache, training or exporting benchmark an agent
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -11268,8 +11130,7 @@ It can be creating, importing, exporting, deleting, restoring, building cache, t
 <a name="ondewo.nlu.OperationMetadata.Status"></a>
 
 ### OperationMetadata.Status
-Structure to set status of operation.
-An operation may not be started if NOT_STARTED is set, in progress if IN_PROGRESS, finished if DONE, interrupted if CANCELED or failed if FAILED.
+Structure to set status of operation. An operation may not be started if NOT_STARTED is set, in progress if IN_PROGRESS, finished if DONE, interrupted if CANCELED or failed if FAILED.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -11523,10 +11384,7 @@ All fields below are optional. Multiple fields specified at the same time are ch
 <a name="ondewo.nlu.RemoteOperationContainer"></a>
 
 ### RemoteOperationContainer
-Describes one docker container started by a remote operation. A single operation may start several
-containers sequentially (hardware-check, GPU pre-allocation, build-cache, and one training container
-per algorithm), so containers are enumerated by
-<a href="index.html#ondewo.nlu.Operations.ListRemoteOperationContainers">Operations.ListRemoteOperationContainers</a>.
+Describes one docker container started by a remote operation. A single operation may start several containers sequentially (hardware-check, GPU pre-allocation, build-cache, and one training container per algorithm), so containers are enumerated by <a href="index.html#ondewo.nlu.Operations.ListRemoteOperationContainers">Operations.ListRemoteOperationContainers</a>.
 
 
 | Field | Type | Label | Description |
@@ -12000,17 +11858,13 @@ Project Root Statistics
 <p align="right"><a href="#top">Top</a></p>
 
 ## ondewo/nlu/rag.proto
-File-level comment for <code>ondewo/nlu/rag.proto</code>.
-This file contains a single service <a href="#ondewo.nlu.Rags">Rags</a>. The Rags service provides RAG (Retrieval-Augmented Generation) and web crawler functionality.
-Fields marked as <code>optional</code> carry explicit presence, so that an explicitly set default value (<code>0</code>, <code>false</code>, <code>""</code>) can be distinguished from a field that was never set. Without the <code>optional</code> keyword it would for instance not be possible to distinguish between an integer <code>0</code> and <code>null</code>.
-The marker is applied where that distinction is actually consumed — the partial-update inputs (an unset field leaves the stored value untouched, an explicit default clears it) and the retrieval overrides that are forwarded to RAGFlow (an explicit <code>0.0</code> or <code>false</code> must override the server-side default rather than fall back to it). Fields that carry no such distinction are deliberately left without the keyword, and for message-typed fields it is omitted because proto3 gives them explicit presence anyway.
+File-level comment for <code>ondewo/nlu/rag.proto</code>. This file contains a single service <a href="#ondewo.nlu.Rags">Rags</a>. The Rags service provides RAG (Retrieval-Augmented Generation) and web crawler functionality. Fields marked as <code>optional</code> carry explicit presence, so that an explicitly set default value (<code>0</code>, <code>false</code>, <code>""</code>) can be distinguished from a field that was never set. Without the <code>optional</code> keyword it would for instance not be possible to distinguish between an integer <code>0</code> and <code>null</code>. The marker is applied where that distinction is actually consumed — the partial-update inputs (an unset field leaves the stored value untouched, an explicit default clears it) and the retrieval overrides that are forwarded to RAGFlow (an explicit <code>0.0</code> or <code>false</code> must override the server-side default rather than fall back to it). Fields that carry no such distinction are deliberately left without the keyword, and for message-typed fields it is omitted because proto3 gives them explicit presence anyway.
 
 
 <a name="ondewo.nlu.RagAddCrawlerResultsToDatasetsRequest"></a>
 
 ### RagAddCrawlerResultsToDatasetsRequest
-Request message for adding crawler output to one or more datasets.<br>
-Either <code>crawler_names</code> or <code>crawler_result_names</code> (or both) must be provided.
+Request message for adding crawler output to one or more datasets.<br> Either <code>crawler_names</code> or <code>crawler_result_names</code> (or both) must be provided.
 
 
 | Field | Type | Label | Description |
@@ -12029,8 +11883,7 @@ Either <code>crawler_names</code> or <code>crawler_result_names</code> (or both)
 <a name="ondewo.nlu.RagChunk"></a>
 
 ### RagChunk
-Chunk of text extracted from a document.<br>
-Chunks are the basic retrieval units used for vector similarity search in RAG.
+Chunk of text extracted from a document.<br> Chunks are the basic retrieval units used for vector similarity search in RAG.
 
 
 | Field | Type | Label | Description |
@@ -12057,17 +11910,9 @@ Chunks are the basic retrieval units used for vector similarity search in RAG.
 ### RagCrawler
 RagCrawler definition.
 
-This object represents a reusable crawler profile that can be run multiple times.
-It is modeled after Crawl4AI concepts:
-<ul>
-    <li>seed/sitemap discovery (<code>RagCrawlerSources</code>)</li>
-    <li>URL/domain constraints (<code>RagCrawlerFilters</code>)</li>
-    <li>authentication/session bootstrap (<code>RagCrawlerAuth</code>, <code>RagCrawlerBrowserConfig</code>)</li>
-    <li>run behavior and extraction output (<code>RagCrawlerConfig</code>)</li>
-</ul>
+This object represents a reusable crawler profile that can be run multiple times. It is modeled after Crawl4AI concepts: <ul> <li>seed/sitemap discovery (<code>RagCrawlerSources</code>)</li> <li>URL/domain constraints (<code>RagCrawlerFilters</code>)</li> <li>authentication/session bootstrap (<code>RagCrawlerAuth</code>, <code>RagCrawlerBrowserConfig</code>)</li> <li>run behavior and extraction output (<code>RagCrawlerConfig</code>)</li> </ul>
 
-The same crawler can be executed multiple times; each execution creates
-a separate crawler run and result set.
+The same crawler can be executed multiple times; each execution creates a separate crawler run and result set.
 
 
 | Field | Type | Label | Description |
@@ -12095,8 +11940,7 @@ a separate crawler run and result set.
 ### RagCrawlerAuth
 Authentication configuration.
 
-Supports both browser/form login and HTTP auth patterns used by Crawl4AI pipelines when crawling protected content.
-HTTP Auth is used on all pages of the sources, while html_auth is a separate authentication flow used in the beginning of the crawl to extract the cookies. This is done through a login screen. If HTTP Auth is set, this would ALSO be used on the HTML auth page.
+Supports both browser/form login and HTTP auth patterns used by Crawl4AI pipelines when crawling protected content. HTTP Auth is used on all pages of the sources, while html_auth is a separate authentication flow used in the beginning of the crawl to extract the cookies. This is done through a login screen. If HTTP Auth is set, this would ALSO be used on the HTML auth page.
 
 
 | Field | Type | Label | Description |
@@ -12114,9 +11958,7 @@ HTTP Auth is used on all pages of the sources, while html_auth is a separate aut
 ### RagCrawlerBrowserConfig
 Browser runtime configuration.
 
-This block maps closely to Crawl4AI BrowserConfig and controls browser
-process setup (engine, headless mode, viewport, context, proxy, cookies,
-user-agent behavior, and launch arguments).
+This block maps closely to Crawl4AI BrowserConfig and controls browser process setup (engine, headless mode, viewport, context, proxy, cookies, user-agent behavior, and launch arguments).
 
 
 | Field | Type | Label | Description |
@@ -12151,8 +11993,7 @@ Concurrency and pacing controls for crawler runs.
 ### RagCrawlerConfig
 Crawl run behavior.
 
-This block controls scheduling, traversal, extraction outputs, retries,
-diagnostics capture, and deep crawling options for each crawler run.
+This block controls scheduling, traversal, extraction outputs, retries, diagnostics capture, and deep crawling options for each crawler run.
 
 
 | Field | Type | Label | Description |
@@ -12282,11 +12123,7 @@ Consolidated diagnostics and HTTP execution metadata for a crawl result.
 ### RagCrawlerFilters
 URL and domain restrictions.
 
-Filters are evaluated during link discovery/scheduling and help avoid
-crawling irrelevant, duplicate, or unsafe sections (auth/logout pages,
-marketing subdomains, binary downloads, etc.).
-These include domains to be excluded in the sources (e.g. through sitemaps or seed URLs)
-and domains to be excluded in the deep crawl or extraction of pages to be crawled.
+Filters are evaluated during link discovery/scheduling and help avoid crawling irrelevant, duplicate, or unsafe sections (auth/logout pages, marketing subdomains, binary downloads, etc.). These include domains to be excluded in the sources (e.g. through sitemaps or seed URLs) and domains to be excluded in the deep crawl or extraction of pages to be crawled.
 
 
 | Field | Type | Label | Description |
@@ -12311,8 +12148,7 @@ and domains to be excluded in the deep crawl or extraction of pages to be crawle
 ### RagCrawlerHtmlAuth
 Form/HTML login configuration.
 
-Selector types and selector strings identify login form fields in the page
-DOM. Credentials are then filled before form submission.
+Selector types and selector strings identify login form fields in the page DOM. Credentials are then filled before form submission.
 
 
 | Field | Type | Label | Description |
@@ -12354,8 +12190,7 @@ Incremental crawling: skip re-fetching pages a sitemap reports as unchanged.
 
 A page is reused from the most recent completed run of the same crawler when its sitemap/ <code>&lt;lastmod&gt;</code> is not newer than the <code>page_last_updated_date</code> of the copy that run holds. A reused page is part of the new run exactly like a freshly fetched one; only <code>RagCrawlerResult.last_crawled_date</code> still reports when its content was actually fetched.
 
-A page is always fetched when any of the following holds: its sitemap entry carries no <code>&lt;lastmod&gt;</code>; the most recent completed run did not contain it; there is no completed previous
-run; the crawler configuration changed since that run; or <code>max_age_days</code> has elapsed.
+A page is always fetched when any of the following holds: its sitemap entry carries no <code>&lt;lastmod&gt;</code>; the most recent completed run did not contain it; there is no completed previous run; the crawler configuration changed since that run; or <code>max_age_days</code> has elapsed.
 
 
 | Field | Type | Label | Description |
@@ -12390,8 +12225,7 @@ Metadata extractor configuration.
 ### RagCrawlerResult
 Crawler result entity.
 
-Each result corresponds to one crawled URL in a crawler run and includes
-extracted content, metadata, diagnostics, and optional binary artifacts.
+Each result corresponds to one crawled URL in a crawler run and includes extracted content, metadata, diagnostics, and optional binary artifacts.
 
 
 | Field | Type | Label | Description |
@@ -12415,8 +12249,7 @@ extracted content, metadata, diagnostics, and optional binary artifacts.
 ### RagCrawlerResultsConfig
 Structured output configuration.
 
-Use this block to define result payload shape and metadata behavior,
-similar to Crawl4AI markdown/output-generation toggles.
+Use this block to define result payload shape and metadata behavior, similar to Crawl4AI markdown/output-generation toggles.
 
 
 | Field | Type | Label | Description |
@@ -12473,9 +12306,7 @@ Timeout settings for crawler operations.
 ### RagCrawlerSources
 Crawl entry points.
 
-Both inputs can be provided at the same time:
-- Sitemaps are expanded into a crawl URL list (in discovery order)
-- Seed URLs are appended afterwards (in the order provided)
+Both inputs can be provided at the same time: - Sitemaps are expanded into a crawl URL list (in discovery order) - Seed URLs are appended afterwards (in the order provided)
 
 
 | Field | Type | Label | Description |
@@ -12648,9 +12479,7 @@ Response message for deleting a crawler of a dataset for the specified agent.
 ### RagDeleteCrawlerRunsRequest
 Request message for deleting crawler runs.
 
-Deletion candidates are the union of:
-- explicit run names in <code>crawler_run_names</code>
-- all runs belonging to crawlers listed in <code>crawler_names</code>
+Deletion candidates are the union of: - explicit run names in <code>crawler_run_names</code> - all runs belonging to crawlers listed in <code>crawler_names</code>
 
 If both lists are empty, the call is a no-op.
 
@@ -12859,8 +12688,7 @@ Request message for downloading the document file.
 <a name="ondewo.nlu.RagFileChunk"></a>
 
 ### RagFileChunk
-File chunk for streaming downloads.<br>
-First chunk contains metadata, subsequent chunks only contain data.
+File chunk for streaming downloads.<br> First chunk contains metadata, subsequent chunks only contain data.
 
 
 | Field | Type | Label | Description |
@@ -12978,14 +12806,9 @@ Request message for getting a single crawler result from a crawler run.
 ### RagGetCrawlerResultsRequest
 Request message for getting crawler results of a crawler run.
 
-Results are returned in pages. Request the first page with an empty
-<code>page_token</code>, then continue with each response <code>next_page_token</code>.
+Results are returned in pages. Request the first page with an empty <code>page_token</code>, then continue with each response <code>next_page_token</code>.
 
-Example:
-<pre><code>RagGetCrawlerResults(run_name, page_token="")
--> next_page_token="..."
-RagGetCrawlerResults(run_name, page_token="...")
-</code></pre>
+Example: <pre><code>RagGetCrawlerResults(run_name, page_token="")&#10;-> next_page_token="..."&#10;RagGetCrawlerResults(run_name, page_token="...")&#10;</code></pre>
 
 
 | Field | Type | Label | Description |
@@ -13266,8 +13089,7 @@ Both <code>current_index-&lt;idx&gt;</code> and <code>page_size-&lt;size&gt;</co
 <a name="ondewo.nlu.RagMetadataCondition"></a>
 
 ### RagMetadataCondition
-Condition to filter document metadata on.
-String comparison is always case-insensitive.
+Condition to filter document metadata on. String comparison is always case-insensitive.
 
 
 | Field | Type | Label | Description |
@@ -13302,24 +13124,7 @@ List of document metadata conditions.
 ### RagParserConfig
 Document parser configuration.
 
-Used fields depend on the chunking method of the document.
-<ul>
-    <li><code>naive</code>: uses the following fields (all optional)</li>
-    <ul>
-        <li><code>auto_keywords</code></li>
-        <li><code>auto_questions</code></li>
-        <li><code>chunk_token_num</code></li>
-        <li><code>delimiter</code></li>
-        <li><code>html4excel</code></li>
-        <li><code>layout_recognize</code></li>
-        <li><code>tag_kb_ids</code></li>
-        <li><code>task_page_size</code></li>
-        <li><code>raptor</code></li>
-        <li><code>graphrag</code></li>
-    </ul>
-    <li><code>qa</code>, <code>manual</code>, <code>paper</code>, <code>book</code>, <code>laws</code>, <code>presentation</code>: uses only the <code>raptor</code> field</li>
-    <li><code>table</code>, <code>picture</code>, <code>one</code>, <code>email</code>: does not use any field (expects empty message)</li>
-</ul>
+Used fields depend on the chunking method of the document. <ul> <li><code>naive</code>: uses the following fields (all optional)</li> <ul> <li><code>auto_keywords</code></li> <li><code>auto_questions</code></li> <li><code>chunk_token_num</code></li> <li><code>delimiter</code></li> <li><code>html4excel</code></li> <li><code>layout_recognize</code></li> <li><code>tag_kb_ids</code></li> <li><code>task_page_size</code></li> <li><code>raptor</code></li> <li><code>graphrag</code></li> </ul> <li><code>qa</code>, <code>manual</code>, <code>paper</code>, <code>book</code>, <code>laws</code>, <code>presentation</code>: uses only the <code>raptor</code> field</li> <li><code>table</code>, <code>picture</code>, <code>one</code>, <code>email</code>: does not use any field (expects empty message)</li> </ul>
 
 
 | Field | Type | Label | Description |
@@ -13345,8 +13150,7 @@ Used fields depend on the chunking method of the document.
 <a name="ondewo.nlu.RagPartialSuccess"></a>
 
 ### RagPartialSuccess
-On complete success: no fields set (empty message).
-On partial success/failure: both fields set.
+On complete success: no fields set (empty message). On partial success/failure: both fields set.
 
 
 | Field | Type | Label | Description |
@@ -13403,8 +13207,7 @@ Example: <pre><code>crawler_names = ["projects/p/agent/crawlers/c1"] crawler_res
 <a name="ondewo.nlu.RagRetrievalRequest"></a>
 
 ### RagRetrievalRequest
-Request message for retrieving chunks using vector similarity search.<br>
-Supports hybrid search combining vector similarity with keyword matching.
+Request message for retrieving chunks using vector similarity search.<br> Supports hybrid search combining vector similarity with keyword matching.
 
 
 | Field | Type | Label | Description |
@@ -13463,8 +13266,7 @@ Response message for chunk retrieval.
 ### RagStartCrawlerRequest
 Request message for running a crawler.
 
-This starts a long-running operation and returns immediately.
-Clients should poll operation status via <code>RagGetCrawlerRun</code>.
+This starts a long-running operation and returns immediately. Clients should poll operation status via <code>RagGetCrawlerRun</code>.
 
 
 | Field | Type | Label | Description |
@@ -13533,8 +13335,7 @@ Request message for updating a crawler (partial update).
 <a name="ondewo.nlu.RagUpdateDatasetRequest"></a>
 
 ### RagUpdateDatasetRequest
-Request message for updating an existing dataset.
-The same field constraints as for <code>RagCreateDatasetRequest</code> apply here.
+Request message for updating an existing dataset. The same field constraints as for <code>RagCreateDatasetRequest</code> apply here.
 
 
 | Field | Type | Label | Description |
@@ -13788,8 +13589,7 @@ Metadata conditions logical operators
 <a name="ondewo.nlu.Rags"></a>
 
 ### Rags
-Provides RAG and web crawler endpoints.
-Most of the RAG related endpoints largely mirror <a href="https://github.com/ondewo/ragflow">RAGFlow's</a> HTTP API endpoints. For more information on RAGFlow refer to the <a href="https://ragflow.io/docs/dev/">official documentation</a>
+Provides RAG and web crawler endpoints. Most of the RAG related endpoints largely mirror <a href="https://github.com/ondewo/ragflow">RAGFlow's</a> HTTP API endpoints. For more information on RAGFlow refer to the <a href="https://ragflow.io/docs/dev/">official documentation</a>
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
@@ -14005,8 +13805,7 @@ Represents an audio file resource attached to a session (input recording or gene
 <a name="ondewo.nlu.CancelTurn"></a>
 
 ### CancelTurn
-Cancels a turn. At least one of <code>response_id</code> and <code>client_turn_id</code> must be set; when both
-are, <code>client_turn_id</code> is authoritative.
+Cancels a turn. At least one of <code>response_id</code> and <code>client_turn_id</code> must be set; when both are, <code>client_turn_id</code> is authoritative.
 
 
 | Field | Type | Label | Description |
@@ -14063,8 +13862,7 @@ Optional. If not provided, it will be auto-generated |
 <a name="ondewo.nlu.CreateSessionReviewRequest"></a>
 
 ### CreateSessionReviewRequest
-Request to persist a session review for a given session.
-As a side effect, training data in ondewo-cai may also be updated.
+Request to persist a session review for a given session. As a side effect, training data in ondewo-cai may also be updated.
 
 
 | Field | Type | Label | Description |
@@ -14263,11 +14061,7 @@ This message contains a detected intent
 <a name="ondewo.nlu.DiscardDraft"></a>
 
 ### DiscardDraft
-Discards the session step of a preemptive draft: a turn the client started speculatively on a partial
-transcript and then did not use. The server deletes the session step only when it belongs to this session and its
-request carried <code>QueryParameters.preemptive_draft</code> = true; it answers
-<code>TURN_CONTROL_ACK_STATUS_DRAFT_DISCARDED</code>. Any other step is kept and the server answers
-<code>TURN_CONTROL_ACK_STATUS_UNKNOWN_TURN</code>.
+Discards the session step of a preemptive draft: a turn the client started speculatively on a partial transcript and then did not use. The server deletes the session step only when it belongs to this session and its request carried <code>QueryParameters.preemptive_draft</code> = true; it answers <code>TURN_CONTROL_ACK_STATUS_DRAFT_DISCARDED</code>. Any other step is kept and the server answers <code>TURN_CONTROL_ACK_STATUS_UNKNOWN_TURN</code>.
 
 
 | Field | Type | Label | Description |
@@ -14303,9 +14097,7 @@ Represents a document file resource (e.g., text, markdown, PDF, DOCX).
 <a name="ondewo.nlu.EventInput"></a>
 
 ### EventInput
-Events allow for matching intents by event name instead of the natural language input.
-For instance, input <code>&lt;event: { name: &quot;welcome_event&quot;, parameters: { name: &quot;Sam&quot; } }&gt;</code> can trigger a personalized welcome response.
-The parameter <code>name</code> may be used by the agent in the response: <code>&quot;Hello #welcome_event.name! What can I do for you today?&quot;</code>.
+Events allow for matching intents by event name instead of the natural language input. For instance, input <code>&lt;event: { name: &quot;welcome_event&quot;, parameters: { name: &quot;Sam&quot; } }&gt;</code> can trigger a personalized welcome response. The parameter <code>name</code> may be used by the agent in the response: <code>&quot;Hello #welcome_event.name! What can I do for you today?&quot;</code>.
 
 
 | Field | Type | Label | Description |
@@ -14340,9 +14132,7 @@ The parameter <code>name</code> may be used by the agent in the response: <code>
 <a name="ondewo.nlu.FeedbackFilter"></a>
 
 ### FeedbackFilter
-A key + up/down counts breakdown bucket (by language / intent / author type / ...).
-A feedback-native filter for feedback list + analytics requests, complementing SessionFilter (which
-filters the parent sessions). All set fields are AND-combined; repeated fields are OR-within-field.
+A key + up/down counts breakdown bucket (by language / intent / author type / ...). A feedback-native filter for feedback list + analytics requests, complementing SessionFilter (which filters the parent sessions). All set fields are AND-combined; repeated fields are OR-within-field.
 
 
 | Field | Type | Label | Description |
@@ -14694,9 +14484,7 @@ What the user heard of one spoken message of a turn.
 <a name="ondewo.nlu.HeardReport"></a>
 
 ### HeardReport
-Reports what the user heard of a turn's answer. At least one of <code>response_id</code> and
-<code>client_turn_id</code> must be set. The server keeps the report with the highest <code>revision</code> per
-turn and ignores a lower or equal one.
+Reports what the user heard of a turn's answer. At least one of <code>response_id</code> and <code>client_turn_id</code> must be set. The server keeps the report with the highest <code>revision</code> per turn and ignores a lower or equal one.
 
 
 | Field | Type | Label | Description |
@@ -15500,9 +15288,7 @@ This message is a response of listing session user_ids
 <a name="ondewo.nlu.LlmAgentNodeEvent"></a>
 
 ### LlmAgentNodeEvent
-Emitted on a streaming DetectIntent when a node of an AI Team graph starts, completes or fails.
-A node inside a nested graph (a subgraph, or a member agent of a supervisor or swarm) is reported too,
-with its full <code>llm_agent_node_event_node_path</code>.
+Emitted on a streaming DetectIntent when a node of an AI Team graph starts, completes or fails. A node inside a nested graph (a subgraph, or a member agent of a supervisor or swarm) is reported too, with its full <code>llm_agent_node_event_node_path</code>.
 
 
 | Field | Type | Label | Description |
@@ -15544,9 +15330,7 @@ Per-intent-agent usage rollup across the scope.
 <a name="ondewo.nlu.LlmBaseUrlUsage"></a>
 
 ### LlmBaseUrlUsage
-Per-base-URL usage rollup across the scope. One entry per distinct
-<code>LlmTelemetry.base_url</code>; calls whose model configuration states no base URL are
-grouped under an empty <code>base_url</code>.
+Per-base-URL usage rollup across the scope. One entry per distinct <code>LlmTelemetry.base_url</code>; calls whose model configuration states no base URL are grouped under an empty <code>base_url</code>.
 
 
 | Field | Type | Label | Description |
@@ -15783,9 +15567,7 @@ One reasoning-effort aggregate.
 <a name="ondewo.nlu.LlmRetrievalMetadata"></a>
 
 ### LlmRetrievalMetadata
-Typed view of the chunks retrieved for one LLM call. Populated alongside the
-unstructured <code>outputs.retrieved_chunks</code> Struct (field 18 on
-LlmTelemetry, kept for back-compat); both carry the same chunk list.
+Typed view of the chunks retrieved for one LLM call. Populated alongside the unstructured <code>outputs.retrieved_chunks</code> Struct (field 18 on LlmTelemetry, kept for back-compat); both carry the same chunk list.
 
 
 | Field | Type | Label | Description |
@@ -15800,9 +15582,7 @@ LlmTelemetry, kept for back-compat); both carry the same chunk list.
 <a name="ondewo.nlu.LlmRetrievedChunk"></a>
 
 ### LlmRetrievedChunk
-One retrieved RAG chunk surfaced during an LLM call. Mirrors the five-field
-chunk already emitted into <code>outputs.retrieved_chunks</code> (Struct) plus
-a typed <code>rank</code>.
+One retrieved RAG chunk surfaced during an LLM call. Mirrors the five-field chunk already emitted into <code>outputs.retrieved_chunks</code> (Struct) plus a typed <code>rank</code>.
 
 
 | Field | Type | Label | Description |
@@ -15822,11 +15602,7 @@ a typed <code>rank</code>.
 <a name="ondewo.nlu.LlmSafetyAssessment"></a>
 
 ### LlmSafetyAssessment
-Native safety assessment for one LLM call, computed at telemetry build time by
-a dependency-free (regex / substring) assessor over the call's input / output
-text. Additive, optional: absent when safety scoring is disabled. This is the
-live MONITORING signal; the offline LLM-judge safety evaluators live in
-<code>llm_evaluation.proto</code>.
+Native safety assessment for one LLM call, computed at telemetry build time by a dependency-free (regex / substring) assessor over the call's input / output text. Additive, optional: absent when safety scoring is disabled. This is the live MONITORING signal; the offline LLM-judge safety evaluators live in <code>llm_evaluation.proto</code>.
 
 
 | Field | Type | Label | Description |
@@ -15881,8 +15657,7 @@ One concrete safety finding inside an LlmSafetyAssessment.
 <a name="ondewo.nlu.LlmSafetyStats"></a>
 
 ### LlmSafetyStats
-Native-safety breakdown aggregate across the LLM calls in scope. Computed from
-the per-call LlmSafetyAssessment records.
+Native-safety breakdown aggregate across the LLM calls in scope. Computed from the per-call LlmSafetyAssessment records.
 
 
 | Field | Type | Label | Description |
@@ -15977,10 +15752,7 @@ Telemetry for a single LLM invocation inside one DetectIntent turn.
 <a name="ondewo.nlu.LlmTelemetryReport"></a>
 
 ### LlmTelemetryReport
-Aggregated telemetry across all LLM calls in one DetectIntent turn, or across
-a session / agent-domain scope when used as a statistics report payload. The
-breakdown fields (6+) are populated only for the matching report type; a
-*_LLM_TOTAL_STATISTICS report populates all of them.
+Aggregated telemetry across all LLM calls in one DetectIntent turn, or across a session / agent-domain scope when used as a statistics report payload. The breakdown fields (6+) are populated only for the matching report type; a *_LLM_TOTAL_STATISTICS report populates all of them.
 
 
 | Field | Type | Label | Description |
@@ -16032,8 +15804,7 @@ Emitted on a streaming DetectIntent for each thinking-delta chunk.
 <a name="ondewo.nlu.LlmThinkingMetadata"></a>
 
 ### LlmThinkingMetadata
-Thinking / reasoning block emitted by the model (e.g. Anthropic extended thinking,
-OpenAI o-series reasoning).
+Thinking / reasoning block emitted by the model (e.g. Anthropic extended thinking, OpenAI o-series reasoning).
 
 
 | Field | Type | Label | Description |
@@ -16376,12 +16147,7 @@ Session of a user interaction
 ### SessionFeedback
 A single piece of user feedback about a whole session or a single session step (turn).
 
-The rating is intentionally extensible: <code>rating</code> carries the thumbs signal surfaced in the UI
-today, while <code>score</code> and <code>categorical_value</code> allow richer scales (star / NPS / CSAT)
-to be added later without a schema change. The feedback is pinned to the exact forensic context it is
-about (<code>session_id</code>, <code>session_step_id</code>, <code>response_id</code>,
-<code>session_step_llm_telemetry_id</code>) so the full conversation state up to the feedback can be
-reconstructed from the already-persisted session step.
+The rating is intentionally extensible: <code>rating</code> carries the thumbs signal surfaced in the UI today, while <code>score</code> and <code>categorical_value</code> allow richer scales (star / NPS / CSAT) to be added later without a schema change. The feedback is pinned to the exact forensic context it is about (<code>session_id</code>, <code>session_step_id</code>, <code>response_id</code>, <code>session_step_llm_telemetry_id</code>) so the full conversation state up to the feedback can be reconstructed from the already-persisted session step.
 
 
 | Field | Type | Label | Description |
@@ -16615,6 +16381,33 @@ SessionStep is a single user interaction as part of a session.
 | modified_by | [string](#string) |  | User id in form of a valid UUID. |
 | audio_file_resources | [AudioFileResource](#ondewo.nlu.AudioFileResource) | repeated | audio file resources associated with the session step |
 | llm_telemetry_report | [LlmTelemetryReport](#ondewo.nlu.LlmTelemetryReport) |  | Aggregated LLM telemetry for this step (one entry per LLM invocation, plus turn-level totals). |
+| interruption | [SessionStepInterruption](#ondewo.nlu.SessionStepInterruption) |  | Read-only. How the step's turn was interrupted; set only when it was. The server fills it from the step it stored and ignores a value a client sends. |
+
+
+
+
+
+
+<a name="ondewo.nlu.SessionStepInterruption"></a>
+
+### SessionStepInterruption
+How a session step's turn was interrupted. Read-only; the server fills it from the step it stored.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| interrupted | [bool](#bool) |  | Whether the turn was interrupted: cancelled, or its answer was not heard in full. |
+| cancelled | [bool](#bool) |  | Whether the turn was cancelled by a <code>CancelTurn</code>. |
+| phase | [SessionStepInterruptionPhase](#ondewo.nlu.SessionStepInterruptionPhase) |  | The phase the turn was in when it was interrupted. |
+| turn_interruption_reason | [TurnInterruptionReason](#ondewo.nlu.TurnInterruptionReason) |  | Why the turn was interrupted. |
+| heard_report_revision | [int32](#int32) |  | <code>HeardReport.revision</code> of the report applied; <code>0</code> when none arrived. |
+| heard_text_precision | [HeardTextPrecision](#ondewo.nlu.HeardTextPrecision) |  | How the heard text of the applied report was determined. |
+| heard_char_count | [int32](#int32) |  | Unicode code points of the answer the user heard. |
+| total_char_count | [int32](#int32) |  | Unicode code points of the answer that was spoken, queued or skipped. |
+| generated_text | [string](#string) |  | The answer text as generated, before it was rewritten to the heard text. |
+| tools_in_flight | [string](#string) | repeated | The tools the turn called whose result was never recorded. |
+| skipped_sip_trigger_count | [int32](#int32) |  | Number of messages whose SIP trigger was not executed because the turn was interrupted first. |
+| caller_overlap_duration_in_s | [float](#float) |  | Duration of heard audio that was played after the user had started speaking, in seconds. |
 
 
 
@@ -16624,10 +16417,7 @@ SessionStep is a single user interaction as part of a session.
 <a name="ondewo.nlu.StreamingDetectIntentRequest"></a>
 
 ### StreamingDetectIntentRequest
-The top-level message sent by the client to the <code>StreamingDetectIntent</code> method.
-Multiple request messages should be sent in order:
-1.  The first message must contain <code>session</code>, <code>query_input</code> plus optionally <code>query_params</code> and/or <code>single_utterance</code>. The message must not contain <code>input_audio</code>.
-2.  If <code>query_input</code> was set to a streaming input audio config, all subsequent messages must contain only <code>input_audio</code>. Otherwise, finish the request stream.
+The top-level message sent by the client to the <code>StreamingDetectIntent</code> method. Multiple request messages should be sent in order: 1.  The first message must contain <code>session</code>, <code>query_input</code> plus optionally <code>query_params</code> and/or <code>single_utterance</code>. The message must not contain <code>input_audio</code>. 2.  If <code>query_input</code> was set to a streaming input audio config, all subsequent messages must contain only <code>input_audio</code>. Otherwise, finish the request stream.
 
 
 | Field | Type | Label | Description |
@@ -16648,10 +16438,7 @@ Multiple request messages should be sent in order:
 <a name="ondewo.nlu.StreamingDetectIntentResponse"></a>
 
 ### StreamingDetectIntentResponse
-The top-level message returned from the <code>StreamingDetectIntent</code> method.
-Multiple response messages can be returned in order:
-1.  If the input was set to streaming audio, the first one or more messages contain <code>recognition_result</code>. Each <code>recognition_result</code> represents a more complete transcript of what the user said. The last <code>recognition_result</code> has <code>is_final</code> set to <code>true</code>.
-2.  The next message contains <code>response_id</code>, <code>query_result</code> and optionally <code>webhook_status</code> if a WebHook was called.
+The top-level message returned from the <code>StreamingDetectIntent</code> method. Multiple response messages can be returned in order: 1.  If the input was set to streaming audio, the first one or more messages contain <code>recognition_result</code>. Each <code>recognition_result</code> represents a more complete transcript of what the user said. The last <code>recognition_result</code> has <code>is_final</code> set to <code>true</code>. 2.  The next message contains <code>response_id</code>, <code>query_result</code> and optionally <code>webhook_status</code> if a WebHook was called.
 
 
 | Field | Type | Label | Description |
@@ -16688,8 +16475,7 @@ Example:
 
 3.  transcript: &quot;to be&quot;
 
-4.  transcript: &quot;to be or not to be&quot;
-    is_final: true
+4.  transcript: &quot;to be or not to be&quot; is_final: true
 
 5.  transcript: &quot; that&apos;s&quot;
 
@@ -16697,17 +16483,13 @@ Example:
 
 7.  recognition_event_type: <code>RECOGNITION_EVENT_END_OF_SINGLE_UTTERANCE</code>
 
-8.  transcript: &quot; that is the question&quot;
-    is_final: true
+8.  transcript: &quot; that is the question&quot; is_final: true
 
 Only two of the responses contain final results (#4 and #8 indicated by <code>is_final: true</code>). Concatenating these generates the full transcript: <code>"to be or not to be that is the question"</code>.
 
 In each response we populate:
 
-<ul>
-    <li>for <code>MESSAGE_TYPE_TRANSCRIPT</code>: <code>transcript</code> and possibly <code>is_final</code>.</li>
-    <li>for <code>MESSAGE_TYPE_END_OF_SINGLE_UTTERANCE</code>: only <code>event_type</code>.</li>
-</ul>
+<ul> <li>for <code>MESSAGE_TYPE_TRANSCRIPT</code>: <code>transcript</code> and possibly <code>is_final</code>.</li> <li>for <code>MESSAGE_TYPE_END_OF_SINGLE_UTTERANCE</code>: only <code>event_type</code>.</li> </ul>
 
 
 | Field | Type | Label | Description |
@@ -16743,8 +16525,7 @@ Represents the natural language text to be processed.
 <a name="ondewo.nlu.TurnControl"></a>
 
 ### TurnControl
-Controls one turn of a session. Sent as <code>StreamingDetectIntentRequest.turn_control</code> on a call-length
-stream, or in an <code>InterruptTurnRequest</code>.
+Controls one turn of a session. Sent as <code>StreamingDetectIntentRequest.turn_control</code> on a call-length stream, or in an <code>InterruptTurnRequest</code>.
 
 
 | Field | Type | Label | Description |
@@ -16852,11 +16633,7 @@ Represents a video file resource (e.g., MP4, AVI).
 <a name="ondewo.nlu.WarmTransferIntroConfig"></a>
 
 ### WarmTransferIntroConfig
-The configuration of one warm transfer intro, as resolved by the caller of
-<code>PrepareWarmTransferIntro</code>. A text left empty (or unset, for an <code>optional</code> field) falls back
-to the agent's default text for the language (<code>Agent.warm_transfer_settings</code>), then to the built-in
-default. Texts are spoken to the target, never to the caller, except <code>caller_declined_message</code> and
-<code>caller_unreachable_message</code>.
+The configuration of one warm transfer intro, as resolved by the caller of <code>PrepareWarmTransferIntro</code>. A text left empty (or unset, for an <code>optional</code> field) falls back to the agent's default text for the language (<code>Agent.warm_transfer_settings</code>), then to the built-in default. Texts are spoken to the target, never to the caller, except <code>caller_declined_message</code> and <code>caller_unreachable_message</code>.
 
 
 | Field | Type | Label | Description |
@@ -16907,8 +16684,7 @@ The outcome of a warm transfer intro. Holds no intro text and no reason text.
 <a name="ondewo.nlu.AudioEncoding"></a>
 
 ### AudioEncoding
-Audio encoding of the audio content sent in the conversational query request.
-Refer to the <a href="/speech/docs/basics">Cloud Speech API documentation</a> for more details.
+Audio encoding of the audio content sent in the conversational query request. Refer to the <a href="/speech/docs/basics">Cloud Speech API documentation</a> for more details.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -17009,8 +16785,7 @@ The scope a feedback filter targets: session-level, step-level, or both.
 <a name="ondewo.nlu.FeedbackTimeGranularity"></a>
 
 ### FeedbackTimeGranularity
-The calendar granularity of a feedback time series. When set (non-unspecified) it overrides the
-fixed-width bucket_width_seconds on the request.
+The calendar granularity of a feedback time series. When set (non-unspecified) it overrides the fixed-width bucket_width_seconds on the request.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -17035,6 +16810,8 @@ How the heard text of a <code>HeardReport</code> was determined.
 | HEARD_TEXT_PRECISION_FULL | 2 | The whole answer was heard. |
 | HEARD_TEXT_PRECISION_ESTIMATED_SERVER | 3 | The played share of the audio was estimated by the client from when it handed the audio to the player, not measured by the player, and mapped proportionally onto the text. |
 | HEARD_TEXT_PRECISION_PROPORTIONAL | 4 | The played share of the audio was measured by the audio player and mapped proportionally onto the text. |
+| HEARD_TEXT_PRECISION_SENTENCE_ALIGNED | 5 | The played share of the audio was measured by the audio player and mapped onto the text through the speech synthesizer's per-segment text spans; proportionally only inside the segment that was cut. |
+| HEARD_TEXT_PRECISION_WORD_TIMED | 6 | The played share of the audio was measured by the audio player and mapped onto the text through the speech synthesizer's word timings. |
 
 
 
@@ -17068,8 +16845,7 @@ Where a safety finding was located in the LLM call.
 <a name="ondewo.nlu.ReasoningEffort"></a>
 
 ### ReasoningEffort
-Effort level for reasoning models (e.g. o1, o3). Controls the trade-off
-between speed and quality.
+Effort level for reasoning models (e.g. o1, o3). Controls the trade-off between speed and quality.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -17098,8 +16874,7 @@ Represents the options for views of resources.
 <a name="ondewo.nlu.Session.View"></a>
 
 ### Session.View
-Represents the options for views of a session.
-A session can be a sizable object. Therefore, we provide a resource view that does not return all data
+Represents the options for views of a session. A session can be a sizable object. Therefore, we provide a resource view that does not return all data
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -17112,14 +16887,26 @@ A session can be a sizable object. Therefore, we provide a resource view that do
 <a name="ondewo.nlu.SessionReview.View"></a>
 
 ### SessionReview.View
-Represents the options for views of a session_review.
-A session_review can be a sizable object. Therefore, we provide a resource view that does not return all data
+Represents the options for views of a session_review. A session_review can be a sizable object. Therefore, we provide a resource view that does not return all data
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
 | VIEW_UNSPECIFIED | 0 | Endpoints decide whether to return the full or the sparse view |
 | VIEW_FULL | 1 | All fields are populated. |
 | VIEW_SPARSE | 2 | Only some fields are populated in the response. |
+
+
+
+<a name="ondewo.nlu.SessionStepInterruptionPhase"></a>
+
+### SessionStepInterruptionPhase
+The phase a turn was in when it was interrupted.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| SESSION_STEP_INTERRUPTION_PHASE_UNSPECIFIED | 0 | Not set. |
+| SESSION_STEP_INTERRUPTION_PHASE_GENERATING | 1 | The turn was still being generated. |
+| SESSION_STEP_INTERRUPTION_PHASE_FINISHED | 2 | The turn had finished generating; its answer was being played. |
 
 
 
@@ -17139,8 +16926,7 @@ Type of the response message.
 <a name="ondewo.nlu.TranscriptionType"></a>
 
 ### TranscriptionType
-Identifies whether a transcription was produced by an automatic
-speech-to-text system or by a human annotator.
+Identifies whether a transcription was produced by an automatic speech-to-text system or by a human annotator.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -18823,7 +18609,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.AcousticModels"></a>
 
 ### AcousticModels
-<p>AcousticModels contains information about different types of acoustic models.</p>
+AcousticModels contains information about different types of acoustic models.
 
 
 | Field | Type | Label | Description |
@@ -18838,6 +18624,7 @@ gRPC service for QA functionalities.
 | s2t_cloud_service_google | [S2tCloudServiceGoogle](#ondewo.s2t.S2tCloudServiceGoogle) |  | Google cloud service inference settings. |
 | s2t_cloud_service_microsoft | [S2tCloudServiceMicrosoft](#ondewo.s2t.S2tCloudServiceMicrosoft) |  | Microsoft Azure cloud service inference settings. |
 | parakeet | [Parakeet](#ondewo.s2t.Parakeet) |  | Configuration for the Parakeet model. |
+| nemotron_streaming | [NemotronStreaming](#ondewo.s2t.NemotronStreaming) |  | Configuration for native cache-aware streaming of nemotron-3.5-asr-streaming (acoustic model type <code>nemotron_streaming</code>). Set only on a pipeline of that type; unset on every other pipeline. |
 
 
 
@@ -18847,7 +18634,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.AddDataToUserLanguageModelRequest"></a>
 
 ### AddDataToUserLanguageModelRequest
-<p>AddDataToUserLanguageModelRequest is used to request the addition of data to a user-specific language model.</p>
+AddDataToUserLanguageModelRequest is used to request the addition of data to a user-specific language model.
 
 
 | Field | Type | Label | Description |
@@ -18863,7 +18650,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.CkptFile"></a>
 
 ### CkptFile
-<p>CkptFile contains information about checkpoint files.</p>
+CkptFile contains information about checkpoint files.
 
 
 | Field | Type | Label | Description |
@@ -18878,7 +18665,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.CreateUserLanguageModelRequest"></a>
 
 ### CreateUserLanguageModelRequest
-<p>CreateUserLanguageModelRequest is used to request the creation of a new user-specific language model.</p>
+CreateUserLanguageModelRequest is used to request the creation of a new user-specific language model.
 
 
 | Field | Type | Label | Description |
@@ -18893,7 +18680,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.DeleteUserLanguageModelRequest"></a>
 
 ### DeleteUserLanguageModelRequest
-<p>DeleteUserLanguageModelRequest is used to request the deletion of a user-specific language model.</p>
+DeleteUserLanguageModelRequest is used to request the deletion of a user-specific language model.
 
 
 | Field | Type | Label | Description |
@@ -18908,7 +18695,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.LanguageModelPipelineId"></a>
 
 ### LanguageModelPipelineId
-<p>LanguageModelPipelineId contains information about a pipeline and its available language models.</p>
+LanguageModelPipelineId contains information about a pipeline and its available language models.
 
 
 | Field | Type | Label | Description |
@@ -18924,7 +18711,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.LanguageModels"></a>
 
 ### LanguageModels
-<p>LanguageModels contains information about language models.</p>
+LanguageModels contains information about language models.
 
 
 | Field | Type | Label | Description |
@@ -18943,7 +18730,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.ListS2tDomainsRequest"></a>
 
 ### ListS2tDomainsRequest
-<p>Request message to list available domains. Optionally also filters can be set.</p>
+Request message to list available domains. Optionally also filters can be set.
 
 
 | Field | Type | Label | Description |
@@ -18959,7 +18746,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.ListS2tDomainsResponse"></a>
 
 ### ListS2tDomainsResponse
-<p>Response message to list available domains</p>
+Response message to list available domains
 
 
 | Field | Type | Label | Description |
@@ -18974,7 +18761,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.ListS2tLanguageModelsRequest"></a>
 
 ### ListS2tLanguageModelsRequest
-<p>ListS2tLanguageModelsRequest is used to request a list of available language models for specified pipelines.</p>
+ListS2tLanguageModelsRequest is used to request a list of available language models for specified pipelines.
 
 
 | Field | Type | Label | Description |
@@ -18989,7 +18776,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.ListS2tLanguageModelsResponse"></a>
 
 ### ListS2tLanguageModelsResponse
-<p>ListS2tLanguageModelsResponse is used to return the available language models for specified pipelines.</p>
+ListS2tLanguageModelsResponse is used to return the available language models for specified pipelines.
 
 
 | Field | Type | Label | Description |
@@ -19004,7 +18791,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.ListS2tLanguagesRequest"></a>
 
 ### ListS2tLanguagesRequest
-<p>ListS2tLanguagesRequest is used to request a list of available languages. Optionally, filters can be set.</p>
+ListS2tLanguagesRequest is used to request a list of available languages. Optionally, filters can be set.
 
 
 | Field | Type | Label | Description |
@@ -19020,7 +18807,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.ListS2tLanguagesResponse"></a>
 
 ### ListS2tLanguagesResponse
-<p>Response message to list available languages</p>
+Response message to list available languages
 
 
 | Field | Type | Label | Description |
@@ -19035,8 +18822,9 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.ListS2tNormalizationPipelinesRequest"></a>
 
 ### ListS2tNormalizationPipelinesRequest
-<p>The request message for <code>ListS2tNormalizationPipelines</code>.</p>
-<p>Filter pipelines by attributes in request.</p>
+The request message for <code>ListS2tNormalizationPipelines</code>.
+
+Filter pipelines by attributes in request.
 
 
 | Field | Type | Label | Description |
@@ -19051,7 +18839,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.ListS2tNormalizationPipelinesResponse"></a>
 
 ### ListS2tNormalizationPipelinesResponse
-<p>The response message for <code>ListS2tNormalizationPipelines</code>.</p>
+The response message for <code>ListS2tNormalizationPipelines</code>.
 
 
 | Field | Type | Label | Description |
@@ -19066,7 +18854,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.ListS2tPipelinesRequest"></a>
 
 ### ListS2tPipelinesRequest
-<p>Request to list all speech-to-text pipelines. Optionally also filter criteria can be set</p>
+Request to list all speech-to-text pipelines. Optionally also filter criteria can be set
 
 
 | Field | Type | Label | Description |
@@ -19084,7 +18872,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.ListS2tPipelinesResponse"></a>
 
 ### ListS2tPipelinesResponse
-<p>ListS2tPipelinesResponse is used to return a list of all speech-to-text pipelines.</p>
+ListS2tPipelinesResponse is used to return a list of all speech-to-text pipelines.
 
 
 | Field | Type | Label | Description |
@@ -19099,7 +18887,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.Logging"></a>
 
 ### Logging
-<p>Logging contains configuration for logging.</p>
+Logging contains configuration for logging.
 
 
 | Field | Type | Label | Description |
@@ -19112,10 +18900,37 @@ gRPC service for QA functionalities.
 
 
 
+<a name="ondewo.s2t.NemotronStreaming"></a>
+
+### NemotronStreaming
+NemotronStreaming contains the configuration of native cache-aware streaming of nemotron-3.5-asr-streaming on Triton (acoustic model type <code>nemotron_streaming</code>): a stream keeps one Triton sequence per utterance open on the streaming model and sends every audio chunk to it once, instead of re-transcribing the growing utterance. The offline model serves everything else: the fallback when a sequence fails, the word timings of a final, and the non-streaming endpoints. Both models must be served by the same Triton inference server.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| triton_model_name | [string](#string) |  | Name of the Triton streaming model (sequence batcher; inputs <code>audio_chunk</code>, <code>language</code>, <code>lookahead</code>, output <code>transcription</code>: the whole text of the sequence so far, and optionally <code>detected_language</code>). |
+| triton_model_version | [string](#string) | optional | Version of the Triton streaming model. Unset: &quot;1&quot;. |
+| offline_triton_model_name | [string](#string) |  | Name of the Triton offline model, with the input and output contract of the Parakeet model. |
+| offline_triton_model_version | [string](#string) | optional | Version of the Triton offline model. Unset: &quot;1&quot;. |
+| check_status_timeout | [int64](#int64) | optional | Timeout in seconds for checking the status of both models at start-up. Unset: 2. |
+| triton_server_host | [string](#string) |  | Host name of the triton inference server that serves both models |
+| triton_server_port | [int64](#int64) | optional | Port number of the triton inference server that serves both models. Unset: 8001. |
+| language | [string](#string) | optional | Language prompt sent at the start of each sequence: a locale of the model (BCP-47, e.g. &apos;de-DE&apos;) or &apos;auto&apos;. Unset: &apos;de-DE&apos;. A request overrides it with <code>TranscribeRequestConfig.language</code>. |
+| lookahead | [int64](#int64) | optional | Right context of the streaming model in 80 ms frames (0, 1, 3, 6 or 13; chunks of 80, 160, 320, 560 or 1120 ms), sent at the start of each sequence. Unset: the default of the model. A request overrides it with <code>TranscribeRequestConfig.acoustic_model_lookahead</code>. |
+| word_timing | [string](#string) | optional | Where the word timings of a final come from: &apos;offline&apos; (one offline transcription of the utterance, run concurrently with the end of the sequence, only when the client asks for word timings) or &apos;none&apos; (no word timings). Unset: &apos;offline&apos;. |
+| final_from_offline | [bool](#bool) |  | Take the text of every final from the offline transcription too (one offline call per final, whether or not word timings are asked for). Defaults to false: the final is the text of the streaming model. |
+| apply_transcribe_not_final_period | [bool](#bool) |  | Emit a non-final transcription at most once per <code>transcribe_not_final_period_seconds</code> of audio. Defaults to false: a non-final transcription after every processed audio chunk whose text changed. |
+| request_timeout_seconds | [float](#float) | optional | Client timeout in seconds of one request to the streaming model; a timeout counts as a failure of the sequence (fallback to the offline model). Must be positive. Unset: 10. |
+
+
+
+
+
+
 <a name="ondewo.s2t.OpenaiLlmOptions"></a>
 
 ### OpenaiLlmOptions
-<p>Configuration options for OpenAI client chat completion requests used in turn detection and LLM post-processing.</p>
+Configuration options for OpenAI client chat completion requests used in turn detection and LLM post-processing.
 
 
 | Field | Type | Label | Description |
@@ -19195,7 +19010,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.Parakeet"></a>
 
 ### Parakeet
-<p>Parakeet contains information about the Parakeet model.</p>
+Parakeet contains information about the Parakeet model.
 
 
 | Field | Type | Label | Description |
@@ -19214,7 +19029,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.PostProcessing"></a>
 
 ### PostProcessing
-<p>PostProcessing contains the configuration for post-processing.</p>
+PostProcessing contains the configuration for post-processing.
 
 
 | Field | Type | Label | Description |
@@ -19230,7 +19045,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.PostProcessingOptions"></a>
 
 ### PostProcessingOptions
-<p>Configuration of the post-processing options</p>
+Configuration of the post-processing options
 
 
 | Field | Type | Label | Description |
@@ -19248,7 +19063,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.PostProcessors"></a>
 
 ### PostProcessors
-<p>PostProcessors contains configurations for post-processors.</p>
+PostProcessors contains configurations for post-processors.
 
 
 | Field | Type | Label | Description |
@@ -19262,10 +19077,67 @@ gRPC service for QA functionalities.
 
 
 
+<a name="ondewo.s2t.ProcessingMetrics"></a>
+
+### ProcessingMetrics
+ProcessingMetrics are the measurements and decisions of the server's processing steps for one response (<code>TranscribeStreamResponse.processing_metrics</code>, <code>TranscribeFileResponse.processing_metrics</code>), requested with <code>TranscriptionReturnOptions.return_processing_metrics</code>. Each step is one call of one component, in the order the server ran them. The server collects them with timers only, at no extra model call.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| steps | [ProcessingStep](#ondewo.s2t.ProcessingStep) | repeated | The steps, in the order they started. Which steps a response carries: see the field that holds this message. |
+| dropped_steps | [int32](#int32) |  | Steps recorded but not sent, because the steps of one utterance exceeded the server's cap (the oldest ones are dropped first, e.g. voice activity searches of a long silence). 0 normally. |
+| audio_received_seconds | [double](#double) |  | Seconds of audio the server had received when it built this response (TranscribeFile: the file's duration). |
+| elapsed_seconds | [double](#double) |  | Seconds since the request started (the stream's first request, or the file request) when the server built this response. For a client that streams in real time, <code>elapsed_seconds - audio_received_seconds</code> is how far the server lags behind the audio. |
+
+
+
+
+
+
+<a name="ondewo.s2t.ProcessingStep"></a>
+
+### ProcessingStep
+ProcessingStep is one call of one processing component of the server: what it took, what it scored and what it decided. The component and step names and the decision values are listed in the ondewo-s2t documentation (<code>docs/PROCESSING_METRICS.md</code>); a newer server may add names, so a client must accept unknown ones.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| component | [string](#string) |  | The component, e.g. <code>preprocessing</code>, <code>vad</code>, <code>acoustic_model</code>, <code>word_timing</code>, <code>turn_detection</code>, <code>target_speaker_detection</code>, <code>postprocessing</code>, <code>utterance</code>, <code>response</code>. |
+| step | [string](#string) |  | The step within the component, e.g. <code>end_search</code> of <code>vad</code>, <code>partial</code> or <code>final</code> of <code>acoustic_model</code>, <code>verdict</code> of <code>turn_detection</code>. |
+| stream_time_seconds | [double](#double) |  | Seconds of audio of the stream the server had processed when the step ran (the end of the newest processed chunk; TranscribeFile: the file's duration). |
+| start_seconds | [double](#double) |  | When the step started, in seconds since the request started. |
+| duration_ms | [double](#double) |  | How long the step took, in milliseconds (wall clock, including waiting for a remote model). |
+| score | [double](#double) | optional | The component's score where it has one: the end-of-turn probability of a turn detector, the speaker similarity of target speaker detection, the confidence of an acoustic model that returns one. Unset otherwise. |
+| threshold | [double](#double) | optional | The threshold the score was compared with, where the decision is a threshold on the score. Unset otherwise. |
+| decision | [string](#string) |  | What the step decided, e.g. <code>found</code> / <code>not_found</code> (voice activity detection), <code>finished</code> / <code>not_finished</code> (turn detection), <code>accepted</code> / <code>rejected</code> (target speaker detection), <code>changed</code> / <code>unchanged</code> (post-processing). Empty for a step that only measures. |
+| details | [ProcessingStep.DetailsEntry](#ondewo.s2t.ProcessingStep.DetailsEntry) | repeated | Further measurements of the step as text, e.g. <code>audio_seconds</code>, <code>model</code>, <code>boundary_seconds</code>. Never the transcription or any other content of the caller's speech. |
+
+
+
+
+
+
+<a name="ondewo.s2t.ProcessingStep.DetailsEntry"></a>
+
+### ProcessingStep.DetailsEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [string](#string) |  |  |
+
+
+
+
+
+
 <a name="ondewo.s2t.PtFiles"></a>
 
 ### PtFiles
-<p>PtFiles contains information about PT files.</p>
+PtFiles contains information about PT files.
 
 
 | Field | Type | Label | Description |
@@ -19281,8 +19153,9 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.Pyannote"></a>
 
 ### Pyannote
-<p>Pyannote contains configuration for the Pyannote voice activity detection model.</p>
-<p>Library: <a href="https://github.com/pyannote/pyannote-audio/blob/develop/tutorials/voice_activity_detection.ipynb">pyannote-audio</a></p>
+Pyannote contains configuration for the Pyannote voice activity detection model.
+
+Library: <a href="https://github.com/pyannote/pyannote-audio/blob/develop/tutorials/voice_activity_detection.ipynb">pyannote-audio</a>
 
 
 | Field | Type | Label | Description |
@@ -19302,7 +19175,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tCloudProviderConfig"></a>
 
 ### S2tCloudProviderConfig
-<p>Configuration for cloud provider settings for Speech-to-Text (S2T).</p>
+Configuration for cloud provider settings for Speech-to-Text (S2T).
 
 
 | Field | Type | Label | Description |
@@ -19320,7 +19193,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tCloudProviderConfigAmazon"></a>
 
 ### S2tCloudProviderConfigAmazon
-<p>Configuration details specific to the Amazon web service speech-to-text provider.</p>
+Configuration details specific to the Amazon web service speech-to-text provider.
 
 
 | Field | Type | Label | Description |
@@ -19338,7 +19211,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tCloudProviderConfigDeepgram"></a>
 
 ### S2tCloudProviderConfigDeepgram
-<p>Configuration details specific to the Deepgram speech-to-text provider.</p>
+Configuration details specific to the Deepgram speech-to-text provider.
 
 
 | Field | Type | Label | Description |
@@ -19357,7 +19230,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tCloudProviderConfigGoogle"></a>
 
 ### S2tCloudProviderConfigGoogle
-<p>Configuration details specific to the Google speech-to-text provider.</p>
+Configuration details specific to the Google speech-to-text provider.
 
 
 | Field | Type | Label | Description |
@@ -19376,7 +19249,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tCloudProviderConfigMicrosoft"></a>
 
 ### S2tCloudProviderConfigMicrosoft
-<p>Configuration details specific to the Microsoft Azure speech-to-text provider.</p>
+Configuration details specific to the Microsoft Azure speech-to-text provider.
 
 
 | Field | Type | Label | Description |
@@ -19392,7 +19265,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tCloudServiceAmazon"></a>
 
 ### S2tCloudServiceAmazon
-<p>S2tCloudServiceAmazon message contains settings for the Amazon web service Cloud service inference.</p>
+S2tCloudServiceAmazon message contains settings for the Amazon web service Cloud service inference.
 
 
 | Field | Type | Label | Description |
@@ -19412,7 +19285,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tCloudServiceDeepgram"></a>
 
 ### S2tCloudServiceDeepgram
-<p>S2tCloudServiceDeepgram message contains settings for the Deepgram Cloud service inference.</p>
+S2tCloudServiceDeepgram message contains settings for the Deepgram Cloud service inference.
 
 
 | Field | Type | Label | Description |
@@ -19433,7 +19306,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tCloudServiceGoogle"></a>
 
 ### S2tCloudServiceGoogle
-<p>S2tCloudServiceGoogle message contains settings for the Google Cloud service inference.</p>
+S2tCloudServiceGoogle message contains settings for the Google Cloud service inference.
 
 
 | Field | Type | Label | Description |
@@ -19454,7 +19327,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tCloudServiceMicrosoft"></a>
 
 ### S2tCloudServiceMicrosoft
-<p>S2tCloudServiceMicrosoft message contains settings for the Microsoft Azure Cloud service inference.</p>
+S2tCloudServiceMicrosoft message contains settings for the Microsoft Azure Cloud service inference.
 
 
 | Field | Type | Label | Description |
@@ -19471,7 +19344,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tDescription"></a>
 
 ### S2tDescription
-<p>S2tDescription contains descriptive information about the speech-to-text pipeline.</p>
+S2tDescription contains descriptive information about the speech-to-text pipeline.
 
 
 | Field | Type | Label | Description |
@@ -19489,7 +19362,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tGetServiceInfoResponse"></a>
 
 ### S2tGetServiceInfoResponse
-<p>S2tGetServiceInfoResponse is used to return version information about the speech-to-text service.</p>
+S2tGetServiceInfoResponse is used to return version information about the speech-to-text service.
 
 
 | Field | Type | Label | Description |
@@ -19504,7 +19377,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tInference"></a>
 
 ### S2tInference
-<p>S2tInference contains information about inference models used in the speech-to-text pipeline.</p>
+S2tInference contains information about inference models used in the speech-to-text pipeline.
 
 
 | Field | Type | Label | Description |
@@ -19521,7 +19394,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tLlmPostProcessing"></a>
 
 ### S2tLlmPostProcessing
-<p>S2tLlmPostProcessing contains configuration for the speech-to-text postprocessing with LLM.</p>
+S2tLlmPostProcessing contains configuration for the speech-to-text postprocessing with LLM.
 
 
 | Field | Type | Label | Description |
@@ -19547,7 +19420,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions"></a>
 
 ### S2tLlmPostProcessingInverseNormalizationOptions
-<p>Configuration of the options to inverse-normalization task in LLM post-processing.</p>
+Configuration of the options to inverse-normalization task in LLM post-processing.
 
 
 | Field | Type | Label | Description |
@@ -19568,7 +19441,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tLlmPostProcessingNormalizationOptions"></a>
 
 ### S2tLlmPostProcessingNormalizationOptions
-<p>Configuration of the options to normalization task in LLM post-processing.</p>
+Configuration of the options to normalization task in LLM post-processing.
 
 
 | Field | Type | Label | Description |
@@ -19589,9 +19462,7 @@ gRPC service for QA functionalities.
 <a name="ondewo.s2t.S2tLlmPostProcessingSubTaskOptions"></a>
 
 ### S2tLlmPostProcessingSubTaskOptions
-<p>Common configuration for an individual LLM post-processing sub-task (e.g. email, phone number,
-date and time, credit card number, social security number, time zone).
-Used by both normalization and inverse-normalization tasks.</p>
+Common configuration for an individual LLM post-processing sub-task (e.g. email, phone number, date and time, credit card number, social security number, time zone). Used by both normalization and inverse-normalization tasks.
 
 
 | Field | Type | Label | Description |
@@ -19607,7 +19478,7 @@ Used by both normalization and inverse-normalization tasks.</p>
 <a name="ondewo.s2t.S2tLlmPostProcessingSummarizationOptions"></a>
 
 ### S2tLlmPostProcessingSummarizationOptions
-<p>Configuration of the options to summarization task in LLM post-processing.</p>
+Configuration of the options to summarization task in LLM post-processing.
 
 
 | Field | Type | Label | Description |
@@ -19625,7 +19496,7 @@ Used by both normalization and inverse-normalization tasks.</p>
 <a name="ondewo.s2t.S2tLlmPostProcessingTranslationOptions"></a>
 
 ### S2tLlmPostProcessingTranslationOptions
-<p>Configuration of the options to translation task in LLM post-processing.</p>
+Configuration of the options to translation task in LLM post-processing.
 
 
 | Field | Type | Label | Description |
@@ -19642,7 +19513,7 @@ Used by both normalization and inverse-normalization tasks.</p>
 <a name="ondewo.s2t.S2tNormalization"></a>
 
 ### S2tNormalization
-<p>S2tNormalization contains configuration for the speech-to-text normalization.</p>
+S2tNormalization contains configuration for the speech-to-text normalization.
 
 
 | Field | Type | Label | Description |
@@ -19658,7 +19529,7 @@ Used by both normalization and inverse-normalization tasks.</p>
 <a name="ondewo.s2t.S2tPipelineId"></a>
 
 ### S2tPipelineId
-<p>The pipeline id for a specific pipeline configuration</p>
+The pipeline id for a specific pipeline configuration
 
 
 | Field | Type | Label | Description |
@@ -19673,11 +19544,11 @@ Used by both normalization and inverse-normalization tasks.</p>
 <a name="ondewo.s2t.Silero"></a>
 
 ### Silero
-<p>Silero contains configuration for the Silero voice activity detection model.</p>
-<p>Unlike <code>Pyannote</code>, Silero is configured with its own parameters rather than
-<code>(min_duration_on, min_duration_off)</code>. They carry exactly the meaning they have
-upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
-<p>Library: <a href="https://github.com/snakers4/silero-vad">silero-vad</a></p>
+Silero contains configuration for the Silero voice activity detection model.
+
+Unlike <code>Pyannote</code>, Silero is configured with its own parameters rather than <code>(min_duration_on, min_duration_off)</code>. They carry exactly the meaning they have upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.
+
+Library: <a href="https://github.com/snakers4/silero-vad">silero-vad</a>
 
 
 | Field | Type | Label | Description |
@@ -19699,7 +19570,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.Speech2TextConfig"></a>
 
 ### Speech2TextConfig
-<p>Speech2TextConfig is a configuration message for the speech-to-text pipeline</p>
+Speech2TextConfig is a configuration message for the speech-to-text pipeline
 
 
 | Field | Type | Label | Description |
@@ -19721,7 +19592,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.StreamingServer"></a>
 
 ### StreamingServer
-<p>StreamingServer contains information about the streaming server.</p>
+StreamingServer contains information about the streaming server.
 
 
 | Field | Type | Label | Description |
@@ -19739,7 +19610,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.StreamingSpeechRecognition"></a>
 
 ### StreamingSpeechRecognition
-<p>StreamingSpeechRecognition contains information about streaming speech recognition settings.</p>
+StreamingSpeechRecognition contains information about streaming speech recognition settings.
 
 
 | Field | Type | Label | Description |
@@ -19760,7 +19631,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.SymSpell"></a>
 
 ### SymSpell
-<p>SymSpell contains configuration for the SymSpell spelling correction.</p>
+SymSpell contains configuration for the SymSpell spelling correction.
 
 
 | Field | Type | Label | Description |
@@ -19777,7 +19648,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TrainUserLanguageModelRequest"></a>
 
 ### TrainUserLanguageModelRequest
-<p>TrainUserLanguageModelRequest is used to request the training of a user-specific language model.</p>
+TrainUserLanguageModelRequest is used to request the training of a user-specific language model.
 
 
 | Field | Type | Label | Description |
@@ -19793,7 +19664,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscribeFileRequest"></a>
 
 ### TranscribeFileRequest
-<p>A request to transcribe an audio file</p>
+A request to transcribe an audio file
 
 
 | Field | Type | Label | Description |
@@ -19809,7 +19680,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscribeFileResponse"></a>
 
 ### TranscribeFileResponse
-<p>The response message for a transcribe file request</p>
+The response message for a transcribe file request
 
 
 | Field | Type | Label | Description |
@@ -19817,6 +19688,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 | transcriptions | [Transcription](#ondewo.s2t.Transcription) | repeated | List of transcriptions with confidence level |
 | time | [float](#float) |  | The time the transcription took |
 | audio_uuid | [string](#string) |  | id of the transcribed audio file |
+| processing_metrics | [ProcessingMetrics](#ondewo.s2t.ProcessingMetrics) |  | What the server's processing steps measured and decided for this file: every step of the request. Sent only when the request set <code>TranscriptionReturnOptions.return_processing_metrics</code>; unset otherwise. |
 
 
 
@@ -19826,7 +19698,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscribeRequestConfig"></a>
 
 ### TranscribeRequestConfig
-<p>Configuration for a request to transcribe audio</p>
+Configuration for a request to transcribe audio
 
 
 | Field | Type | Label | Description |
@@ -19836,12 +19708,14 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 | language_model_name | [string](#string) |  | Name of the language model |
 | post_processing | [PostProcessingOptions](#ondewo.s2t.PostProcessingOptions) |  | The postprocessing options |
 | utterance_detection | [UtteranceDetectionOptions](#ondewo.s2t.UtteranceDetectionOptions) |  | The utterance detection options |
-| pyannote | [Pyannote](#ondewo.s2t.Pyannote) |  | Voice activity detection with pyannote |
+| pyannote | [Pyannote](#ondewo.s2t.Pyannote) |  | Voice activity detection with pyannote. Applies when the voice activity detection of the pipeline is Pyannote. On a pipeline whose voice activity detection is Silero the server ignores these options (it logs a warning) and keeps the pipeline&apos;s Silero settings: send <code>silero</code> there. |
+| silero | [Silero](#ondewo.s2t.Silero) |  | Voice activity detection with silero. Applies when the voice activity detection of the pipeline is Silero (e.g. the native nemotron streaming pipelines). Each field that is set overrides the pipeline value for this request, an unset optional field keeps the pipeline value: <code>threshold</code> (in [0, 1]), <code>min_speech_duration_ms</code>, <code>min_silence_duration_ms</code> and <code>speech_pad_ms</code> (each &gt;= 0); a value out of range is refused (INVALID_ARGUMENT). <code>min_silence_duration_ms</code> also sets the silence after which the server ends an utterance and the lower bound of the hold after a turn judged not finished, as <code>Pyannote.min_duration_off</code> does on a Pyannote pipeline. <code>model_name</code>, <code>min_audio_size</code>, <code>triton_server_host</code> and <code>triton_server_port</code> are not read from a request: the pipeline&apos;s are used. On a pipeline whose voice activity detection is Pyannote these options are refused (INVALID_ARGUMENT): send <code>pyannote</code> there. |
 | return_options | [TranscriptionReturnOptions](#ondewo.s2t.TranscriptionReturnOptions) |  | The transcribe return options |
-| language | [string](#string) | optional | Optional. Specify language of transcription to return |
+| language | [string](#string) | optional | Optional. Specify language of transcription to return. For a multilingual acoustic model the language of the audio: a locale such as &apos;de-DE&apos; (nemotron-3.5-asr-streaming: one of its 40 locales, or a bare code such as &apos;de&apos;). Nemotron also takes &apos;auto&apos;: the model detects the language itself and every transcription returns it in <code>Transcription.detected_language</code>. Unset: the language of the pipeline. A language the acoustic model does not support is refused (INVALID_ARGUMENT). |
 | task | [string](#string) | optional | Optional. Specify task of s2t model, e.g. &apos;transcribe&apos; and &apos;translate&apos; |
 | s2t_service_config | [google.protobuf.Struct](#google.protobuf.Struct) | optional | Optional. <code>s2t_service_config</code> provides the configuration of the service such as API key, bearer tokens, JWT, and other header information as key value pairs, e.g., <pre><code>MY_API_KEY=&apos;LKJDIFe244LKJOI&apos;</code></pre> For Amazon S2T service, the following arguments should be passed in form of a dict: <ul> <li><code>aws_access_key_id</code> (required) Access key id to access Amazon Web Service.</li> <li><code>aws_secret_access_key</code> (required) Secret access key to access Amazon Web Service.</li> <li><code>region</code> (required) Region name of Amazon Server.</li> </ul> Example: <code>s2t_config_service={&apos;aws_access_key_id&apos;: &apos;YOUR_AWS_ACCESS_KEY_ID&apos;, &apos;aws_secret_access_key&apos;: &apos;YOUR_AWS_SECRET_ACCESS_KEY&apos;, &apos;region&apos;: &apos;YOUR_AMAZON_SERVER_REGION_NAME&apos;}</code> For Deepgram S2T service, the following argument should be passed in form of a dict: <ul> <li><code>api_key</code> (required) API key of Deepgram account to access Deepgram S2T service.</li> </ul> Example: <code>s2t_config_service={&apos;api_key&apos;: &apos;YOUR_DEEPGRAM_API_KEY&apos;}</code> <br> For Google cloud S2T service, the following arguments should be passed in form of a dict: <ul> <li><code>api_key</code> (required) API key of Google cloud to access its S2T service.</li> <li><code>api_endpoint</code> (optional) Regional API endpoint of Google cloud S2T service. (Defaults to &apos;eu-speech.googleapis.com&apos;)</li> </ul> Example: <code>s2t_config_service={&apos;api_key&apos;: &apos;YOUR_GOOGLE_CLOUD_API_KEY&apos;, &apos;api_endpoint&apos;: &apos;YOUR_GOOGLE_CLOUD_API_ENDPOINT&apos;}</code> For Microsoft Azure S2T service, the following arguments should be passed in form of a dict: <ul> <li><code>subscription_key</code> (required) Subscription key to access Microsoft Azure Service.</li> <li><code>region</code> (required) Region name of Microsoft Azure Server.</li> </ul> Example: <code>s2t_config_service={&apos;subscription_key&apos;: &apos;YOUR_MICROSOFT_AZURE_SUBSCRIPTION_KEY&apos;, &apos;region&apos;: &apos;YOUR_MICROSOFT_AZURE_SERVER_REGION_NAME&apos;}</code> Note: ondewo-s2t will raise an error if you don&apos;t pass any of the required arguments above. |
 | s2t_cloud_provider_config | [S2tCloudProviderConfig](#ondewo.s2t.S2tCloudProviderConfig) | optional | Optional. Defines the cloud provider&apos;s specific configuration for using speech to text cloud services. The default value is None. |
+| acoustic_model_lookahead | [int64](#int64) | optional | Optional. The lookahead of a streaming acoustic model: its right attention context in encoder frames, which sets the size of the audio chunk the model needs before it emits text, and so its latency (the larger, the more accurate). nemotron-3.5-asr-streaming (pipelines of acoustic model type <code>nemotron_streaming</code>, and type <code>parakeet</code> pipelines served by a nemotron Triton model) has 80 ms frames and supports 0 (80 ms chunk), 1 (160 ms), 3 (320 ms), 6 (560 ms) and 13 (1120 ms). Unset: the lookahead of the pipeline. A value the acoustic model does not support, or any value for an acoustic model without a lookahead, is refused (INVALID_ARGUMENT). Not to be confused with <code>UtteranceDetectionOptions.min_audio_chunk_size</code>, the cadence at which the server processes the audio of a stream. |
 
 
 
@@ -19851,7 +19725,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscribeStreamRequest"></a>
 
 ### TranscribeStreamRequest
-<p>Request to transcribe an audio stream</p>
+Request to transcribe an audio stream
 
 
 | Field | Type | Label | Description |
@@ -19869,7 +19743,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscribeStreamResponse"></a>
 
 ### TranscribeStreamResponse
-<p>The response message of a stream transcription</p>
+The response message of a stream transcription
 
 
 | Field | Type | Label | Description |
@@ -19882,6 +19756,8 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 | utterance_start | [bool](#bool) |  | is it a start of the utterance |
 | audio_uuid | [string](#string) |  | id of the transcribed audio file |
 | end_of_speech_candidate | [bool](#bool) |  | Whether this response is an end-of-speech candidate. Sent only when the request set <code>TranscriptionReturnOptions.return_end_of_speech_candidate</code>, only under server-side turn detection, and only on the chunk where the server found the end of the caller's speech and its turn detector held the utterance open (not finished, an uncertain hold band, or the minimum endpointing delay), so the final may follow seconds later. Not sent without turn detection, when the detector judges the turn finished (the final is then sent on that same chunk), or while the utterance has no text yet. Never set on a final. At most once per pause: if the caller resumes speaking and pauses again, the next pause may send another one. With non-final results on, it is a FLAG on the non-final response the server sends for that chunk anyway, so it is an ordinary partial plus the hint, not an extra response; with non-final results off, the server sends one non-final response carrying the current text in <code>transcriptions</code>. It is a hint, not a commit: the utterance's final still follows, or the utterance continues if the caller resumes, and the final text may differ. Always false otherwise. |
+| turn_decision | [TurnDecision](#ondewo.s2t.TurnDecision) |  | The server's decision about the caller's turn on this chunk. Sent only when the request set <code>TranscriptionReturnOptions.return_turn_decisions</code>: on every final, saying why the utterance ended, and on every chunk where the turn detector kept the utterance open (not finished, no verdict, the dictation guard, a hold), including each new verdict of a detector that is asked again while the utterance is held. With non-final results on it rides on the response the server sends for that chunk anyway; where the chunk would send nothing, one non-final response carries it with the text so far in <code>transcriptions</code>. Unset otherwise. |
+| processing_metrics | [ProcessingMetrics](#ondewo.s2t.ProcessingMetrics) |  | What the server's processing steps measured and decided for this response. Sent only when the request set <code>TranscriptionReturnOptions.return_processing_metrics</code>, on every response of the stream. A non-final response carries the steps recorded since the previous response; a final carries every step of its utterance, i.e. every step since the previous final, including those already sent on the utterance's non-final responses, so a final alone describes its utterance completely. Steps of chunks that sent no response (silence between utterances, a buffered chunk) are carried by the next response. Unset otherwise. (Field 10 is <code>turn_decision</code> of ondewo-s2t-api 7.7.0.) |
 | config | [TranscribeRequestConfig](#ondewo.s2t.TranscribeRequestConfig) |  | The configuration for the transcription |
 
 
@@ -19892,7 +19768,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.Transcription"></a>
 
 ### Transcription
-<p>The transcription message</p>
+The transcription message
 
 
 | Field | Type | Label | Description |
@@ -19901,6 +19777,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 | confidence_score | [float](#float) |  | The corresponding confidence score. The confidence estimate between 0.0 and 1.0. A higher number indicates an estimated greater likelihood that the recognized words are correct. |
 | words | [WordDetail](#ondewo.s2t.WordDetail) | repeated | List of the words of transcription with their confidence scores and probable alternatives |
 | alternatives | [TranscriptionAlternative](#ondewo.s2t.TranscriptionAlternative) | repeated | List of alternative transcriptions, confidence scores, words timings and alternative words |
+| detected_language | [string](#string) |  | The language the acoustic model detected in the audio of this transcription, as a locale such as &apos;de-DE&apos;. Set by acoustic models that detect the language (nemotron-3.5-asr-streaming, mainly with <code>TranscribeRequestConfig.language</code> &apos;auto&apos;: the language of the last sentence it finished, after its terminal punctuation). Empty when the model detected none (e.g. no sentence finished yet in a non-final transcription) or does not detect languages. |
 
 
 
@@ -19910,7 +19787,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscriptionAlternative"></a>
 
 ### TranscriptionAlternative
-<p>The alternative transcription message</p>
+The alternative transcription message
 
 
 | Field | Type | Label | Description |
@@ -19927,7 +19804,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TranscriptionReturnOptions"></a>
 
 ### TranscriptionReturnOptions
-<p>Configuration of the return values of a transcribe request</p>
+Configuration of the return values of a transcribe request
 
 
 | Field | Type | Label | Description |
@@ -19941,6 +19818,27 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 | return_alternative_words_nr | [int32](#int32) |  | Optional. Number of alternative words to results |
 | return_word_timing | [bool](#bool) |  | Optional. Whether or not to return timestamps of start and end of the words. Only used in TranscribeFile. |
 | return_end_of_speech_candidate | [bool](#bool) |  | Optional. Whether the server should send an end-of-speech candidate on a stream (see <code>TranscribeStreamResponse.end_of_speech_candidate</code> for what is sent and when). Only used in TranscribeStream, and only acted on under server-side turn detection. Fixed per stream, like <code>return_start_of_speech</code>: the server completes each request config from the one in effect, so a later request without <code>return_options</code> keeps it, but a later <code>return_options</code> block replaces every return option at once and must repeat this field, or the candidate stops for the rest of the stream. Defaults to false: no candidate is sent, exactly as before this field existed. |
+| return_turn_decisions | [bool](#bool) |  | Optional. Whether the server reports its turn decisions on a stream (see <code>TranscribeStreamResponse.turn_decision</code> for what is sent and when): why each utterance ended, and each verdict of the turn detector that kept an utterance open. Only used in TranscribeStream. Meant for diagnosis, e.g. a test console. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later <code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to false: no decision is sent, exactly as before this field existed. |
+| return_processing_metrics | [bool](#bool) |  | Optional. Whether the server reports what each of its processing steps measured and decided (<code>ProcessingMetrics</code>): audio pre-processing, voice activity detection, acoustic model calls, word timing, turn detection, target speaker detection, post-processing and the response itself, each with its latency, its score and threshold where the component has one, and its decision. Used in TranscribeStream (<code>TranscribeStreamResponse.processing_metrics</code>) and TranscribeFile (<code>TranscribeFileResponse.processing_metrics</code>). Meant for diagnosis and benchmarks; the server measures with timers only and makes no extra model call for it. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later <code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to false: no metrics are collected or sent, exactly as before this field existed. (Field 10 is <code>return_turn_decisions</code> of ondewo-s2t-api 7.7.0.) |
+
+
+
+
+
+
+<a name="ondewo.s2t.TurnDecision"></a>
+
+### TurnDecision
+TurnDecision is what the server decided about the caller's turn on one chunk of a stream (see <code>TranscribeStreamResponse.turn_decision</code>): why an utterance ended, or why it was kept open.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| outcome | [TurnDecision.Outcome](#ondewo.s2t.TurnDecision.Outcome) |  | What the server decided. |
+| turn_detector | [TurnDecision.TurnDetector](#ondewo.s2t.TurnDecision.TurnDetector) |  | The turn detector of the stream, also on outcomes it did not decide (e.g. <code>OUTCOME_SILENCE_LIMIT</code>). |
+| end_of_turn_probability | [float](#float) | optional | The end-of-turn probability the turn detector gave on this chunk, 0 - 1. Unset when it gave none on this chunk: a chat LLM answers only yes or no, and <code>OUTCOME_NO_VERDICT</code>, <code>OUTCOME_DICTATION_GUARD</code> and a final the detector was not asked for carry none. |
+| end_of_turn_probability_threshold | [float](#float) | optional | The threshold <code>end_of_turn_probability</code> was compared with. Set exactly when the probability is. |
+| silence_seconds | [float](#float) |  | Seconds from the end of the caller's speech, as the voice activity detection placed it, to the end of this chunk. 0 while the caller is still speaking (e.g. <code>OUTCOME_MAX_UTTERANCE_DURATION</code>). |
 
 
 
@@ -19950,8 +19848,7 @@ upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
 <a name="ondewo.s2t.TurnDetectionChatLlmOptions"></a>
 
 ### TurnDetectionChatLlmOptions
-<p>TurnDetectionChatLlmOptions configures a chat LLM as the turn detector: the LLM is asked, with the prompts
-below and the transcription of the turn, whether the caller has finished.</p>
+TurnDetectionChatLlmOptions configures a chat LLM as the turn detector: the LLM is asked, with the prompts below and the transcription of the turn, whether the caller has finished.
 
 
 | Field | Type | Label | Description |
@@ -19968,8 +19865,7 @@ below and the transcription of the turn, whether the caller has finished.</p>
 <a name="ondewo.s2t.TurnDetectionContextTurn"></a>
 
 ### TurnDetectionContextTurn
-<p>One turn of the conversation context of the turn detection, read only by
-<code>TurnDetectionEndOfUtteranceLlmOptions</code>.</p>
+One turn of the conversation context of the turn detection, read only by <code>TurnDetectionEndOfUtteranceLlmOptions</code>.
 
 
 | Field | Type | Label | Description |
@@ -19985,9 +19881,7 @@ below and the transcription of the turn, whether the caller has finished.</p>
 <a name="ondewo.s2t.TurnDetectionConversationContext"></a>
 
 ### TurnDetectionConversationContext
-<p>TurnDetectionConversationContext carries the latest turns of the conversation for
-<code>TurnDetectionEndOfUtteranceLlmOptions</code> (see
-<code>TurnDetectionOptions.turn_detection_conversation_context</code>). No other detector reads it.</p>
+TurnDetectionConversationContext carries the latest turns of the conversation for <code>TurnDetectionEndOfUtteranceLlmOptions</code> (see <code>TurnDetectionOptions.turn_detection_conversation_context</code>). No other detector reads it.
 
 
 | Field | Type | Label | Description |
@@ -20002,10 +19896,7 @@ below and the transcription of the turn, whether the caller has finished.</p>
 <a name="ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions"></a>
 
 ### TurnDetectionEndOfUtteranceLlmOptions
-<p>TurnDetectionEndOfUtteranceLlmOptions configures an end-of-utterance LLM (LiveKit-shaped, e.g.
-<code>livekit/turn-detector</code>) as the turn detector: the model scores the probability of the
-end-of-utterance token after the turn's transcription and, when
-<code>TurnDetectionOptions.turn_detection_conversation_context</code> is set, the turns before it.</p>
+TurnDetectionEndOfUtteranceLlmOptions configures an end-of-utterance LLM (LiveKit-shaped, e.g. <code>livekit/turn-detector</code>) as the turn detector: the model scores the probability of the end-of-utterance token after the turn's transcription and, when <code>TurnDetectionOptions.turn_detection_conversation_context</code> is set, the turns before it.
 
 
 | Field | Type | Label | Description |
@@ -20024,7 +19915,7 @@ end-of-utterance token after the turn's transcription and, when
 <a name="ondewo.s2t.TurnDetectionHoldBand"></a>
 
 ### TurnDetectionHoldBand
-<p>One hold band of <code>TurnDetectionEndOfUtteranceLlmOptions</code>.</p>
+One hold band of <code>TurnDetectionEndOfUtteranceLlmOptions</code>.
 
 
 | Field | Type | Label | Description |
@@ -20040,8 +19931,7 @@ end-of-utterance token after the turn's transcription and, when
 <a name="ondewo.s2t.TurnDetectionHoldBands"></a>
 
 ### TurnDetectionHoldBands
-<p>TurnDetectionHoldBands carries the hold bands of <code>TurnDetectionEndOfUtteranceLlmOptions</code>. No other
-detector reads them.</p>
+TurnDetectionHoldBands carries the hold bands of <code>TurnDetectionEndOfUtteranceLlmOptions</code>. No other detector reads them.
 
 
 | Field | Type | Label | Description |
@@ -20056,9 +19946,7 @@ detector reads them.</p>
 <a name="ondewo.s2t.TurnDetectionOndewoDeFusionOptions"></a>
 
 ### TurnDetectionOndewoDeFusionOptions
-<p>TurnDetectionOndewoDeFusionOptions configures the ONDEWO German fusion turn detector. It combines the ONDEWO
-German text model on vLLM, acoustic heads on Triton and signals computed from the stream into one end-of-turn
-probability. The Triton heads, the text model's served name and the weights file are server settings.</p>
+TurnDetectionOndewoDeFusionOptions configures the ONDEWO German fusion turn detector. It combines the ONDEWO German text model on vLLM, acoustic heads on Triton and signals computed from the stream into one end-of-turn probability. The Triton heads, the text model's served name and the weights file are server settings.
 
 
 | Field | Type | Label | Description |
@@ -20074,8 +19962,7 @@ probability. The Triton heads, the text model's served name and the weights file
 <a name="ondewo.s2t.TurnDetectionOndewoDeOptions"></a>
 
 ### TurnDetectionOndewoDeOptions
-<p>TurnDetectionOndewoDeOptions configures the ONDEWO German turn-detection model as the turn detector. It judges
-the turn from its text and word timing and is served by vLLM.</p>
+TurnDetectionOndewoDeOptions configures the ONDEWO German turn-detection model as the turn detector. It judges the turn from its text and word timing and is served by vLLM.
 
 
 | Field | Type | Label | Description |
@@ -20091,14 +19978,9 @@ the turn from its text and word timing and is served by vLLM.</p>
 <a name="ondewo.s2t.TurnDetectionOptions"></a>
 
 ### TurnDetectionOptions
-<p>TurnDetectionOptions configures turn detection: deciding, at a pause of the caller, whether the caller has
-finished the turn. Exactly one turn detector is chosen by <code>oneof_turn_detector</code>; the fields outside it
-apply to every detector.</p>
-<p>Precedence for every field: the request config's value
-(<code>TranscribeRequestConfig.utterance_detection.turn_detection</code>), then the pipeline config's value
-(<code>StreamingSpeechRecognition.turn_detection</code>), then the server's configured value. When the request
-config chooses a different detector than the pipeline config, the request config's detector is used with only
-its own fields: none of the pipeline config's detector fields carry over.</p>
+TurnDetectionOptions configures turn detection: deciding, at a pause of the caller, whether the caller has finished the turn. Exactly one turn detector is chosen by <code>oneof_turn_detector</code>; the fields outside it apply to every detector.
+
+Precedence for every field: the request config's value (<code>TranscribeRequestConfig.utterance_detection.turn_detection</code>), then the pipeline config's value (<code>StreamingSpeechRecognition.turn_detection</code>), then the server's configured value. When the request config chooses a different detector than the pipeline config, the request config's detector is used with only its own fields: none of the pipeline config's detector fields carry over.
 
 
 | Field | Type | Label | Description |
@@ -20124,9 +20006,9 @@ its own fields: none of the pipeline config's detector fields carry over.</p>
 <a name="ondewo.s2t.TurnDetectionPipecatSmartTurnOptions"></a>
 
 ### TurnDetectionPipecatSmartTurnOptions
-<p>TurnDetectionPipecatSmartTurnOptions configures pipecat Smart Turn v3.2 as the turn detector. It judges the
-turn from the caller's audio alone and is served by Triton.</p>
-<p>Model: <a href="https://github.com/pipecat-ai/smart-turn">pipecat Smart Turn</a></p>
+TurnDetectionPipecatSmartTurnOptions configures pipecat Smart Turn v3.2 as the turn detector. It judges the turn from the caller's audio alone and is served by Triton.
+
+Model: <a href="https://github.com/pipecat-ai/smart-turn">pipecat Smart Turn</a>
 
 
 | Field | Type | Label | Description |
@@ -20146,7 +20028,7 @@ turn from the caller's audio alone and is served by Triton.</p>
 <a name="ondewo.s2t.UtteranceDetectionOptions"></a>
 
 ### UtteranceDetectionOptions
-<p>Configuration of the options to detect utterances</p>
+Configuration of the options to detect utterances
 
 
 | Field | Type | Label | Description |
@@ -20165,7 +20047,7 @@ turn from the caller's audio alone and is served by Triton.</p>
 <a name="ondewo.s2t.VoiceActivityDetection"></a>
 
 ### VoiceActivityDetection
-<p>VoiceActivityDetection contains information about voice activity detection settings.</p>
+VoiceActivityDetection contains information about voice activity detection settings.
 
 
 | Field | Type | Label | Description |
@@ -20186,7 +20068,7 @@ turn from the caller's audio alone and is served by Triton.</p>
 <a name="ondewo.s2t.Wav2Vec"></a>
 
 ### Wav2Vec
-<p>Wav2Vec contains information about the Wav2Vec model.</p>
+Wav2Vec contains information about the Wav2Vec model.
 
 
 | Field | Type | Label | Description |
@@ -20202,7 +20084,7 @@ turn from the caller's audio alone and is served by Triton.</p>
 <a name="ondewo.s2t.Wav2VecTriton"></a>
 
 ### Wav2VecTriton
-<p>Wav2VecTriton contains information about the Wav2Vec model using Triton.</p>
+Wav2VecTriton contains information about the Wav2Vec model using Triton.
 
 
 | Field | Type | Label | Description |
@@ -20222,11 +20104,9 @@ turn from the caller's audio alone and is served by Triton.</p>
 <a name="ondewo.s2t.WespeakerTsd"></a>
 
 ### WespeakerTsd
-<p>WespeakerTsd contains configuration for the WeSpeaker target-speaker detection (TSD)
-model. Given a reference speaker embedding, it decides whether a newly detected utterance
-was spoken by the same person, so that speech from a different speaker (e.g. background
-noise, crosstalk, or a barge-in) can be rejected.</p>
-<p>Library: <a href="https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM">wespeaker-voxceleb-resnet34-LM</a></p>
+WespeakerTsd contains configuration for the WeSpeaker target-speaker detection (TSD) model. Given a reference speaker embedding, it decides whether a newly detected utterance was spoken by the same person, so that speech from a different speaker (e.g. background noise, crosstalk, or a barge-in) can be rejected.
+
+Library: <a href="https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM">wespeaker-voxceleb-resnet34-LM</a>
 
 
 | Field | Type | Label | Description |
@@ -20247,7 +20127,7 @@ noise, crosstalk, or a barge-in) can be rejected.</p>
 <a name="ondewo.s2t.Whisper"></a>
 
 ### Whisper
-<p>Whisper contains information about the Whisper model.</p>
+Whisper contains information about the Whisper model.
 
 
 | Field | Type | Label | Description |
@@ -20265,7 +20145,7 @@ noise, crosstalk, or a barge-in) can be rejected.</p>
 <a name="ondewo.s2t.WhisperTriton"></a>
 
 ### WhisperTriton
-<p>WhisperTriton contains information about the Whisper model using Triton.</p>
+WhisperTriton contains information about the Whisper model using Triton.
 
 
 | Field | Type | Label | Description |
@@ -20287,7 +20167,7 @@ noise, crosstalk, or a barge-in) can be rejected.</p>
 <a name="ondewo.s2t.WordAlternative"></a>
 
 ### WordAlternative
-<p>The word alternative message</p>
+The word alternative message
 
 
 | Field | Type | Label | Description |
@@ -20303,7 +20183,7 @@ noise, crosstalk, or a barge-in) can be rejected.</p>
 <a name="ondewo.s2t.WordDetail"></a>
 
 ### WordDetail
-<p>WordDetail provides word-specific information for recognized words.</p>
+WordDetail provides word-specific information for recognized words.
 
 
 | Field | Type | Label | Description |
@@ -20355,7 +20235,7 @@ The inference backend configuration
 <a name="ondewo.s2t.ReasoningEffort"></a>
 
 ### ReasoningEffort
-<p>Effort level for reasoning models (e.g., o1, o3). Controls the trade-off between speed and quality.</p>
+Effort level for reasoning models (e.g., o1, o3). Controls the trade-off between speed and quality.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -20370,7 +20250,7 @@ The inference backend configuration
 <a name="ondewo.s2t.ServiceTier"></a>
 
 ### ServiceTier
-<p>Latency tier to use for processing an OpenAI request. Affects cost and throughput.</p>
+Latency tier to use for processing an OpenAI request. Affects cost and throughput.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -20386,9 +20266,7 @@ The inference backend configuration
 <a name="ondewo.s2t.TsdMethod"></a>
 
 ### TsdMethod
-<p>TsdMethod selects the model used for target-speaker detection (TSD): deciding whether a
-newly detected utterance came from the main speaker of the call, so that speech from anyone
-else (crosstalk, background speakers, barge-in) can be rejected.</p>
+TsdMethod selects the model used for target-speaker detection (TSD): deciding whether a newly detected utterance came from the main speaker of the call, so that speech from anyone else (crosstalk, background speakers, barge-in) can be rejected.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -20399,10 +20277,48 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 
 
 
+<a name="ondewo.s2t.TurnDecision.Outcome"></a>
+
+### TurnDecision.Outcome
+What the server decided.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| OUTCOME_UNSPECIFIED | 0 | Unspecified. Never sent. |
+| OUTCOME_NOT_FINISHED | 1 | Not final: the turn detector judged the turn not finished. The utterance stays open until the caller speaks again or the silence reaches <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. |
+| OUTCOME_NO_VERDICT | 2 | Not final: the turn detector gave no usable verdict (unreachable, too late or an unusable answer), which counts as not finished. |
+| OUTCOME_DICTATION_GUARD | 3 | Not final: the text stops in the middle of a dictated value (a number, an IBAN, ...), so the turn counts as not finished without asking the turn detector. |
+| OUTCOME_HOLD_UNCERTAIN | 4 | Not final: the turn detector judged the turn finished, but with a probability inside a hold band, so the utterance is held for the band's silence before it is committed. |
+| OUTCOME_HOLD_MIN_DELAY | 5 | Not final: the turn detector judged the turn finished, committed only after the minimum endpointing delay of silence. |
+| OUTCOME_FINISHED | 6 | Final: the turn detector judged the turn finished. |
+| OUTCOME_HOLD_ELAPSED | 7 | Final: a hold (<code>OUTCOME_HOLD_UNCERTAIN</code>, <code>OUTCOME_HOLD_MIN_DELAY</code>) ran out in silence. |
+| OUTCOME_SILENCE_LIMIT | 8 | Final: after a turn kept open as not finished, the silence reached <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>. |
+| OUTCOME_END_OF_SPEECH | 9 | Final: the voice activity detection found the end of speech (<code>min_duration_off</code> of silence) and no turn detector was asked: there is no turn detection on the stream (<code>turn_detector</code> is <code>TURN_DETECTOR_UNSPECIFIED</code>), or the audio after the last partial window was too short or too quiet to judge. |
+| OUTCOME_MAX_UTTERANCE_DURATION | 10 | Final: the utterance reached the server's maximum utterance duration. |
+| OUTCOME_END_OF_STREAM | 11 | Final: the stream ended during the utterance. |
+
+
+
+<a name="ondewo.s2t.TurnDecision.TurnDetector"></a>
+
+### TurnDecision.TurnDetector
+The turn detector of the stream (the variant of <code>TurnDetectionOptions.oneof_turn_detector</code> in use).
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| TURN_DETECTOR_UNSPECIFIED | 0 | No turn detection on this stream. |
+| TURN_DETECTOR_CHAT_LLM | 1 | <code>TurnDetectionOptions.turn_detection_chat_llm_options</code> |
+| TURN_DETECTOR_END_OF_UTTERANCE_LLM | 2 | <code>TurnDetectionOptions.turn_detection_end_of_utterance_llm_options</code> |
+| TURN_DETECTOR_ONDEWO_DE | 3 | <code>TurnDetectionOptions.turn_detection_ondewo_de_options</code> |
+| TURN_DETECTOR_ONDEWO_DE_FUSION | 4 | <code>TurnDetectionOptions.turn_detection_ondewo_de_fusion_options</code> |
+| TURN_DETECTOR_PIPECAT_SMART_TURN | 5 | <code>TurnDetectionOptions.turn_detection_pipecat_smart_turn_options</code> |
+
+
+
 <a name="ondewo.s2t.TurnDetectionContextTurn.Role"></a>
 
 ### TurnDetectionContextTurn.Role
-<p>Who spoke the turn.</p>
+Who spoke the turn.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -20415,7 +20331,7 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 <a name="ondewo.s2t.VadMethod"></a>
 
 ### VadMethod
-<p>VadMethod selects the model used to split the audio stream into utterances.</p>
+VadMethod selects the model used to split the audio stream into utterances.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -20428,7 +20344,7 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 <a name="ondewo.s2t.Verbosity"></a>
 
 ### Verbosity
-<p>Verbosity level for the response output.</p>
+Verbosity level for the response output.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -20446,7 +20362,7 @@ else (crosstalk, background speakers, barge-in) can be rejected.</p>
 <a name="ondewo.s2t.Speech2Text"></a>
 
 ### Speech2Text
-<p>Speech-to-text service</p>
+Speech-to-text service
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
@@ -21837,6 +21753,9 @@ all other properties of this generated audio.</p>
 | config | [RequestConfig](#ondewo.t2s.RequestConfig) |  | Required. Configuration from which audio was generated. |
 | normalized_text | [string](#string) |  | Optional. Normalized text. |
 | sample_rate | [float](#float) |  | Optional. Sampling rate of the generated audio, in Hertz (Hz). |
+| text_start_char | [int32](#int32) | optional | Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received, markup included) where the text this response's audio speaks starts. Unset when the server could not align it. Code points, not UTF-16 code units: a JavaScript client must convert. |
+| text_end_char | [int32](#int32) | optional | Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char. Set if and only if text_start_char is set. |
+| word_timings | [WordTiming](#ondewo.t2s.WordTiming) | repeated | Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice reports no durations (cloud voices, a model exported without durations, a cache hit). |
 
 
 
@@ -22332,6 +22251,26 @@ its transcription and the information about the speaker and the model to use for
 
 
 
+
+<a name="ondewo.t2s.WordTiming"></a>
+
+### WordTiming
+<p>WordTiming message is used to report when one word is spoken inside a StreamingSynthesizeResponse's
+audio.</p>
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| word | [string](#string) |  | The word as spoken (its normalized form). |
+| start_time_in_s | [float](#float) |  | Start of the word, in seconds from the start of THIS response's audio. |
+| end_time_in_s | [float](#float) |  | End of the word, in seconds from the start of THIS response's audio. |
+| text_start_char | [int32](#int32) | optional | Optional. Unicode code point offset into StreamingSynthesizeRequest.text where the word starts. Unset when the word could not be mapped 1:1 onto the request text. |
+| text_end_char | [int32](#int32) | optional | Optional. Exclusive end offset of the word, same unit and text. Set if and only if text_start_char is set. |
+
+
+
+
+
  <!-- end messages -->
 
 
@@ -22677,8 +22616,8 @@ Example, a line that collects IBANs from an agent whose prompts ask for them and
 | hold_max_seconds_by_category | [DictationConfig.HoldMaxSecondsByCategoryEntry](#ondewo.vtsi.DictationConfig.HoldMaxSecondsByCategoryEntry) | repeated | Optional: Seconds an unfinished value of a category is held at most, keyed by the category (valid range: 0 - 4 each; 0 = no hold for that category). Categories and their defaults: <code>digits</code> 2.5, <code>phone</code> 2.5, <code>card</code> 3.0, <code>expiry_cvc</code> 2.0, <code>iban</code> 3.5, <code>bic</code> 2.5, <code>svnr</code> 2.5, <code>address</code> 3.0, <code>date</code> 2.0, <code>time</code> 1.5, <code>email</code> 2.5 and <code>confirm_value</code> 2.5 (the correction after a read-back). The rule without an expected value is not a category: it is set with <code>hold_generic_max_seconds</code>. An unknown category, <code>generic</code> included, is refused with <code>INVALID_ARGUMENT</code>. The map is ONE field: a non-empty map replaces the whole table of the deployment setting <code>ONDEWO_VTSI_CSI_DICTATION_HOLD_MAX_SECONDS</code>, so a category not listed here keeps its default above, not a cap the deployment setting chose; an empty map keeps the deployment setting |
 | hold_invalid_checksum_seconds | [float](#float) | optional | Optional: Seconds a full-length value whose checksum fails (an IBAN, a card number, ...) is held at most, so that the caller can still correct it but the bot soon gets the turn to ask again instead of waiting out the category&apos;s cap (valid range: 0 - 4; default: 1.5; never longer than the category&apos;s cap). Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_HOLD_INVALID_CHECKSUM_SECONDS</code> |
 | early_commit_on_complete_value | [bool](#bool) | optional | Optional: Commit the turn as soon as a stable partial transcription shows the expected value complete (and its checksum valid, where it has one), instead of waiting for the speech-to-text service&apos;s end-of-utterance silence (default: false). Saves the silence wait after a dictated value. Needs the hold (not <code>hold_enabled</code> false), <code>expected_input_enabled</code> and partial transcriptions; without an expected value it does nothing. Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_EARLY_COMMIT_ON_COMPLETE_VALUE</code> |
-| s2t_slot_min_duration_off_seconds | [float](#float) | optional | Optional: Minimum silence in seconds the speech-to-text service waits before it ends an utterance while a value is expected, so that the speech-to-text service itself stops cutting between the groups (valid: 0 = off, or 0.5 - 4; default: 0). Applies while an expected value other than a read-back confirmation is known, so it needs <code>expected_input_enabled</code> (not <code>hold_enabled</code>); after the turn the minimum silence is set back to <code>s2t_slot_min_duration_off_restore_seconds</code>. It only takes effect when the call&apos;s speech-to-text configuration carries a <code>pyannote</code> block (supplied in <code>S2tVtsiConfig.s2t_transcribe_request_config</code>, or created from <code>TurnDetectionConfig.min_endpointing_delay_seconds</code> on a deployment that supports creating it) and the restore value is known (set, or a minimum silence in that block), and it needs a speech-to-text service that accepts the change mid-call. A value between 0 and 0.5 is refused with <code>INVALID_ARGUMENT</code>. Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_SECONDS</code> |
-| s2t_slot_min_duration_off_restore_seconds | [float](#float) | optional | Optional: Minimum silence in seconds restored on the speech-to-text service after a turn with an expected value (valid range: 0.05 - 4; default: the minimum silence of the call&apos;s speech-to-text configuration). Set it to the pipeline&apos;s normal minimum silence when the speech-to-text configuration carries none; without any restore value, <code>s2t_slot_min_duration_off_seconds</code> stays off. Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_RESTORE_SECONDS</code> |
+| s2t_slot_min_duration_off_seconds | [float](#float) | optional | Optional: Minimum silence in seconds the speech-to-text service waits before it ends an utterance while a value is expected, so that the speech-to-text service itself stops cutting between the groups (valid: 0 = off, or 0.5 - 4; default: 0). Applies while an expected value other than a read-back confirmation is known, so it needs <code>expected_input_enabled</code> (not <code>hold_enabled</code>); after the turn the minimum silence is set back to <code>s2t_slot_min_duration_off_restore_seconds</code>. The speech-to-speech service reads the voice activity detection of the call&apos;s speech-to-text pipeline. On a Pyannote pipeline it sets <code>pyannote.min_duration_off</code>, and only when the call&apos;s speech-to-text configuration carries a <code>pyannote</code> block (supplied in <code>S2tVtsiConfig.s2t_transcribe_request_config</code>, or created from <code>TurnDetectionConfig.min_endpointing_delay_seconds</code> on a deployment that supports creating it). On a Silero pipeline (e.g. the native nemotron streaming pipelines) it sets <code>silero.min_silence_duration_ms</code> (1000 x this value), with or without a <code>silero</code> block. It needs the restore value to be known (set, or a minimum silence in that block, or on a Silero pipeline the pipeline&apos;s own), and a speech-to-text service that accepts the change mid-call. A value between 0 and 0.5 is refused with <code>INVALID_ARGUMENT</code>. Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_SECONDS</code> |
+| s2t_slot_min_duration_off_restore_seconds | [float](#float) | optional | Optional: Minimum silence in seconds restored on the speech-to-text service after a turn with an expected value (valid range: 0.05 - 4; default: the minimum silence of the call&apos;s speech-to-text configuration, and on a Silero pipeline else the pipeline&apos;s own <code>silero.min_silence_duration_ms</code>). Set it to the pipeline&apos;s normal minimum silence when the speech-to-text configuration carries none; without any restore value, <code>s2t_slot_min_duration_off_seconds</code> stays off. Deployment setting: <code>ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_RESTORE_SECONDS</code> |
 
 
 
@@ -22968,7 +22907,7 @@ Checked when the caller or listener is started: the S2T service must be reachabl
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | s2t_base_config | [BaseServiceConfig](#ondewo.vtsi.BaseServiceConfig) |  | Address and server trust of the S2T service (see <code>BaseServiceConfig</code>). Required |
-| s2t_transcribe_request_config | [ondewo.s2t.TranscribeRequestConfig](#ondewo.s2t.TranscribeRequestConfig) |  | The transcription request the call sends to the S2T service for the caller&apos;s audio, e.g. the pipeline, the voice activity detection and which results are returned. <code>s2t_pipeline_id</code> is required: an empty one is refused with <code>INVALID_ARGUMENT</code>, and one that does not exist or is not active refuses the request. <p>VTSI adds what the call&apos;s <code>VoiceInteractionConfig</code> needs and never overwrites a value set here: for example, with interruptions enabled, preemptive generation enabled or a <code>TurnDetectionConfig</code> present, partial (not final) transcripts and the start-of-speech signal are requested unless this config already says otherwise. <code>TurnDetectionConfig.min_endpointing_delay_seconds</code> is applied through the <code>pyannote</code> block of this config. Supply a <code>pyannote</code> block when you set it: without one the delay is applied only where the deployment supports creating the block, and is otherwise dropped with a warning in the server log.</p> |
+| s2t_transcribe_request_config | [ondewo.s2t.TranscribeRequestConfig](#ondewo.s2t.TranscribeRequestConfig) |  | The transcription request the call sends to the S2T service for the caller&apos;s audio, e.g. the pipeline, the voice activity detection and which results are returned. <code>s2t_pipeline_id</code> is required: an empty one is refused with <code>INVALID_ARGUMENT</code>, and one that does not exist or is not active refuses the request. <p>VTSI adds what the call&apos;s <code>VoiceInteractionConfig</code> needs and never overwrites a value set here: for example, with interruptions enabled, preemptive generation enabled or a <code>TurnDetectionConfig</code> present, partial (not final) transcripts and the start-of-speech signal are requested unless this config already says otherwise. <code>TurnDetectionConfig.min_endpointing_delay_seconds</code> is applied through the <code>pyannote</code> block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron streaming pipelines), through its <code>silero</code> block as <code>min_silence_duration_ms</code> (1000 x the delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a <code>pyannote</code> block on a Silero pipeline and refuses a <code>silero</code> block on a Pyannote pipeline. Without either block the delay is applied only where the deployment supports creating a <code>pyannote</code> block (VTSI never creates a <code>silero</code> block), and is otherwise dropped with a warning in the server log.</p> |
 | failure_sip_trigger | [string](#string) | optional | Optional: What the call does when the S2T service stays unreachable after all retries, i.e. when the bot can no longer hear the caller: <ul> <li><code>hangup</code> (the default when unset): the call is ended.</li> <li><code>human_handover</code>: a handover to a human agent is requested. This trigger carries no transfer target, so the call currently ends as with <code>hangup</code>.</li> <li><code>none</code>: nothing is done; the call stays up, but nothing the caller says is transcribed or answered any more.</li> </ul> Case-insensitive, e.g. <code>HANGUP</code> is accepted; any other value is refused with <code>INVALID_ARGUMENT</code>. There is no deployment-wide setting for it: unset always means <code>hangup</code>. |
 
 
@@ -23151,7 +23090,7 @@ Example, a line that collects phone numbers and wants patient turn taking:
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | mode | [TurnDetectionConfig.TurnDetectionMode](#ondewo.vtsi.TurnDetectionConfig.TurnDetectionMode) |  | How the end of the caller&apos;s turn is detected (see <code>TurnDetectionMode</code>). Default: <code>TURN_DETECTION_MODE_UNSPECIFIED</code> |
-| min_endpointing_delay_seconds | [float](#float) | optional | Optional: Seconds of caller silence after which the speech-to-text service ends an utterance and sends its final transcription (its minimum silence; valid range: 0 - 10). Applies in every mode and is scaled by <code>turn_eagerness</code> (e.g. 1.0 with <code>PATIENT</code> becomes 1.7 s, clamped to 10). Unset keeps the minimum silence of the call&apos;s speech-to-text pipeline. It is delivered only where the call&apos;s speech-to-text configuration can carry it: when <code>S2tVtsiConfig.s2t_transcribe_request_config</code> contains a <code>pyannote</code> block, or when the deployment declares a pyannote speech-to-text pipeline (<code>ONDEWO_VTSI_S2T_PYANNOTE_PARTIAL_BLOCK_SUPPORTED=True</code>); otherwise the value is not applied and the VTSI server logs a warning naming the call. A larger value lets a hesitant caller pause longer, at the cost of a longer wait before every answer. When both delays are set it must not be larger than <code>max_endpointing_delay_seconds</code>; min &gt; max, or a value outside the range, is refused with <code>INVALID_ARGUMENT</code> |
+| min_endpointing_delay_seconds | [float](#float) | optional | Optional: Seconds of caller silence after which the speech-to-text service ends an utterance and sends its final transcription (its minimum silence; valid range: 0 - 10). Applies in every mode and is scaled by <code>turn_eagerness</code> (e.g. 1.0 with <code>PATIENT</code> becomes 1.7 s, clamped to 10). Unset keeps the minimum silence of the call&apos;s speech-to-text pipeline. It is delivered only where the call&apos;s speech-to-text configuration can carry it: when <code>S2tVtsiConfig.s2t_transcribe_request_config</code> contains a <code>pyannote</code> block, or a <code>silero</code> block (sent as its <code>min_silence_duration_ms</code>, in milliseconds), or when the deployment declares a pyannote speech-to-text pipeline (<code>ONDEWO_VTSI_S2T_PYANNOTE_PARTIAL_BLOCK_SUPPORTED=True</code>); otherwise the value is not applied and the VTSI server logs a warning naming the call. A larger value lets a hesitant caller pause longer, at the cost of a longer wait before every answer. When both delays are set it must not be larger than <code>max_endpointing_delay_seconds</code>; min &gt; max, or a value outside the range, is refused with <code>INVALID_ARGUMENT</code> |
 | max_endpointing_delay_seconds | [float](#float) | optional | Optional: Safety net for a slow end of turn: once the caller&apos;s partial transcription has stopped changing, the turn is committed from it after this many seconds even if the speech-to-text service has not sent its final transcription yet (valid range: 0 - 10; scaled by <code>turn_eagerness</code>). Default: 0 = off, the turn always waits for the final transcription. The risk is answering a caller who only paused longer than this mid-sentence; when the final transcription then differs, the bot answers again. Use a value above the usual end-of-turn latency, e.g. 3.0. When both delays are set it must be at least <code>min_endpointing_delay_seconds</code> (so 0 together with a minimum above 0 is refused); a value outside the range is refused with <code>INVALID_ARGUMENT</code> |
 | turn_eagerness | [TurnDetectionConfig.TurnEagerness](#ondewo.vtsi.TurnDetectionConfig.TurnEagerness) |  | How eagerly the bot takes the turn: scales <code>min_endpointing_delay_seconds</code> and <code>max_endpointing_delay_seconds</code> (see <code>TurnEagerness</code>). It only scales delays set in this message: with neither delay set it has no effect. Default: <code>TURN_EAGERNESS_UNSPECIFIED</code> (<code>NORMAL</code>) |
 | turn_detection_system_prompt | [string](#string) | optional | Optional: System prompt for a chat-LLM turn detection model of the speech-to-text service (the model that answers yes or no to &quot;is this turn finished?&quot;). Unset uses the model&apos;s built-in prompt. Only a chat-LLM model reads it; the other turn detection models ignore it. Only valid with the mode <code>SEMANTIC_MODEL</code> (or unspecified): set together with <code>VAD</code> or <code>AUDIO_MODEL</code> it is refused with <code>INVALID_ARGUMENT</code>. No length limit is enforced here; the speech-to-text service may refuse a prompt that exceeds its model&apos;s context. A value already set in the call&apos;s <code>S2tVtsiConfig.s2t_transcribe_request_config</code> wins |
