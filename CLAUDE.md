@@ -351,8 +351,7 @@ the release reads. Keep `src/RELEASE.md` in step by hand if it exists.
 
 ### Publish order decides how a partial failure is recovered
 
-`make release` in this repo runs `presence_check`, `create_release_branch`, `create_release_tag`, then
-`build_and_release_to_github_via_docker`. A failure after the branch was pushed leaves the branch (and
+`make release` in this repo runs `build` (copies the protos of the pinned API releases), `presence_check`, `doc_rendering_check`, `vendored_protos_check`, `commit_release_preparation` (commits and pushes the version, the notes, the pins, the submodule pointers and the copied protos to the current branch), `release_tree_committed_check`, `create_release_branch`, `create_release_tag`, then `build_and_release_to_github_via_docker`. A failure after the branch was pushed leaves the branch (and
 maybe the tag) on origin, and `spc` will then refuse a re-run. Recover by running only the remaining
 step, not the whole target.
 
@@ -397,7 +396,7 @@ git branch --show-current            # must print master BEFORE `make ondewo_rel
 
 ### The release `git add` list is an ALLOW-LIST, so anything outside it ships but is never committed
 
-`make build` writes files the release target then stages from a fixed list of paths. Anything the
+`make build` writes files that `commit_release_preparation` then stages from a fixed list of paths (`RELEASE_COMMIT_PATHS`). Anything the
 build touches that is not on that list reaches the registry and is **absent from the tag of that
 same version** -- two different things under one name, with nothing anywhere reporting it.
 

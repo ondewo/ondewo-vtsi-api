@@ -11,9 +11,7 @@ name: Proto field presence
 
 on:
   push:
-    # release/** as well as master: a release cuts `release/<version>` and `make build` commits the
-    # re-assembled proto trees onto it, so the tree that actually ships is pushed to neither master
-    # nor a pull request. Without this line the guard never reads what is released.
+    # release/** as well as master: the release branch holds the tree the clients generate from.
     branches: [ master, 'release/**' ]
   pull_request:
   workflow_dispatch:

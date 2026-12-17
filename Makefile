@@ -5,11 +5,14 @@
 # ---------------- BEFORE RELEASE ----------------
 # 1 - Update Version Number
 # 2 - Update RELEASE.md
-# 3 - make build, commit and push its output
+# 3 - Point ONDEWO_*_API_GIT_BRANCH at the releases of the other APIs to copy
 # -------------- Release Process Steps (make ondewo_release) --------------
 # 1 - spc: branch and tag are new (locally and on origin), RELEASE.md has notes for the version
 # 2 - Get the GitHub token from a temporary devops-accounts clone, delete the clone
-# 3 - presence_check, create the release branch and the tag, create the GitHub release
+# 3 - build: copy the protos of the pinned API releases into google/ and ondewo/, reflow ondewo/vtsi
+# 4 - presence_check, doc_rendering_check, vendored_protos_check
+# 5 - commit and push the version, the notes, the pins, the submodule pointers and the copied protos
+# 6 - create the release branch and the tag, create the GitHub release
 
 ########################################################
 # 		Variables
@@ -236,27 +239,29 @@ update_githubio:
 ########################################################
 #		Submodules
 
-build: init_submodules checkout_defined_submodule_versions ## Checks out and copies submodule protos to ondewo directory
+# Every client compiles the whole google/ and ondewo/ tree of this repository, so the protos of the other APIs are copies that the tag must hold.
+build: init_submodules checkout_defined_submodule_versions ## Copy the protos of the pinned API releases into google/ and ondewo/ and reflow ondewo/vtsi
+
+# The version, the notes, the pins and the four submodule pointers go into the release commit with the copied protos, so the tag records where its copies come from.
+RELEASE_COMMIT_PATHS = Makefile RELEASE.md google ondewo ${ONDEWO_NLU_DIR} ${ONDEWO_S2T_DIR} ${ONDEWO_T2S_DIR} ${ONDEWO_SIP_DIR}
+
+# Adds and commits twice because a pre-commit hook may change files on the first attempt.
+commit_release_preparation: ## Commit and push the version, the notes, the pins, the submodule pointers and the copied protos
 	if [ -n "$$(git symbolic-ref --short -q HEAD)" ]; then \
 		git fetch --all; \
 		git pull; \
-		git status; \
-		git add google/*; \
-		git add ondewo/*; \
-		# The version, the notes and the four API submodule pointers are part of the release too. \
-		# Staging only the copied protos leaves the Makefile's own ONDEWO_*_API_GIT_BRANCH pins and \
-		# RELEASE.md dirty in the working tree, so the tag records protos whose provenance is not \
-		# committed anywhere. \
-		git add Makefile RELEASE.md; \
-		git add ondewo-nlu-api ondewo-s2t-api ondewo-t2s-api ondewo-sip-api; \
+		git add ${RELEASE_COMMIT_PATHS}; \
 		git status; \
 		git commit -m "chore: prepare for release of ondewo-vtsi-api ${ONDEWO_VTSI_API_VERSION}" || true; \
-		# Required to run twice since pre-commit hook might change files; \
-		git add google/*; \
-		git add ondewo/*; \
+		git add ${RELEASE_COMMIT_PATHS}; \
 		git commit -m "chore: prepare for release of ondewo-vtsi-api ${ONDEWO_VTSI_API_VERSION}" || true; \
 		git push; \
 	fi
+
+release_tree_committed_check: ## Fail unless the version, the notes, the pins, the submodule pointers and the copied protos are committed
+	@dirty="$$(git status --porcelain --ignore-submodules=dirty -- ${RELEASE_COMMIT_PATHS})"; \
+	if [ -n "$$dirty" ]; then echo "release_tree_committed_check: not committed, so the tag would not hold it:"; echo "$$dirty"; exit 1; fi; \
+	echo "release_tree_committed_check: everything the tag needs is committed"
 
 init_submodules: ## Initialize submodules
 	@echo "START initializing submodules ..."
@@ -298,8 +303,8 @@ checkout_defined_submodule_versions: ## Update submodule versions
 #
 # IT FAILS CLOSED. `make release` and therefore `make ondewo_release` need grpcio-tools (or a protoc on
 # PATH). On a machine with uv that needs nothing: PRESENCE_RUNNER (see presence_check above) supplies the
-# pinned toolchain. Without uv, or offline before uv's cache is warm, the run stops on the first
-# prerequisite - exit 2 with the instruction printed by presence/check_presence.py, or uv's resolver
+# pinned toolchain. Without uv, or offline before uv's cache is warm, the run stops at presence_check,
+# before anything is committed - exit 2 with the instruction printed by presence/check_presence.py, or uv's resolver
 # error - and cuts NO branch and NO tag. That is deliberate - a missing toolchain is a BROKEN check and
 # never a clean one - and it is loud rather than silent, so it cannot ship an unread proto tree. The
 # supported fix is to install uv or point the override at an interpreter that has the toolchain, NEVER
@@ -330,14 +335,11 @@ checkout_defined_submodule_versions: ## Update submodule versions
 # silently means the bare form anyway - so the bare form is spelled, which does the same thing
 # everywhere. Nothing in this makefile is written to be parallel-safe, so it costs nothing.
 #
-# ORDERING HAZARD, stated by target NAME because line numbers move and names do not:
-# create_release_tag tags and pushes BEFORE build_and_release_to_github_via_docker reaches build,
-# and build is what git-adds and commits the re-assembled proto trees, the Makefile and RELEASE.md.
-# So anything build produces lands on release/<version> AFTER the tag that the five client
-# repositories check out. RUN `make build` AND COMMIT ITS OUTPUT BEFORE `make ondewo_release`.
+# ORDER, stated by target NAME because line numbers move and names do not: build re-assembles the proto trees, the three checks read them, commit_release_preparation commits and pushes them with the version, the notes, the pins and the submodule pointers, and release_tree_committed_check stops the release unless all of it is committed.
+# Only then do create_release_branch and create_release_tag run, so the tag the clients check out holds exactly the checked tree.
 .NOTPARALLEL:
 
-RELEASE_STEPS = presence_check doc_rendering_check vendored_protos_check create_release_branch create_release_tag build_and_release_to_github_via_docker
+RELEASE_STEPS = build presence_check doc_rendering_check vendored_protos_check commit_release_preparation release_tree_committed_check create_release_branch create_release_tag build_and_release_to_github_via_docker
 
 release: ${RELEASE_STEPS} ## Automate the entire release process
 	@echo "Release Finished"
@@ -496,7 +498,7 @@ check_proto_compiler_is_latest: ## Fail when ondewo-proto-compiler has a newer r
 ########################################################
 #		GITHUB
 
-build_and_release_to_github_via_docker: build build_utils_docker_image release_to_github_via_docker_image ## Release automation for building and releasing on GitHub via a docker image
+build_and_release_to_github_via_docker: build_utils_docker_image release_to_github_via_docker_image ## Release automation for building and releasing on GitHub via a docker image
 
 build_utils_docker_image: ## Build utils docker image
 	docker build -f Dockerfile.utils -t ${IMAGE_UTILS_NAME} .
